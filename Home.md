@@ -1,3 +1,5 @@
+_For: Version 0.9.5_
+
 Scratchattach is a modern and object oriented library for the Scratch website with support for all sorts of site features.
 Automate actions and interact with your Scratch projects through cloud variables.
 
@@ -37,18 +39,19 @@ session = scratch3.login("username", "password")
 `login()` returns a `Session` object that saves your login
 
 **Logging in with a sessionId:**
+You can get your session id from your browser's cookies.
 
 ```python
 import scratchattach as scratch3
 
-session = scratch3.Session("sessionId")
+session = scratch3.Session("sessionId", username="username") #The username argument is optional. You only have to put it if your IP address is blocked (for example if you are using replit)
 ```
 
 **Attributes:**
 ```py
 session.session_id #Returns the associated session id
 session.xtoken
-session.email #Returns the email adress associated with the account
+session.email #Returns the email address associated with the account
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status
 session.banned #Returns True if the associated account is banned
@@ -97,9 +100,9 @@ variables = scratch3.get_cloud("project_id") #Returns a dict with all cloud var 
 logs = scratch3.get_cloud_logs("project_id") #Returns the cloud logs as list
 ```
 
-**Get a TurboWarp cloud var from the websocket:** (new in v0.4.7)
+**Get a Scratch / TurboWarp cloud var from the websocket:** (new in v0.8.0)
 
-Requires a connection to TurboWarp's cloud (a `TwCloudConnection` object).
+Requires a connection to Scratch or TurboWarp's cloud (a `CloudConnection` / `TwCloudConnection` object).
 
 ```python
 value = conn.get_var("variable")
@@ -148,7 +151,7 @@ def on_create(event):
 def on_ready():
    print("Event listener ready!")
 
-events.start() #Make sure this is ALWAYS at the bottom of your Python file!
+events.start()
 ```
 
 **How to use with TurboWarp:** (new in v0.4.7)
@@ -161,10 +164,10 @@ events = scratch3.TwCloudEvents("project_id")
 ...
 ```
 
-# Cloud requests  `scratch3.CloudRequests`
+# Cloud requests  `scratch3.CloudRequests` `scratch3.TwCloudRequests`
 
 *Cloud requests make it possible to access data like message counts, user
-stats and more from Scratch projects. They use cloud variables to
+stats and  more from Scratch projects. They use cloud variables to
 transmit data*
 
 **Add Cloud requests to your Scratch project:**
@@ -192,9 +195,9 @@ def ping(): #called when client receives request
 
 @client.event
 def on_ready():
-    print("Request handler is ready")
+    print("Request handler is running")
 
-client.run()  #Make sure this is ALWAYS at the bottom of your Python file!
+client.run() #make sure this is ALWAYS at the bottom of your Python file
 ```
 
 In the `Cloud Requests` sprite, you will find this block:
@@ -205,12 +208,14 @@ When active, it will send a "ping" request to the Python client. This will call 
 
 ![image](https://scratch3-assets.1tim.repl.co/pypi_docs/tutorial_result.png/)
 
-**Notes:**
+**More information:**
 
 1)  **No length limitation** for the returned data! (If the response is too long to fit into one cloud var, it will be split to multiple cloud vars)
 2)  It can handle multiple requests being sent at the same time
 3)  You can freely choose the names of your requests
 4)  You can also return lists
+
+***More info can be found in the `Cloud Requests - Advanced` section at the bottom of this page!***
 
 **Example 1: Script that loads your message count**
 
@@ -251,12 +256,31 @@ def foo(argument1):
     return return_data
 ```
 
-**How to use with TurboWarp:**
+**How to use with TurboWarp:** (new in v0.8.0)
 
-Cloud requests are not available for TurboWarp yet, but that will be implemented soon.
+```python
+import scratchattach as scratch3
 
-**Make sure to credit @TimMcCool on Scratch if you use the Scratch sprite!**
-**Uncredited use will automatically be reported to the Scratch Team.**
+conn = scratch3.TwCloudConnection(project_id="project_id") #replace with your project id
+client = scratch3.TwCloudRequests(conn) #optional argument: ignore_exceptions=True
+
+@client.request
+def ping(): #called when client receives request
+    print("Ping request received")
+    return "pong" #sends back 'pong' to the Scratch project
+
+client.run() #make sure this is ALWAYS at the bottom of your Python file
+```
+
+**More information:**
+
+1)  **No length limitation** for the returned data! (If the response is too long to fit into one cloud var, it will be split to multiple cloud vars)
+2)  It can handle multiple requests being sent at the same time
+3)  You can freely choose the names of your requests
+4)  You can also return lists
+
+***More info can be found in the `Cloud Requests - Advanced` section at the bottom of this page!***
+**Make sure to credit TimMcCool when using cloud requests**
 
 # Users  `scratch3.User`
 
@@ -307,6 +331,7 @@ user.favorites(limit=None, offset=0) #Returns the projects the user has favorite
 user.studios(limit=None, offset=0) #Returns the studios the user is curating as list of dicts
 
 user.viewed_projects(limit=24, offset=0) #To use this you need to be logged in as the user. Returns the projects the user has recently viewed as list of scratch3.Project objects
+user.activity_html(limit=1000) #Returns the user's activity as HTML document
 
 user.follow()
 user.unfollow()
@@ -322,6 +347,7 @@ user.report_comment(comment_id="comment_id")
 user.toggle_commenting()
 user.set_bio(text) #Changes the 'About me' of the user
 user.set_wiwo(text)
+user.set_featured("project_id", label="") #Changes the featured project
 
 user.stats() #Returns the user's statistics as dict. Fetched from ScratchDB
 user.ranks() #Returns the user's ranks as dict. Fetched from ScratchDB
@@ -393,7 +419,9 @@ project.post_view()
 project.set_title("new title")
 project.set_instructions("new instructions")
 project.set_notes("new notes and credits")  #Sets the notes and credits section of the project
-project.set_thumbnail("filename") #File must be .png and fit Scratch's thumbnail guidelines project.share() project.unshare()
+project.set_thumbnail(file="filename.png") #File must be .png and fit Scratch's thumbnail guidelines
+project.share()
+project.unshare()
 
 project.turn_off_commenting()
 project.turn_on_commenting()
@@ -463,9 +491,15 @@ studio.reply_comment(content="comment content", parent_id="parent_id")  #Returns
 studio.add_project("project_id")
 studio.remove_project("project_id")
 
+studio.set_description("new description")
+studio.set_title("new title")
+studio.open_projects() #Allows everyone to add projects
+studio.close_projects()
+
 studio.invite_curator("username")
 studio.promote_curator("username")
 studio.remove_curator("username")
+studio.leave() #Removes yourself from the studio
 
 studio.projects(limit=40, offset=0)
 studio.curators(limit=24, offset=0) #Returns the curators as list of users (scratch3.User)
@@ -635,6 +669,97 @@ scratch3.get_health() #Returns Scratch's health data
 ```python
 session.backpack(limit=20, offset=0) #Returns the contents of your backpack as dictionary
 session.delete_from_backpack("asset id") #Deletes an asset from your backpack
+```
+
+# Cloud Requests - Advanced
+
+**Get the request metadata:** (new in v0.8.4)
+
+In your requests, you can use these functions:
+```py
+client.get_requester() #Returns the name of the user who sent the request
+client.get_timestamp() #Returns the timestamp when the request was sent (in milliseconds since 1970)
+```
+
+**Run cloud requests in a thread:** (new in v0.9.4)
+
+By default, this is not enabled. How to enable:
+```py
+client.run(thread=True)
+```
+
+If enabled, you can put code below the client.run function.
+
+**Method used to get the cloud variables:** (new in v0.8.4)
+
+By default, the cloud variables will be fetched from the cloud logs:
+```py
+client.run(data_from_websocket=False)
+```
+
+You can also get the cloud data directly from the websocket:
+```py
+client.run(data_from_websocket=True)
+```
+This will make the response time of your Python code slighty faster, but you will no longer be able to use the `client.get_requester()` function (it will return `None`).
+
+**Change what "FROM_HOST_" cloud vars are used:** (new in v0.9.1)
+```py
+client = scratch3.CloudRequests(conn, used_cloud_vars=["1","2","3","4","5",...])
+```
+This allows you to set what "FROM_HOST_" cloud variables the Python script uses to send data back to your project. You can remove unused "FROM_HOST_" cloud variables from the Scratch project.
+
+**Ignore exceptions:**
+
+By default, the request handler will ignore exceptions occuring in your requests. You can also make it raise these exceptions instead:
+```py
+client = scratch3.CloudRequests(conn, ignore_exceptions=False)
+```
+
+**Send more than two arguments:**
+
+The seperator used to join the different arguments is "&". To send more than three arguments from Scratch, join them using "&".
+
+**Change packet length and clouddata log URL:**
+
+Only change this if you know what you are doing.
+
+```py
+client = scratch3.CloudRequests(conn, _log_url="https://clouddata.scratch.mit.edu/logs", _packet_length=220)
+```
+
+# Cloud Requests - Events
+(new in v0.9.1)
+
+Will be called when specific things happen.
+
+*Called after the client connected to the cloud:*
+```py
+@client.event
+def on_ready():
+    print("Request handler is ready")
+```
+
+*Called every time the client receives any request:*
+```py
+@client.event
+def on_request(request):
+    print("Received request", request.name, request.requester, request.arguments, request.timestamp, request.id)
+```
+
+*Called when the client receives an unknown / undefined request:*
+```py
+@client.event
+def on_unknown_request(request):
+    print("Received unknown request", request.name, request.requester, request.arguments, request.timestamp, request.id)
+```
+
+*Called when an error occurs in a request:*
+```py
+@client.event
+def on_error(request, e):
+    print("Request: ", request.name, request.requester, request.arguments, request.timestamp, request.id)
+    print("Error that occured: ", e)
 ```
 
 # Contributors
