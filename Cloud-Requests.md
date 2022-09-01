@@ -4,7 +4,8 @@ Cloud Requests Framework (inspired by discord.py)
 
 **Add Cloud Requests to your Scratch project:**
 
-Download this project file to your computer: https://scratch3-assets.1tim.repl.co/CloudRequests_Template.sb
+Download this project file to your computer: https://scratch3-assets.1tim.repl.co/CloudRequests_Template.sb3
+
 Then, go to the Scratch website, create a new project and upload the project file from above.
 
 **How to use with Scratch:**
