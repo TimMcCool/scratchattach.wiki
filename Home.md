@@ -15,7 +15,7 @@ import os
 os.system("pip install -U scratchattach")
 ```
 
-# Logging in  `scratch3.Session`
+# Logging in
 
 **Logging in with username / password:**
 
@@ -110,7 +110,7 @@ Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 ```
 
-# Cloud events  `scratch3.CloudEvents`
+# Cloud events
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -154,7 +154,7 @@ events = scratch3.TwCloudEvents("project_id")
 ...
 ```
 
-# Cloud Requests  `scratch3.CloudRequests`
+# Cloud Requests
 
 *Cloud requests make it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data.*
 
@@ -167,7 +167,7 @@ If you want to access external information in Scratch projects or store data on 
 - Automatically encode / decode sent data
 - Tons of extra features.
 
-# Users  `scratch3.User`
+# Users
 
 **Get a user:**
 ```python
@@ -247,7 +247,7 @@ user.forum_signature_history() #A change log for the user's forum history. Fetch
 user.ocular_status() #Returns information about the user's ocular status, like the status text, the color, and the time of the last update.
 ```
 
-# Projects  `scratch3.Project`
+# Projects
 
 **Get a project:**
 ```python
@@ -320,7 +320,7 @@ project.get_raw_json() #Returns the json of the project content as dict
 project.get_creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
 ```
 
-# Unshared projects  `scratch3.PartialProject`
+# Unshared projects
 
 When connecting / getting a project that you can't access, a `PartialProject` object is returned instead.
 
@@ -443,7 +443,7 @@ session.get_feed(limit=20, offset=0) #Returns your "What's happening" section fr
 session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list
 ```
 
-# Forum topics `scratch3.ForumTopic`
+# Forum topics
 (New in v0.5.5)
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
@@ -489,7 +489,7 @@ topic.activity() #Returns an activity / change log for the topic
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-# Forum posts `scratch3.ForumPost`
+# Forum posts
 (New in v0.5.5)
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
