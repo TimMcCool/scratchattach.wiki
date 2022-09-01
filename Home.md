@@ -1,4 +1,4 @@
-_For: Version 1.0.0_
+_For: v1.0.0_
 
 Scratchattach is a modern and object oriented library for the Scratch website with support for all sorts of site features.
 Automate actions and interact with your Scratch projects through cloud variables.
@@ -57,7 +57,7 @@ session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
 
-# Cloud variables  `scratch3.CloudConnection` `scratch3.TwCloudConnection`
+# Cloud variables  `scratch3.CloudConnection`
 *Make sure you're using the latest scratchattach version. Update scratchattach with `pip install scratchattach --upgrade`*
 
 **Connect to the Scratch cloud:**
@@ -121,7 +121,7 @@ Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 ```
 
-# Cloud events  `scratch3.CloudEvents` `scratch3.TwCloudEvents`
+# Cloud events  `scratch3.CloudEvents`
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -165,15 +165,18 @@ events = scratch3.TwCloudEvents("project_id")
 ...
 ```
 
-# Cloud Requests  `scratch3.CloudRequests` `scratch3.TwCloudRequests`
+# Cloud Requests  `scratch3.CloudRequests`
 
-*Cloud requests make it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data*
-They are similar to cloud events, but automatically encode / decode sent data and have tons of extra features.
+*Cloud requests make it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data.*
 
-[They are documenteds on this page: (check it out!)](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)
+**[They are documenteds on this page: (check it out!)](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
+
 [https://github.com/TimMcCool/scratchattach/blob/main/CLOUD_REQUESTS.md](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)
 
-If you want to access external information in Scratch projects or store data on an external database, scratchattach's Cloud Requests are ideal for your project.
+If you want to access external information in Scratch projects or store data on an external database, scratchattach's Cloud Requests are ideal for your project:
+- Similar to cloud events, but send back data to the project
+- Automatically encode / decode sent data
+- Tons of extra features.
 
 # Users  `scratch3.User`
 
@@ -428,7 +431,7 @@ scratch3.explore_studios(query="*", mode="trending", language="en", limit=40, of
 # Messages / My stuff page
 
 ```python
-session.get_mystuff_projects("all", page=1, sort_by="") #Returns the projects from your "My stuff" page as list
+session.mystuff_projects("all", page=1, sort_by="") #Returns the projects from your "My stuff" page as list
 
 session.messages(limit=40, offset=0) #Returns your messages as dict
 session.clear_messages() #Marks your messages as read
@@ -570,7 +573,7 @@ This section explains how to get your Scratch session id from your browser cooki
 
 1. Open scratch.mit.edu in your browser
 2. Click the 🔒 icon in the URL bar, then click "Cookies"
-3. Then find a cookie called `scratchsessionid` (in the scratch.mit.edu folder). The content of this cookie is your Scratch session id
+3. Then find a cookie called `scratchsessionid` (in the "scratch.mit.edu" » "Cookies" folder). The content of this cookie is your Scratch session id
 
 ![](https://scratch3-assets.1tim.repl.co/template/cookies.png)
 
