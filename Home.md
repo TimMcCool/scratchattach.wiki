@@ -1,20 +1,9 @@
-_For: v1.0.0_
-
-Scratchattach is a modern and object oriented library for the Scratch website with support for all sorts of site features.
-Automate actions and interact with your Scratch projects through cloud variables.
-
-**Some functions require logging in to Scratch.**
-**You also need to have the coding language Python installed on your computer.**
-*Download Python here if you don't have it: https://www.python.org/downloads/*
-
-The project is maintained by TimMcCool: https://scratch.mit.edu/users/TimMcCool/
-
 # Installation
 
 Run the following command in your command prompt
 / shell:
 ```
-pip install scratchattach --upgrade
+pip install -U scratchattach
 ```
 
 **OR**
@@ -23,7 +12,7 @@ Add this to your Python code:
 ```python
 import os
 
-os.system("pip install scratchattach --upgrade")
+os.system("pip install -U scratchattach")
 ```
 
 # Logging in  `scratch3.Session`
@@ -44,7 +33,7 @@ session = scratch3.login("username", "password")
 ```python
 import scratchattach as scratch3
 
-session = scratch3.Session("sessionId", username="username") #The username argument is optional. You only have to put it if your IP address is blocked (for example if you are using replit)
+session = scratch3.Session("sessionId", username="username")
 ```
 
 **Attributes:**
@@ -576,19 +565,3 @@ This section explains how to get your Scratch session id from your browser cooki
 3. Then find a cookie called `scratchsessionid` (in the "scratch.mit.edu" » "Cookies" folder). The content of this cookie is your Scratch session id
 
 ![](https://scratch3-assets.1tim.repl.co/template/cookies.png)
-
-# Contributors
-
--   Almost all code by TimMcCool
-    (https://scratch.mit.edu/users/TimMcCool/)
--   Siddhesh (creator of scratchconnect) for some help and the profile
-    comments API
--   DatOneLefty for ScratchDB which is used to fetch stats and ranks
--   Lynx for ScratchData (https://sd.sly-little-fox.ru/api/v1/search?q=)
-
-Source code available on GitHub
-
-# Support
-
-If you need help with your code, leave a comment on TimMcCool's Scratch
-profile: https://scratch.mit.edu/users/TimMcCool/
