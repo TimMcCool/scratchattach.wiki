@@ -46,7 +46,7 @@ session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
 
-# Cloud variables  `scratch3.CloudConnection`
+# Cloud variables
 *Make sure you're using the latest scratchattach version. Update scratchattach with `pip install scratchattach --upgrade`*
 
 **Connect to the Scratch cloud:**
@@ -98,7 +98,7 @@ Requires a connection to Scratch or TurboWarp's cloud (a `CloudConnection` / `Tw
 value = conn.get_var("variable")
 ```
 
-# Encoding / Decoding  `scratch3.Encoding`
+# Encoding / Decoding
 
 To send text to your Scratch project, you can use the built in encoder.
 To decode sent texts in Scratch, download this sprite and add it to your Scratch project: https://scratch3-assets.1tim.repl.co/Encoder.sprite3
