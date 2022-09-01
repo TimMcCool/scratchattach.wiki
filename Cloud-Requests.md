@@ -1,11 +1,3 @@
-# What are Cloud Requests?
-
-Cloud requests make it easy to receive and send data to your Scratch project through cloud variables. They make it possible to external access data like message counts, user stats and more from Scratch projects.
-
-# Questions / help
-
-If you have questions or need help, don't hesitate to ask on the official forum topic: https://scratch.mit.edu/discuss/topic/603418/?page=1
-
 # Basic usage
 
 **Add Cloud Requests to your Scratch project:**
