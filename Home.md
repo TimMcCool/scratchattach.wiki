@@ -155,7 +155,7 @@ events = scratch3.TwCloudEvents("project_id")
 
 # Cloud Requests
 
-*Cloud requests make it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data.*
+*Cloud requests allow Scratch projects and Python to interact - that it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data.*
 
 **[They are documenteds on this page: (check it out!)](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
 
