@@ -55,6 +55,8 @@ client = scratch3.TwCloudRequests(conn)
 ...
 ```
 
+# Examples
+
 **Example 1: Script that loads your message count**
 
 Scratch code:
