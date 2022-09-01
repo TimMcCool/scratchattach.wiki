@@ -1,3 +1,5 @@
+Cloud Requests Framework (inspired by discord.py)
+
 # Basic usage
 
 **Add Cloud Requests to your Scratch project:**
@@ -53,18 +55,6 @@ client = scratch3.TwCloudRequests(conn)
 ...
 ```
 
-# Basic features
-
-- **No length limitation** for the request or the returned data! (If it is too long for one cloud variable, it will be split into multiple cloud variables)
-- Cloud Requests can handle **multiple requests sent at the same time**
-- Requests can also **return lists,** these will be decoded as list in the Scratch project
-- You can freely choose the name of your requests
-- Requests that only return numbers won't be encoded (-> 50% faster!)
-
-# Examples
-
-These examples showcase how cloud requests can be used to access external information from your Scratch project. Try them out!
-
 **Example 1: Script that loads your message count**
 
 Scratch code:
@@ -80,6 +70,8 @@ def message_count(argument1):
     user = scratch3.get_user(argument1)
     return user.message_count()
 ```
+
+The arguments you specify in the Scratch code are given to the Python function.
 
 **Example 2: Script that loads someone's stats**
 
@@ -103,6 +95,14 @@ def foo(argument1):
 
     return return_data
 ```
+
+# Basic features
+
+- **No length limitation** for the request or the returned data! (If it is too long for one cloud variable, it will be split into multiple cloud variables)
+- Cloud Requests can handle **multiple requests sent at the same time**
+- Requests can also **return lists,** these will be decoded as list in the Scratch project
+- You can freely choose the name of your requests
+- Requests that only return numbers won't be encoded (-> 50% faster!)
 
 # Advanced features
 
