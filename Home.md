@@ -332,7 +332,7 @@ project.get_raw_json()
 project.get_creator_agent()
 ```
 
-# Studios  `scratch3.Studio`
+# Studios
 (New in v0.5.0)
 
 **Get a studio:**
