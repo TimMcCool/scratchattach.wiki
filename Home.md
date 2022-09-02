@@ -178,7 +178,7 @@ Get the user that you are logged in with:
 session.get_linked_user()
 ```
 
-You can also get users without logging in:
+You can also get users without logging in: (but then you can't use any functions that require a login, like user.follow(), user.post_comment(), ...)
 ```python
 user = scratch3.get_user("username")
 ```
@@ -253,7 +253,7 @@ user.ocular_status() #Returns information about the user's ocular status, like t
 project = session.connect_project("project_id")
 ```
 
-You can also get projects without logging in:
+You can also get projects without logging in: (but then you can't use any functions that require a login, and you can't get your unshared projects)
 ```python
 project = scratch3.get_project("project_id")
 ```
@@ -339,7 +339,7 @@ project.get_creator_agent()
 ```python
 studio = session.connect_studio("studio_id")
 ```
-You can also get studios without logging in:
+You can also get studios without logging in: (But then you can't use any functions that require a login, like studio.follow(), studio.add_project(), ...)
 ```python
 studio = scratch3.get_studio("studio_id")
 ```
