@@ -380,6 +380,10 @@ studio.set_title("new title")
 studio.open_projects() #Allows everyone to add projects
 studio.close_projects()
 
+studio.turn_off_commenting() # New in v1.0.1
+studio.turn_on_commenting()
+studio.toggle_commenting()
+
 studio.invite_curator("username")
 studio.promote_curator("username")
 studio.remove_curator("username")
@@ -388,7 +392,7 @@ studio.leave() #Removes yourself from the studio
 studio.projects(limit=40, offset=0)
 studio.curators(limit=24, offset=0) #Returns the curators as list of users (scratch3.User)
 studio.managers(limit=24, offset=0)
-studio.activity(limit=24, offset=0)
+studio.activity(limit=24, offset=0) #new in v1.0.1
 ```
 
 # Search / Explore page
