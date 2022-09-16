@@ -122,8 +122,6 @@ By default, this is disabled. How to enable:
 ```py
 client.run(thread=True)
 ```
-***⚠️ Enabling this can increase CPU usage! ⚠️***
-
 If enabled, you can put code below the client.run function.
 
 **Method used to get the cloud variables:** (new in v0.8.4)
@@ -173,10 +171,11 @@ Above requests, you put the decorator `@client.request`.
 You can use this decorator to customize your requests!
 
 *Run request in thread*
-Put this decorator above a request to run it in a thread (this makes it possible to run multiple request simultaneously):
+Put this decorator above a request to run it in a thread (makes it possible to run multiple request simultaneously):
 ```py
 @client.request(thread=True)
 ```
+***Enabling this can increase CPU usage!**
 
 *Disable request:*
 Put this decorator above a request to disable it:
