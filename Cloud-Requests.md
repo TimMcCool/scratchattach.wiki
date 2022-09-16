@@ -172,7 +172,7 @@ You can use this decorator to customize your requests!
 
 *Run request in thread*
 
-***Enabling this can increase CPU usage!*** Put this decorator above a request to run it in a thread (makes it possible to run multiple request simultaneously):
+Put this decorator above a request to run it in a thread (makes it possible to run multiple request simultaneously):
 ```py
 @client.request(thread=True)
 ```
