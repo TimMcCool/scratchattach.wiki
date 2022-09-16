@@ -118,10 +118,11 @@ client.get_timestamp() #Returns the timestamp when the request was sent (in mill
 
 **Run cloud requests in a thread:** (new in v0.9.4)
 
-By default, this is not enabled. How to enable:
+By default, this is disabled. How to enable:
 ```py
 client.run(thread=True)
 ```
+***⚠️ Enabling this can increase CPU usage! ⚠️***
 
 If enabled, you can put code below the client.run function.
 
