@@ -15,7 +15,7 @@ import os
 os.system("pip install -U scratchattach")
 ```
 
-# Logging in
+# Logging in  `scratch3.Session`
 
 **Logging in with username / password:**
 
@@ -46,7 +46,7 @@ session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
 
-# Cloud variables
+# Cloud variables  `scratch3.CloudConnection`
 *Make sure you're using the latest scratchattach version. Update scratchattach with `pip install scratchattach --upgrade`*
 
 **Connect to the Scratch cloud:**
@@ -68,7 +68,9 @@ conn = scratch3.CloudConnection(project_id = "project_id", username="username", 
 Does not require a session.
 
 ```python
-conn = scratch3.TwCloudConnection(project_id = "project_id", username="username")  #optional argument: cloud_host="wss://clouddata.turbowarp.org"
+conn = scratch3.TwCloudConnection(project_id = "project_id", username="username")  
+# Optional argument: cloud_host="wss://clouddata.turbowarp.org"
+# To connect to forkphorus's cloud server, use cloud_host="wss://stratus.turbowarp.org"
 ```
 
 **Set a cloud var:**
@@ -76,8 +78,7 @@ conn = scratch3.TwCloudConnection(project_id = "project_id", username="username"
 New Scratchers can set Scratch cloud variables too.
 
 ```python
-conn.set_var("variable", "value") #the variable name is specified
-without the cloud emoji
+conn.set_var("variable", "value") #the variable name is specified without the cloud emoji
 ```
 
 **Get a Scratch cloud var from the clouddata logs:**
@@ -98,9 +99,15 @@ Requires a connection to Scratch or TurboWarp's cloud (a `CloudConnection` / `Tw
 value = conn.get_var("variable")
 ```
 
-# Encoding / Decoding
+**Close the cloud connection:**
 
-Scratchattach has a built-in encoder. Scratch sprite to decode texts encoded with scratchattach: https://scratch3-assets.1tim.repl.co/Encoder.sprite3
+```python
+conn.disconnect()
+```
+
+# Encoding / Decoding  `scratch3.Encoding`
+
+Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach: https://scratch3-assets.1tim.repl.co/Encoder.sprite3
 
 ```python
 from scratchattach import Encoding
@@ -109,7 +116,7 @@ Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 ```
 
-# Cloud events
+# Cloud events  `scratch3.CloudEvents`
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -153,20 +160,30 @@ events = scratch3.TwCloudEvents("project_id")
 ...
 ```
 
-# Cloud Requests
+**Functions:**
+```py
+events.start(thread=True)
+events.pause()
+events.resume()
+events.stop()
+```
 
-*Cloud requests allow Scratch projects and Python to interact - that it possible to access data like message counts, user stats and more from Scratch projects! They use cloud variables to transmit data.*
+# Cloud Requests  `scratch3.CloudRequests`
 
-**[They are documenteds on this page: (check it out!)](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
+Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact
+
+*This makes it possible to access data like message counts, user stats and more from Scratch projects! Uses cloud variables to transmit data.*
+
+**[Cloud Requests are documented on this page:](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
 
 [https://github.com/TimMcCool/scratchattach/blob/main/CLOUD_REQUESTS.md](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)
 
 If you want to access external information in Scratch projects or store data on an external database, scratchattach's Cloud Requests are ideal for your project:
 - Similar to cloud events, but send back data to the project
 - Automatically encode / decode sent data
-- Tons of extra features.
+- Tons of extra features
 
-# Users
+# Users  `scratch3.User`
 
 **Get a user:**
 ```python
@@ -246,7 +263,7 @@ user.forum_signature_history() #A change log for the user's forum history. Fetch
 user.ocular_status() #Returns information about the user's ocular status, like the status text, the color, and the time of the last update.
 ```
 
-# Projects
+# Projects  `scratch3.Project`
 
 **Get a project:**
 ```python
@@ -319,7 +336,7 @@ project.get_raw_json() #Returns the json of the project content as dict
 project.get_creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
 ```
 
-# Unshared projects
+# Unshared projects  `scratch3.PartialProject`
 
 When connecting / getting a project that you can't access, a `PartialProject` object is returned instead.
 
@@ -332,7 +349,7 @@ project.get_raw_json()
 project.get_creator_agent()
 ```
 
-# Studios
+# Studios  `scratch3.Studio`
 (New in v0.5.0)
 
 **Get a studio:**
@@ -392,7 +409,7 @@ studio.leave() #Removes yourself from the studio
 studio.projects(limit=40, offset=0)
 studio.curators(limit=24, offset=0) #Returns the curators as list of users (scratch3.User)
 studio.managers(limit=24, offset=0)
-studio.activity(limit=24, offset=0) #new in v1.0.1
+studio.activity(limit=24, offset=0) #New in v1.0.1
 ```
 
 # Search / Explore page
@@ -406,9 +423,7 @@ scratch3.search_projects(query="query", mode="trending", language="en", limit=40
 
 scratch3.search_studios(query="query", mode="trending", language="en", limit=40, offset=0)
 
-scratch3.search_comments(query="query") #This will return matching profile comments from all across Scratch. It is based on ScratchData
-
-session.search_posts(query="query", order="newest", page=0) #Searches forum posts. Returns a list of scratch3.ForumPost objects. New in v0.5.5
+session.search_posts(query="query", order="newest", page=0) #Searches forum posts. Returns a list of scratch3.ForumPost objects
 scratch3.search_posts(query="query", order="newest", page=0) #Doesn't require logging in
 ```
 
@@ -446,7 +461,7 @@ session.get_feed(limit=20, offset=0) #Returns your "What's happening" section fr
 session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list
 ```
 
-# Forum topics
+# Forum topics `scratch3.ForumTopic`
 (New in v0.5.5)
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
@@ -481,7 +496,7 @@ topic.update()  #Updates the above data
 
 **Functions:**
 ```python
-topic.posts(page=0, order="oldest") #Returns the topic posts as list of scratch3.ForumPost objects. Possible parameters for "order" are "oldest" and "newest".
+topic.posts(page=0, order="oldest") #Returns the topic posts as list of scratch3.ForumPost objects. Possible parameters for "order" are "oldest" and "newest"
 topic.first_post() #Returns the first topic post as scratch3.ForumPost object
 topic.follow()
 topic.unfollow()
@@ -492,7 +507,7 @@ topic.activity() #Returns an activity / change log for the topic
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-# Forum posts
+# Forum posts `scratch3.ForumPost`
 (New in v0.5.5)
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
@@ -568,3 +583,14 @@ This section explains how to get your Scratch session id from your browser cooki
 3. Then find a cookie called `scratchsessionid` (in the "scratch.mit.edu" » "Cookies" folder). The content of this cookie is your Scratch session id
 
 ![](https://scratch3-assets.1tim.repl.co/template/cookies.png)
+
+# Contributors
+
+- Allmost all code by TimMcCool.
+- See the GitHub repository for full list of contributors.
+- Create a pull request to contribute code yourself.
+
+# Support
+
+If you need help with your code, leave a comment on TimMcCool's Scratch
+profile: https://scratch.mit.edu/users/TimMcCool/
