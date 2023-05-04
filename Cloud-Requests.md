@@ -10,7 +10,7 @@ Then, go to the Scratch website, create a new project and upload the project fil
 
 **How to use with Scratch:**
 
-Copy this code to your Python editor. [How to get your session id](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests#get-your-session-id)
+Copy this code to your Python editor. [How to get your session id](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)
 
 ```py
 import scratchattach as scratch3
