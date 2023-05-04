@@ -126,16 +126,10 @@ If enabled, you can put code below the client.run function.
 
 **Method used to get the cloud variables:** (new in v0.8.4)
 
-By default, the cloud variables will be fetched from the cloud logs:
+By default, the cloud variables will be fetched from the websocket. You can also get the cloud data directly from the websocket (deprecated):
 ```py
 client.run(data_from_websocket=False)
 ```
-
-You can also get the cloud data directly from the websocket:
-```py
-client.run(data_from_websocket=True)
-```
-This will make the response time of your Python code slighty faster, but you will no longer be able to use the `client.get_requester()` function (it will return `None`).
 
 **Change what "FROM_HOST_" cloud vars are used:** (new in v0.9.1)
 ```py
