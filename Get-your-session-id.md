@@ -6,7 +6,8 @@
 4. Then find a cookie named  `scratchsessionid`. The value of this cookie is your Scratch session id 
 
 **There's an alternative way to do it:**
-As of 2023 it doesn't work in all browsers anymore.
+*
+As of 2023 it doesn't work in all browsers anymore.*
 
 1. Open scratch.mit.edu in your browser
 2. Click the 🔒 icon in the URL bar, then click "Cookies"
