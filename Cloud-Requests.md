@@ -245,13 +245,3 @@ def on_error(request, e):
 def on_disabled_request(request):
     print("Received disabled request", request.name, request.requester, request.arguments, request.timestamp, request.id)
 ```
-
-# Get your session id
-
-This section explains how to get your Scratch session id from your browser cookies.
-
-1. Open scratch.mit.edu in your browser
-2. Click the 🔒 icon in the URL bar, then click "Cookies"
-3. Then find a cookie called `scratchsessionid` (in the "scratch.mit.edu" » "Cookies" folder). The content of this cookie is your Scratch session id
-
-![](https://scratch3-assets.1tim.repl.co/template/cookies.png)
