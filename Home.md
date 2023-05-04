@@ -1,3 +1,18 @@
+Scratch API wrapper with support for almost all site features
+
+This library can set cloud variables, follow Scratchers, post comments and do so much more! It has special features that make it easy to transmit data through cloud variables.
+
+**Some functions require logging in to Scratch.**
+**You also need to have the coding language Python installed on your device.**
+*Download Python here if you don't have it: https://www.python.org/downloads/*
+
+The project is maintained by TimMcCool: https://scratch.mit.edu/users/TimMcCool/
+
+[![PyPI status](https://img.shields.io/pypi/status/scratchattach.svg)](https://pypi.python.org/pypi/scratchattach/)
+[![PyPI download month](https://img.shields.io/pypi/dm/scratchattach.svg)](https://pypi.python.org/pypi/scratchattach/)
+[![PyPI version shields.io](https://img.shields.io/pypi/v/scratchattach.svg)](https://pypi.python.org/pypi/scratchattach/)
+[![GitHub license](https://badgen.net/github/license/TimMcCool/scratchattach)](https://github.com/TimMcCool/scratchattach/blob/master/LICENSE)
+
 # Installation
 
 Run the following command in your command prompt
@@ -28,7 +43,7 @@ session = scratch3.login("username", "password")
 `login()` returns a `Session` object that saves your login
 
 **Logging in with a sessionId:**
-*You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/#get-your-session-id)*
+*You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)*
 
 ```python
 import scratchattach as scratch3
@@ -279,9 +294,9 @@ project = scratch3.get_project("project_id")
 ```python
 project.id  #Returns the project id
 project.url  #Returns the project url
+project.title #Returns the project title
 project.author  #Returns the username of the author
 project.comments_allowed  #Returns True if comments are enabled
-project.title
 project.instructions
 project.notes  #Returns the 'Notes and Credits' section
 project.created  #Returns the date of the project creation
@@ -332,7 +347,7 @@ project.toggle_commenting()
 project.remixes(limit=None, offset=0) #Returns the remixes as list of scratch3.Project
 project.studios(limit=None, offset=0) #Returns the studios the project is in as list of dicts
 
-project.download(filename="project_name.sb3", dir="") #Downloads the project to your computer. The downloaded file will only work in the online editor.
+project.download(filename="project_name.sb3", dir="") #Downloads the project to your computer. The downloaded file will only work in the online editor
 project.get_raw_json() #Returns the json of the project content as dict
 project.get_creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
 ```
@@ -344,10 +359,6 @@ When connecting / getting a project that you can't access, a `PartialProject` ob
 **Most attributes and most functions don't work for such projects. However, these still work:**
 ```python
 project.remixes(limit=None, offset=0)
-
-project.download(filename="project_name.sb3", dir="/")
-project.get_raw_json()
-project.get_creator_agent()
 ```
 
 # Studios  `scratch3.Studio`
@@ -574,14 +585,6 @@ scratch3.get_health() #Returns Scratch's health data
 session.backpack(limit=20, offset=0) #Returns the contents of your backpack as dictionary
 session.delete_from_backpack("asset id") #Deletes an asset from your backpack
 ```
-
-# Get your session id
-
-This section explains how to get your Scratch session id from your browser cookies.
-
-1. Open scratch.mit.edu in your browser
-2. Click the 🔒 icon in the URL bar, then click "Cookies"
-3. Then find a cookie called `scratchsessionid` (in the "scratch.mit.edu" » "Cookies" folder). The content of this cookie is your Scratch session id
 
 ![](https://scratch3-assets.1tim.repl.co/template/cookies.png)
 
