@@ -1,4 +1,6 @@
-This page explains how to get your Scratch session id from your browser cookies:
+This page explains how to get your Scratch session id from your browser cookies.
+
+# Way 1
 
 1. Open scratch.mit.edu in your browser
 2. Open the developer tools by pressing fn+F12 or F12.
