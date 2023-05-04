@@ -62,8 +62,8 @@ session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
 
-# Cloud variables  `scratch3.CloudConnection`
-*Make sure you're using the latest scratchattach version. Update scratchattach with `pip install scratchattach --upgrade`*
+# Cloud variables
+`scratch3.CloudConnection`
 
 **Connect to the Scratch cloud:**
 
@@ -121,7 +121,8 @@ value = conn.get_var("variable")
 conn.disconnect()
 ```
 
-# Encoding / Decoding  `scratch3.Encoding`
+# Encoding / Decoding
+`scratch3.Encoding`
 
 Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach: https://scratch3-assets.1tim.repl.co/Encoder.sprite3
 
@@ -132,7 +133,8 @@ Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 ```
 
-# Cloud events  `scratch3.CloudEvents`
+# Cloud events
+`scratch3.CloudEvents`
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -184,7 +186,8 @@ events.resume()
 events.stop()
 ```
 
-# Cloud Requests  `scratch3.CloudRequests`
+# Cloud Requests
+`scratch3.CloudRequests`
 
 Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact
 
@@ -199,7 +202,8 @@ If you want to access external information in Scratch projects or store data on 
 - Automatically encode / decode sent data
 - Tons of extra features
 
-# Users  `scratch3.User`
+# Users
+`scratch3.User`
 
 **Get a user:**
 ```python
@@ -279,7 +283,8 @@ user.forum_signature_history() #A change log for the user's forum history. Fetch
 user.ocular_status() #Returns information about the user's ocular status, like the status text, the color, and the time of the last update.
 ```
 
-# Projects  `scratch3.Project`
+# Projects
+`scratch3.Project`
 
 **Get a project:**
 ```python
@@ -353,7 +358,8 @@ project.get_raw_json() #Returns the json of the project content as dict
 project.get_creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
 ```
 
-# Unshared projects  `scratch3.PartialProject`
+# Unshared projects
+`scratch3.PartialProject`
 
 When connecting / getting a project that you can't access, a `PartialProject` object is returned instead.
 
@@ -362,8 +368,8 @@ When connecting / getting a project that you can't access, a `PartialProject` ob
 project.remixes(limit=None, offset=0)
 ```
 
-# Studios  `scratch3.Studio`
-(New in v0.5.0)
+# Studios
+`scratch3.Studio`
 
 **Get a studio:**
 ```python
@@ -474,8 +480,8 @@ session.get_feed(limit=20, offset=0) #Returns your "What's happening" section fr
 session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list
 ```
 
-# Forum topics `scratch3.ForumTopic`
-(New in v0.5.5)
+# Forum topics
+`scratch3.ForumTopic`
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
 **Get a forum topic:**
@@ -520,8 +526,8 @@ topic.activity() #Returns an activity / change log for the topic
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-# Forum posts `scratch3.ForumPost`
-(New in v0.5.5)
+# Forum posts
+`scratch3.ForumPost`
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
 **Get a forum post:**
