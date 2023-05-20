@@ -49,7 +49,7 @@ Try it out by clicking the block!
 ```python
 import scratchattach as scratch3
 
-conn = scratch3.TwCloudConnection("project_id") #replace with your project id
+conn = scratch3.TwCloudConnection(project_id="project_id") #replace with your project id
 client = scratch3.TwCloudRequests(conn)
 
 ...
