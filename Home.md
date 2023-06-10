@@ -30,7 +30,7 @@ import os
 os.system("pip install -U scratchattach")
 ```
 
-# Logging in
+# Logging in 
 `scratch3.Session`
 
 **Logging in with username / password:**
@@ -62,8 +62,8 @@ session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
 
-# Cloud variables
-`scratch3.CloudConnection`
+# Cloud variables 
+`scratch3.CloudConnection` `scratch3.TwCloudConnection`
 
 **Connect to the Scratch cloud:**
 
@@ -121,7 +121,7 @@ value = conn.get_var("variable")
 conn.disconnect()
 ```
 
-# Encoding / Decoding
+# Encoding / Decoding 
 `scratch3.Encoding`
 
 Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach: https://scratch3-assets.1tim.repl.co/Encoder.sprite3
@@ -133,14 +133,14 @@ Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 ```
 
-# Cloud events
-`scratch3.CloudEvents`
+# Cloud events 
+`scratch3.CloudEvents` `scratch3.TwCloudEvents` `scratch3.WsCloudEvents`
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
 event will be called.*
 
-They do not require a session.
+They do not require a session because they use the clouddata logs to receive cloud updates.
 
 **How to use with Scratch:**
 
@@ -168,12 +168,24 @@ def on_ready():
 events.start()
 ```
 
-**How to use with TurboWarp:** (new in v0.4.7)
+**How to use with TurboWarp:**
 
 ```python
 import scratchattach as scratch3
 
 events = scratch3.TwCloudEvents("project_id")
+
+...
+```
+
+**Cloud events that use a `scratch3.CloudConnection` object to receive cloud updates:**
+
+```python
+import scratchattach as scratch3
+
+session = scratch3.Session("session_id", username="username") #Replace with your data
+conn = session.connect_cloud("project_id")
+events = scratch3.WsCloudEvents("project_id", conn)
 
 ...
 ```
@@ -187,7 +199,7 @@ events.stop()
 ```
 
 # Cloud Requests
-`scratch3.CloudRequests`
+`scratch3.CloudRequests` `scratch3.TwCloudRequests`
 
 Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact
 
@@ -202,7 +214,7 @@ If you want to access external information in Scratch projects or store data on 
 - Automatically encode / decode sent data
 - Tons of extra features
 
-# Users
+# Users 
 `scratch3.User`
 
 **Get a user:**
@@ -244,6 +256,9 @@ user.project_count()
 user.favorites_count() #Returns the amount of projects the user has favorited
 user.studio_count() #Returns the amount of studios the user is curating
 user.studio_following_count()
+
+user.follower_names(limit=40, offset=0) #Returns the followers as list of usernames (strings). New in v1.1.5
+user.following_names(limit=40, offset=0) #Returns the people the user is following as a list of usernames (strings). New in v1.1.5
 
 user.followers(limit=40, offset=0) #Returns the followers as list of scratch3.User objects
 user.following(limit=40, offset=0) #Returns the people the user is following as list of scratch3.User objects
@@ -368,7 +383,7 @@ When connecting / getting a project that you can't access, a `PartialProject` ob
 project.remixes(limit=None, offset=0)
 ```
 
-# Studios
+# Studios 
 `scratch3.Studio`
 
 **Get a studio:**
@@ -526,8 +541,8 @@ topic.activity() #Returns an activity / change log for the topic
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-# Forum posts
-`scratch3.ForumPost`
+# Forum posts `scratch3.ForumPost`
+(New in v0.5.5)
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
 **Get a forum post:**
@@ -602,4 +617,4 @@ session.delete_from_backpack("asset id") #Deletes an asset from your backpack
 # Support
 
 If you need help with your code, leave a comment on TimMcCool's Scratch
-profile: https://scratch.mit.edu/users/TimMcCool/
+profile (https://scratch.mit.edu/users/TimMcCool/) or open an issue on the github repo
