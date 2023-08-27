@@ -117,7 +117,7 @@ client.run(no_packet_loss=True)
 
 **Get the request metadata:**
 
-In your requests, you can use these functions:
+In your requests, you can use these functions (Warning: If you have requests that are running in threads they may not work):
 ```py
 client.get_requester() #Returns the name of the user who sent the request
 client.get_timestamp() #Returns the timestamp of when the request was sent (in milliseconds since 1970)
