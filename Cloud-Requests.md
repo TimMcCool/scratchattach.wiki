@@ -149,9 +149,7 @@ client = scratch3.CloudRequests(conn, ignore_exceptions=False)
 
 The seperator used to join the different arguments is "&". To send more than three arguments from Scratch, join them using "&".
 
-**Change packet length and clouddata log URL:**
-
-Only change this if you know what you are doing.
+**Change packet length and clouddata log URL** (Warning: Only change this if you know what you are doing):
 
 ```py
 client = scratch3.CloudRequests(conn, _log_url="https://clouddata.scratch.mit.edu/logs", _packet_length=220)
