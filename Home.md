@@ -593,14 +593,3 @@ scratch3.get_health() #Returns Scratch's health data
 session.backpack(limit=20, offset=0) #Returns the contents of your backpack as dictionary
 session.delete_from_backpack("asset id") #Deletes an asset from your backpack
 ```
-
-# Contributors
-
-- Allmost all code by TimMcCool.
-- See the GitHub repository for full list of contributors.
-- Create a pull request to contribute code yourself.
-
-# Support
-
-If you need help with your code, leave a comment on TimMcCool's Scratch
-profile (https://scratch.mit.edu/users/TimMcCool/) or open an issue on the github repo
