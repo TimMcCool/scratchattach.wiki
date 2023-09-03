@@ -19,6 +19,8 @@ import os
 os.system("pip install -U scratchattach")
 ```
 
+In this documentation the library is imported as `scratch3` because it's shorter than scratchattach.
+
 # Logging in
 
 **Logging in with username / password:**
