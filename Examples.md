@@ -1,3 +1,5 @@
+# Example scripts
+
 **Set a cloud var with scratchattach:**
 ```py
 import scratchattach as scratch3
@@ -43,3 +45,7 @@ while True:
     user.set_bio(f"My follower count: {follower_count}")
     time.sleep(60) # The follower count is updated every 60 seconds
 ```
+
+# Example projects
+
+Coming soon
