@@ -411,6 +411,7 @@ studio.remove_project("project_id")
 
 studio.set_description("new description")
 studio.set_title("new title")
+studio.set_thumbnail("filename.png") # New in v1.4.5
 studio.open_projects() #Allows everyone to add projects
 studio.close_projects()
 
