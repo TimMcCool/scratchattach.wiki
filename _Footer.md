@@ -1,3 +1,7 @@
+<p align="left">
+  <img width="160" height="133" src="https://github.com/TimMcCool/scratchattach/blob/main/logos/logo_dark_transparent_eyes.svg">
+</p>
+
 [Extended documentation (WIP)](https://scratchattach.readthedocs.io/en/latest/)
 
 [Change log](https://github.com/TimMcCool/scratchattach/blob/main/CHANGELOG.md)
