@@ -52,5 +52,4 @@ Coming soon
 
 # Templates
 
-**replit.com: Template for using scratchattach on replit for setting cloud variables**
-https://replit.com/@1Tim/Scratch-Cloud-Variable-Template?v=1#README.md
+[**replit.com: Template for using scratchattach on replit for setting cloud variables**](https://replit.com/@1Tim/Scratch-Cloud-Variable-Template?v=1#README.md)
