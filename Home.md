@@ -412,7 +412,7 @@ studio.remove_project("project_id")
 
 studio.set_description("new description")
 studio.set_title("new title")
-studio.set_thumbnail(file="filename.png") # New in v1.4.5
+studio.set_thumbnail(file="filename.png") # New in v1.4.5. File must fit Scratch's thumbnail guidelines. Returns a link to the uploaded thumbnail.
 studio.open_projects() #Allows everyone to add projects
 studio.close_projects()
 
