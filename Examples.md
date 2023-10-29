@@ -49,6 +49,7 @@ while True:
 # Example projects
 
 [Check out this repo: https://github.com/mas6y6/scratchattach-examples](https://github.com/mas6y6/scratchattach-examples)
+
 More coming soon 
 
 # Templates
