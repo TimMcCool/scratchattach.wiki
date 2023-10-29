@@ -46,12 +46,12 @@ while True:
     time.sleep(60) # The follower count is updated every 60 seconds
 ```
 
+# Templates
+
+[**replit.com: Template for interacting with Scratch's cloud variables using scratchattach**](https://replit.com/@1Tim/Scratch-Cloud-Variable-Template?v=1#README.md)
+
 # Example projects
 
 [Check out this repo: https://github.com/mas6y6/scratchattach-examples](https://github.com/mas6y6/scratchattach-examples)
 
 More coming soon 
-
-# Templates
-
-[**replit.com: Template for interacting with Scratch's cloud variables using scratchattach**](https://replit.com/@1Tim/Scratch-Cloud-Variable-Template?v=1#README.md)
