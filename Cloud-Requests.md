@@ -37,7 +37,7 @@ Then, run the code.
 
 Now go to the Scratch project. In the `Cloud Requests` sprite, you will find this block:
 
-![image](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cookies_tut_1.png)
+![image](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cr_tut_block.png)
 
 When active, it sends a "ping" request to the Python client. This will call the `ping()` function. The data returned by the function will be sent back to the project.
 Try it out by clicking the block!
