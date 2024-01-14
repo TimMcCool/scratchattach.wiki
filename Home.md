@@ -91,6 +91,8 @@ conn.set_var("variable", "value") #the variable name is specified without the cl
 
 Get Scratch cloud variables:
 
+*⚠️ As of 01/14/2024, these functions are not working because Scratch's clouddata logs are down (they don't load anything)*
+
 ```python
 value = scratch3.get_var("project_id", "variable")
 variables = scratch3.get_cloud("project_id") #Returns a dict with all cloud var values
@@ -131,6 +133,8 @@ event will be called.*
 They do not require a session because they use the clouddata logs to receive cloud updates.
 
 **How to use with Scratch:**
+
+*⚠️ As of 01/14/2024, scratch3.CloudEvents is not working because Scratch's clouddata logs are down (they don't load anything)*
 
 ```python
 import scratchattach as scratch3
