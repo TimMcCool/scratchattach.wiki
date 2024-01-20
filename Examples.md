@@ -53,5 +53,6 @@ while True:
 # Example projects
 
 [Check out this repo: https://github.com/mas6y6/scratchattach-examples](https://github.com/mas6y6/scratchattach-examples)
+[Also: https://github.com/programORdie2/servers24-7](https://github.com/programORdie2/servers24-7)
 
 More coming soon 
