@@ -130,7 +130,7 @@ By default, this is disabled. How to enable:
 ```py
 client.run(thread=True, daemon=False) #set daemon to True to run the request handler in a daemon thread
 ```
-If enabled, you can put code below the client.run function.
+If enabled, you can put code below the client.run function, and you can use `client.stop()` to stop a running cloud requests instance.
 
 **Change what "FROM_HOST_" cloud vars are used:**
 ```py
