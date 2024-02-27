@@ -128,7 +128,7 @@ client.get_exact_timestamp() #Returns the exact timestamp of when the request wa
 
 By default, this is disabled. How to enable:
 ```py
-client.run(thread=True)
+client.run(thread=True, daemon=False) #set daemon to True to run the request handler in a daemon thread
 ```
 If enabled, you can put code below the client.run function.
 
