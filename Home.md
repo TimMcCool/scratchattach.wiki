@@ -425,6 +425,7 @@ studio.toggle_commenting()
 studio.invite_curator("username")
 studio.promote_curator("username")
 studio.remove_curator("username")
+studio.accept_invite() #If there is a pending invite for you, this function will accept it
 studio.leave() #Removes yourself from the studio
 
 studio.projects(limit=40, offset=0)
