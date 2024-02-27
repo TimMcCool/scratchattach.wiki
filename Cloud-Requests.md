@@ -155,6 +155,12 @@ The seperator used to join the different arguments is "&". To send more than thr
 client = scratch3.CloudRequests(conn, _log_url="https://clouddata.scratch.mit.edu/logs", _packet_length=220)
 ```
 
+**Change data source** (not recommended)
+
+```py
+client.run(data_from_websocket=False) #to fetch data from the clouddata logs instead
+```
+
 # Advanced requests
 (new in v1.0.0)
 
