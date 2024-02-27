@@ -119,13 +119,10 @@ from scratchattach import Encoding
 
 Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
-```
 
-**Customize the encoder:**
-```py
 scratch3.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
 Encoding.replace_char("old_char", "new_char") #replaces a character in the list used by the encoder. Don't forget to replace the character in the customes of the Scratch sprite too.
-
+```
 # Cloud events
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
