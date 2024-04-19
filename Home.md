@@ -70,8 +70,7 @@ conn = scratch3.CloudConnection(project_id = "project_id", username="username", 
 
 ```python
 conn = scratch3.connect_tw_cloud("project_id", purpose="your use case (optional)", contact="your email or other contact info (optional)")
-# Optional arguments: purpose and contact
-# Providing these arguments allows TurboWarp understand what you're using their cloud server for
+# Optional arguments: purpose and contact (providing these arguments allows TurboWarp understand what you're using their cloud server for)
 # Warning: TurboWarp may block bots that cause excessive cloud traffic without providing their purpose
 ```
 
