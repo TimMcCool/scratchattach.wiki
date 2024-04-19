@@ -71,7 +71,7 @@ conn = scratch3.CloudConnection(project_id = "project_id", username="username", 
 ```python
 conn = scratch3.connect_tw_cloud("project_id", purpose="your use case (optional)", contact="your email or other contact info (optional)")
 # Optional arguments: purpose and contact
-# Providing these arguments allows TurboWarp understand what you're using their cloud server for.
+# Providing these arguments allows TurboWarp to understand what you're using their cloud server for.
 # Warning: TurboWarp may block bots that cause excessive cloud traffic without providing their purpose
 ```
 
@@ -103,8 +103,8 @@ Get TurboWarp cloud variables:
 *Do not spam these methods, they create a new cloud connection everytime they are called*
 
 ```python
-value = scratch3.get_tw_var("project_id", "variable")
-variables = scratch3.get_tw_cloud("project_id")
+value = scratch3.get_tw_var("project_id", "variable", purpose="your use case (optional)", contact="your email or other contact info (optional)")
+variables = scratch3.get_tw_cloud("project_id", purpose="your use case (optional)", contact="your email or other contact info (optional)")
 ```
 
 **Close the cloud connection:**
@@ -165,7 +165,7 @@ events.start()
 ```python
 import scratchattach as scratch3
 
-events = scratch3.TwCloudEvents("project_id")
+events = scratch3.TwCloudEvents("project_id", purpose="your use case (optional)", contact="your email or other contact info (optional)")
 
 ...
 ```
