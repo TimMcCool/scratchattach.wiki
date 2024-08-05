@@ -1,4 +1,4 @@
-Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact
+Cloud Requests Framework (inspired by the commands.Bot class of a Python library for a popular chat website) that allows Scratch projects and Python to interact
 
 # Basic usage
 
