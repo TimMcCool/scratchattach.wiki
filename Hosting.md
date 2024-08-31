@@ -2,7 +2,7 @@ If you want your Python code to run 24/7, you'll either need to use a hosting se
 
 # Free services
 
-## ScratcHost
+## ScratchHost
 
 **[Link: panel.justablock.online](panel.justablock.online)**
 
