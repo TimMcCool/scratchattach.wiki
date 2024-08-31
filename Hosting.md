@@ -1,4 +1,4 @@
-If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting options. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
+If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting services. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
 
 # Free services
 
