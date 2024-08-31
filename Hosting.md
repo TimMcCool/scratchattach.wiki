@@ -30,7 +30,9 @@ A platform offering Container as a service (CaaS). This allows you to use any co
 
 You'll need to add a Flask app and a Dockerfile to your app. Also, you'll need to put your code in a GitHub repository because Back4app uses that as source. To get started, fork this template from GitHub: https://github.com/templates-back4app/containers-python-flask-sample/blob/main/app.py
 
-Edit your Python code so that the lines executing your backend server (like `client.run()` or `events.start()`) are inside a `def run():` function. Then, add a `backend_code.py` file with your Python code. Go to the `app.py` file and add this code to line 2:
+Edit your Python code so that the lines executing your backend server (like `client.run()` or `events.start()`) are inside a `def run():` function.
+
+Then, add a `backend_code.py` file with your Python code. Go to the `app.py` file and add this code to line 2:
 
 ```py
 from threading import Thread
