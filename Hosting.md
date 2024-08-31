@@ -1,4 +1,4 @@
-If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting options.
+If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting options. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
 
 # Free services
 
@@ -64,3 +64,17 @@ Remix this glitch template: [https://glitch.com/edit/#!/remix/python3web](https:
 **Warning:**
 
 Your app will only stay awake if you ping it. Unfortunately, popular options like uptimerobot.com are blocked and don't work.
+
+# Paid services
+
+## 1. Replit
+
+**[Link: replit.com](replit.com)**
+
+Offers different tiers for hosting Python code. Very easy to set up. However, replit's pricing has skyrocketed over the last two years and is now pretty expensive. 
+
+## 2. IONOS VPS
+
+**[Link: https://www.ionos.com/servers/vps](https://www.ionos.com/servers/vps)**
+
+Offers cheap VPS for hosting any kind of code. The lowest tier offered is enough for hosting scratchattach backends. However, a VPS is way harder to set up than other hosting options.
