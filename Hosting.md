@@ -78,3 +78,5 @@ Offers different tiers for hosting Python code. Very easy to set up. However, re
 **[Link: ionos.com/servers/vps](https://www.ionos.com/servers/vps)**
 
 Offers cheap VPS (Virtual private servers) for hosting any kind of code. The lowest tier offered is enough for hosting scratchattach backends. However, a VPS is way harder to set up than other hosting options.
+
+*Not sponsered. The `Easy of use` rating takes factors like the time required to set up into account, but isn't purely objective.`
