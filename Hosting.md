@@ -32,7 +32,7 @@ You'll need to add a Flask app and a Dockerfile to your app. Also, you'll need t
 
 Edit your Python code so that the lines executing your backend server (like `client.run()` or `events.start()`) are inside a `def run():` function.
 
-Then, add a `backend_code.py` file with your Python code. Go to the `app.py` file and add this code to line 2:
+Then, add a `backend_code.py` file and paste your Python code to it. Go to the `app.py` file and add this code to line 2:
 
 ```py
 from threading import Thread
