@@ -4,7 +4,7 @@ If you want your Python code to run 24/7, you'll either need to use a hosting se
 
 ## 1. ScratchHost
 
-**[Link: panel.justablock.online](panel.justablock.online)**
+**[Link: panel.justablock.online](https://panel.justablock.online)**
 
 A hosting service built specifically for hosting scratchattach backends. Operated by [justablock](https://scratch.mit.edu/users/justablock/) and [Ryan_shamu_YT](https://scratch.mit.edu/users/Ryan_shamu_YT/).
 - 100% free
@@ -22,7 +22,7 @@ The platform is still under construction and may not always be available.
 
 ## 2. Back4app
 
-**[Link: back4app.com](back4app.com)**
+**[Link: back4app.com](https://back4app.com)**
 
 A platform offering Container as a service (CaaS). This allows you to use any coding language.
 - On free plan, you get 600 free deploy hours per month. This means your app will run for 26 days per month.
@@ -51,7 +51,7 @@ Your app will only stay awake if you ping it using a pinger like uptimerobot.com
 
 ## 3. glitch
 
-**[Link: glitch.com](glitch.com)**
+**[Link: glitch.com](https://glitch.com)**
 
 A platform primarily for hosting JavaScript code that also allows hosting Python 3 code.
 - 100% free
@@ -69,12 +69,12 @@ Your app will only stay awake if you ping it. Unfortunately, popular options lik
 
 ## 1. Replit
 
-**[Link: replit.com](replit.com)**
+**[Link: replit.com](https://replit.com)**
 
 Offers different tiers for hosting Python code. Very easy to set up. However, replit's pricing has skyrocketed over the last two years and is now pretty expensive. 
 
 ## 2. IONOS VPS
 
-**[Link: https://www.ionos.com/servers/vps](https://www.ionos.com/servers/vps)**
+**[Link: ionos.com/servers/vps](https://www.ionos.com/servers/vps)**
 
 Offers cheap VPS (Virtual private servers) for hosting any kind of code. The lowest tier offered is enough for hosting scratchattach backends. However, a VPS is way harder to set up than other hosting options.
