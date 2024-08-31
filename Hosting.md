@@ -2,7 +2,7 @@ If you want your Python code to run 24/7, you'll either need to use a hosting se
 
 # Free services
 
-## ScratchHost
+## 1. ScratchHost
 
 **[Link: panel.justablock.online](panel.justablock.online)**
 
@@ -20,13 +20,13 @@ On the created server, go to "Files", add a new file called "app.py" and paste y
 
 The platform is still under construction, therefore it isn't very reliable at the moment.
 
-## Back4app
+## 2. Back4app
 
 **[Link: back4app.com](back4app.com)**
 
 A platform offering Container as a service (CaaS). This allows you to use any coding language.
 - On free plan, you get 600 free deploy hours per month. This means your app will run for 26 days per month.
-- Ease of setup: 5/10
+- Ease of setup: 6/10
 
 **How to use:**
 
@@ -47,5 +47,20 @@ If everything was done correctly, your code should be executed as soon as the co
 
 **Warning:**
 
-If your app doesn't receive network traffic, it will fall asleep after 30 minutes. Therefore you need to ping your app using a pinger like uptimerobot.com.
+Your app will only stay awake if you ping it using a pinger like uptimerobot.com.
 
+## 3. glitch
+
+**[Link: glitch.com](glitch.com)**
+
+A platform primarily for hosting JavaScript code that also allows hosting Python 3 code.
+- 100% free
+- Ease of setup: 4/10
+
+**How to use:**
+
+Remix this glitch template: [https://glitch.com/edit/#!/remix/python3web](https://glitch.com/edit/#!/remix/python3web)
+
+**Warning:**
+
+Your app will only stay awake if you ping it. Unfortunately, popular options like uptimerobot.com are blocked and don't work.
