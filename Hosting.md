@@ -25,7 +25,7 @@ The platform is still under construction and may not always be available.
 **[Link: back4app.com](https://back4app.com)**
 
 A platform offering Container as a service (CaaS). This allows you to use any coding language.
-- On free plan, you get 600 free deploy hours per month. This means your app will run for 26 days per month.
+- On free plan, you get 600 free deploy hours per month. This means your app will run for 25 days per month.
 - Ease of setup: 6/10
 
 **How to use:**
