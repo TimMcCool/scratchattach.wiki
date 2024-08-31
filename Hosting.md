@@ -12,7 +12,7 @@ A hosting service built specifically for hosting scratchattach backends. Operate
 
 **How to use:**
 
-To host on this service, go to the store, click "Create server", select "Coding languages" as server nest and "Python" as server egg. On the created server, go to "Files", add a new file called "app.py" and paste your Python code there. When you start the server, the "app.py" file will be executed.
+Go to the store, click "Create server", select "Coding languages" as server nest and "Python" as server egg. On the created server, go to "Files", add a new file called "app.py" and paste your Python code there. When you start the server, the "app.py" file will be executed.
 
 **Warning:**
 
