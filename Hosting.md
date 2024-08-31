@@ -18,7 +18,7 @@ On the created server, go to "Files", add a new file called "app.py" and paste y
 
 **Warning:**
 
-The platform is still under construction, therefore it isn't very reliable at the moment.
+The platform is still under construction and may not always be available.
 
 ## 2. Back4app
 
