@@ -32,9 +32,7 @@ A platform offering Container as a service (CaaS). This allows you to use any co
 
 To get started, fork this template on GitHub: https://github.com/templates-back4app/containers-python-flask-sample/blob/main/app.py
 
-Edit your Python code so that the lines executing your backend server (like `client.run()` or `events.start()`) are inside a `def run():` function.
-
-Then, add a `backend_code.py` file and paste your Python code to it. Go to the `app.py` file and add this code to line 2:
+Edit your Python code so that the lines executing your backend server (like `client.run()` or `events.start()`) are inside a `def run():` function. Then, add a `backend_code.py` file and paste your Python code to it. Go to the `app.py` file and add this code to line 2:
 
 ```py
 from threading import Thread
