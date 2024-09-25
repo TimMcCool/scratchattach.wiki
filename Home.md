@@ -10,15 +10,12 @@ Run the following command in your command prompt
 pip install -U scratchattach
 ```
 
-**OR**
-
-Add this to your Python code:
-```python
-import os
-
-os.system("pip install -U scratchattach")
+If this doesn't work, pip was not added to path when you installed Python. Try running:
+```
+python -m pip install -U scratchattach
 ```
 
+If this doesn't wor, 
 # Logging in
 
 **Logging in with username / password:**
