@@ -15,7 +15,6 @@ If this doesn't work, pip was not added to path when you installed Python. Try r
 python -m pip install -U scratchattach
 ```
 
-If this doesn't wor, 
 # Logging in
 
 **Logging in with username / password:**
