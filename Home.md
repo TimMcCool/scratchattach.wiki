@@ -4,8 +4,9 @@
 
 # Installation
 
-Run the following command in your command prompt
+Run one the following commands in your command prompt
 ```
+pip install -U scratchattach
 python -m pip install -U scratchattach
 ```
 
