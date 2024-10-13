@@ -5,21 +5,15 @@ Note: This page is currently being worked on. It already includes some features 
 
 # Installation
 
-**Installation:**
-
 Run the following command in your command prompt / shell:
 
 ```
 pip install -U scratchattach
 ```
 
-If this doesn't work, try running:
-```
-python -m pip install -U scratchattach
-```
 # Logging in
 
-**Logging in with username / password:**
+**Logging in with username / password:** -> sa.Session
 
 ```python
 import scratchattach as sa
@@ -27,7 +21,7 @@ import scratchattach as sa
 session = sa.login("username", "password")
 ```
 
-**Logging in with a session id:**
+**Logging in with a session id:** -> sa.Session
 
 *You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)*
 
@@ -37,7 +31,7 @@ import scratchattach as sa
 session = sa.login_by_id("session", username="username") #The username field is case sensitive and optional (you only need to set it when you're on replit)
 ```
 
-**Logging in with a session string:**
+**Logging in with a session string:** -> sa.Session
 
 *This is a scratchattach-specific authentication method. After logging in with user and password, your session string is saved in `session.session_string`. This string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
 
@@ -49,17 +43,23 @@ session = sa.login_by_session_string("session_string")
 
 ## sa.Session class
 
-The login methods above all return a `scratchattach.site.session.Session` (also called `sa.Session`) object that saves your login.
+(scratchattach.site.session.Session)
+
+Represents a Scratch log in / session. Stores authentication data (session id and xtoken).
 
 **Attributes:**
 ```py
-session.session_id #Returns the associated session id
+session.id #Returns the associated session id
 session.xtoken
 session.email #Returns the email address associated with the account
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status
 session.banned #Returns True if the associated account is banned
 ```
+
+**Functions (selection):**
+```
+
 
 # Cloud variables
 
