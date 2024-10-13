@@ -36,8 +36,6 @@ sa.login("user", "password").connect_user("user2").projects()[0].comment_by_id("
 **Logging in with username / password:**
 
 ```python
-import scratchattach as sa
-
 session = sa.login("username", "password")
 ```
 
@@ -46,8 +44,6 @@ session = sa.login("username", "password")
 *You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)*
 
 ```python
-import scratchattach as sa
-
 session = sa.login_by_id("session", username="username") #The username field is case sensitive and optional (you only need to set it when you're on replit)
 ```
 
@@ -56,8 +52,6 @@ session = sa.login_by_id("session", username="username") #The username field is 
 *This is a scratchattach-specific authentication method. After logging in with your username and password, your session string is saved in the `session.session_string` attribute. This encrypted string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
 
 ```python
-import scratchattach as sa
-
 session = sa.login_by_session_string("session_string")
 ```
 
@@ -78,36 +72,20 @@ session.banned #Returns True if the associated account is banned
 
 # Cloud variables
 
-**Connect to the Scratch cloud:**
-
-With a `Session` object:
+**Connect a cloud:**
 
 ```python
-conn = session.connect_cloud("project_id")
+cloud = session.connect_cloud("project_id") #connects any cloud (by default Scratch one's)
+cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud
+cloud = session.connect_tw_cloud("project_id") # connects TurboWarp's cloud
 ```
 
-Directly with a sessionId (cookie connect):
-
+**Get a cloud without logging in:** *When getting Scratch's cloud this way, setting cloud vars won't work*
+ 
 ```python
-conn = scratch3.CloudConnection(project_id = "project_id", username="username", session_id="sessionId")
-```
-
-**Connect to the TurboWarp cloud:**
-
-```python
-conn = scratch3.connect_tw_cloud("project_id", purpose="(optional) your use case", contact="(optional) your Scratch account or other contact info")
-# Optional arguments: purpose and contact
-# Providing these arguments allows TurboWarp to understand what you're using their cloud server for.
-# Warning: TurboWarp may block bots that cause excessive cloud traffic without providing their purpose
-```
-
-Alternative ways to do connect to the TurboWarp cloud:
-
-```py
-conn = session.connect_tw_cloud("project_id")
-conn = scratch3.TwCloudConnection(project_id = "project_id", username="username", cloud_host="wss://clouddata.turbowarp.org")  
-# Optional argument: cloud_host (for connecting to custom websockets)
-# To connect to forkphorus's cloud server, use cloud_host="wss://stratus.turbowarp.org"
+cloud = sa.get_cloud("project_id") #getsany cloud (by default Scratch one's)
+cloud = sa.get_scratch_cloud("project_id") # gets Scratch's cloud
+cloud = sa.get_tw_cloud("project_id") # gets TurboWarp's cloud
 ```
 
 **Set a cloud var:**
