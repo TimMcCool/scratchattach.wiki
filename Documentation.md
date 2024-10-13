@@ -11,7 +11,23 @@ Run the following command in your command prompt / shell:
 pip install -U scratchattach
 ```
 
-# Logging in
+Then, import the library in Python using:
+
+```python
+import scratchattach as sa
+```
+
+# Usage with and without a login
+
+**Entrypoint with a login:** scratchattach allows you to login with your username / password or with your session id (see below). The login functions all return a `sa.Session` object saving the login. These methods can be used to connect users, projects, clouds and lots of other stuff.
+
+Methods starting with `session.connect_` (like `session.connect_user("username")` will return an object that is connected to the session and allows performing actions that require a login (like `user.follow()`).
+
+The session used to connect this object will also be connected to objects emerging from this object (like the `sa.Project` objects returned by `user.projects()`, which hence also allow calling methods that requiring authentication.
+
+**Entrypoint without a login:** scratchattach also allows getting data without logging in, by using methods starting with `sa.get_` (like `sa.get_user("username")`. However, the returned object will not be connected to a session and therefore can't be used to perfom actions that require authentication, so be careful when using these methods.
+
+## Logging in
 
 **Logging in with username / password:**
 
@@ -55,8 +71,6 @@ session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
 ```
-
-`sa.Session` objects can be used to 
 
 # Cloud variables
 
