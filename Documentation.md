@@ -43,23 +43,20 @@ session = sa.login_by_session_string("session_string")
 
 ## sa.Session class
 
-(scratchattach.site.session.Session)
-
-Represents a Scratch log in / session. Stores authentication data (session id and xtoken).
+(scratchattach.site.session.Session) Represents a Scratch log in / session. Stores authentication data (session id and xtoken).
 
 **Attributes:**
 ```py
-session.id #Returns the associated session id
+session.id #The session id associated with the login
+session.username #The username associated with the login
 session.xtoken
-session.email #Returns the email address associated with the account
+session.email #Returns the email address associated with the logged in account
 session.new_scratcher #Returns True if the associated account is a New Scratcher
-session.mute_status
+session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
 ```
 
-**Functions (selection):**
-```
-
+`sa.Session` objects can be used to 
 
 # Cloud variables
 
