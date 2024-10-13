@@ -1,11 +1,20 @@
+Note: This page is currently being worked on. It already includes some features that only exist in v2, a version not released yet.
+
 **You need to have the coding language Python installed on your device.**
 *Download Python here if you don't have it: https://www.python.org/downloads/*
 
 # Installation
 
-**Run one the following commands in your command prompt**
+**Installation:**
+
+Run the following command in your command prompt / shell:
+
 ```
 pip install -U scratchattach
+```
+
+If this doesn't work, try running:
+```
 python -m pip install -U scratchattach
 ```
 
@@ -14,21 +23,34 @@ python -m pip install -U scratchattach
 **Logging in with username / password:**
 
 ```python
-import scratchattach as scratch3
+import scratchattach as sa
 
-session = scratch3.login("username", "password")
+session = sa.login("username", "password")
 ```
 
-`login()` returns a `Session` object that saves your login
+**Logging in with a session id:**
 
-**Logging in with a sessionId:**
 *You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)*
 
 ```python
-import scratchattach as scratch3
+import scratchattach as sa
 
-session = scratch3.Session("sessionId", username="username") #The username field is case sensitive
+session = sa.login_by_id("session", username="username") #The username field is case sensitive and optional (you only need to set it when you're on replit)
 ```
+
+**Logging in with a session string:**
+
+*This is a scratchattach-specific authentication method. After logging in with user and password, your session string is saved in `session.session_string`. This string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
+
+```python
+import scratchattach as sa
+
+session = sa.login_by_session_string("session_string")
+```
+
+## sa.Session
+
+All of the login methods will return a `scratchattach.site.session.Session` (also called `sa.Session`) object that saves your login.
 
 **Attributes:**
 ```py
