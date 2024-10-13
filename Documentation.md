@@ -29,7 +29,7 @@ The session used to connect this object will also be connected to objects emergi
 sa.login("user", "password").connect_user("user2").projects()[0].comment_by_id("id").reply("content")
 ```
 
-**Entrypoint without a login:** scratchattach also allows getting data without logging in, by using methods starting with `sa.get_` (like `sa.get_user("username")`. However, the returned object will _not _be connected to a session and therefore can't be used to perfom actions that require authentication, **so be careful when using these methods.**
+**Entrypoint without a login:** scratchattach also allows getting data without logging in, by using methods starting with `sa.get_` (like `sa.get_user("username")`. However, the returned object will NOT be connected to a session and therefore can't be used to perfom actions that require authentication, **so be careful when using these methods.**
 
 ## Logging in
 
