@@ -17,7 +17,6 @@ If this doesn't work, try running:
 ```
 python -m pip install -U scratchattach
 ```
-
 # Logging in
 
 **Logging in with username / password:**
