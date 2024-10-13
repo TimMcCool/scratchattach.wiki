@@ -47,7 +47,7 @@ import scratchattach as sa
 session = sa.login_by_session_string("session_string")
 ```
 
-## sa.Session
+## Sessions: sa.Session
 
 All of the login methods will return a `scratchattach.site.session.Session` (also called `sa.Session`) object that saves your login.
 
