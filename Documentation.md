@@ -75,23 +75,23 @@ session.banned #Returns True if the associated account is banned
 **Connect a cloud:**
 
 ```python
-cloud = session.connect_cloud("project_id") #connects any cloud (by default Scratch one's)
-cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud
-cloud = session.connect_tw_cloud("project_id") # connects TurboWarp's cloud
+cloud = session.connect_cloud("project_id") #connects any cloud (by default Scratch one's). Returns a sa.ScratchCloud object by default
+cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud. Returns a sa.ScratchCloud object by default
+cloud = session.connect_tw_cloud("project_id") # connects TurboWarp's cloud. Returns a sa.TwCloud object by default
 ```
 
-**Get a cloud without logging in:** *When getting Scratch's cloud this way, setting cloud vars won't work*
+**Get a cloud without logging in:** *When getting Scratch's cloud this way, setting cloud vars isn't possible with the returned object*
  
 ```python
-cloud = sa.get_cloud("project_id") #getsany cloud (by default Scratch one's)
-cloud = sa.get_scratch_cloud("project_id") # gets Scratch's cloud
-cloud = sa.get_tw_cloud("project_id") # gets TurboWarp's cloud
+cloud = sa.get_cloud("project_id") #getsany cloud (by default Scratch one's). Returns a sa.ScratchCloud object by default
+cloud = sa.get_scratch_cloud("project_id") # gets Scratch's cloud. Returns a sa.ScratchCloud object by default
+cloud = sa.get_tw_cloud("project_id") # gets TurboWarp's cloud. Returns a sa.TwCloud object by default
 ```
 
 **Set a cloud var:**
 
 ```python
-conn.set_var("variable", "value") #the variable name is specified without the cloud emoji
+cloud.set_var("variable", "value") #the variable name is specified without the cloud emoji
 ```
 
 **Get a cloud var:**
