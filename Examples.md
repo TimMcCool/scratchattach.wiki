@@ -49,10 +49,6 @@ while True:
     time.sleep(60) # Waits 60 seconds before updating the section again. 
 ```
 
-# Templates
-
-[**replit.com: Template for interacting with Scratch's cloud variables using scratchattach**](https://replit.com/@1Tim/Scratch-Cloud-Variable-Template?v=1#README.md)
-
 # Example projects
 
 Warning: These examples still use scratchattach v1 and are therefore outdated
