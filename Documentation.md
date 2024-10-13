@@ -26,7 +26,7 @@ Methods starting with `session.connect_` (like `session.connect_user("username")
 The session used to connect this object will also be connected to objects emerging from this object (like the `sa.Project` objects returned by `user.projects()`, which hence also allow calling methods that requiring authentication. This makes it possible to run code like this without having to worry about staying authenticated:
 
 ```py
-sa.login("username", "password").connect_user("username2").projects()[0].comment_by_id("comment_id").reply("content")
+sa.login("user", "password").connect_user("user2").projects()[0].comment_by_id("id").reply("content")
 ```
 
 **Entrypoint without a login:** scratchattach also allows getting data without logging in, by using methods starting with `sa.get_` (like `sa.get_user("username")`. However, the returned object will not be connected to a session and therefore can't be used to perfom actions that require authentication, so be careful when using these methods.
