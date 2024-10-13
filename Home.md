@@ -40,7 +40,7 @@ Report bugs by opening an issue on this repository. If you need help or guideanc
 
 - [Change log](https://github.com/TimMcCool/scratchattach/blob/main/CHANGELOG.md)
 
-To contribute code, open a Pull Request on GitHub
+Contribute code by opening a pull request on this repository.
 
 # ️Example usage
 
