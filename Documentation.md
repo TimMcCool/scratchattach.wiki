@@ -78,7 +78,9 @@ cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud. 
 cloud = session.connect_tw_cloud("project_id") # connects TurboWarp's cloud. Returns a sa.TwCloud object by default
 ```
 
-**Get a cloud without logging in:** *Any methods that require authentication will not work on the returned object*
+**Get a cloud without logging in:**
+
+*Warning: Any methods that require authentication will not work on the returned object*
  
 ```python
 cloud = sa.get_cloud("project_id") 
