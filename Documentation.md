@@ -152,25 +152,11 @@ cloud_activity.actor() # Returns the user who performed the activity as sa.User 
 cloud_activity.project() # Returns the project the activity was performed on as sa.Project object
 ```
 
-# Encoding / Decoding
-
-Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach (click the link to download it): https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3
-
-```python
-from scratchattach import Encoding
-
-Encoding.encode("input") #will return the encoded text
-Encoding.decode("encoded") #will decode an encoded text
-
-scratch3.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
-Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
-```
-
 ## Fully customized clouds (advanced)
 
 **Option 1: sa.CustomCloud class**
 
-Get a cloud that allows customizing all attributes:
+This class allows getting a cloud with fully customizable attributes:
 
 ```py
 cloud = sa.CustomCloud(
@@ -201,6 +187,19 @@ class MyCloud(sa.BaseCloud):
         # Insert your custom code for the set_var function here
 
         super().set_var(variable, value)
+```
+# Encoding / Decoding
+
+Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach (click the link to download it): https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3
+
+```python
+from scratchattach import Encoding
+
+Encoding.encode("input") #will return the encoded text
+Encoding.decode("encoded") #will decode an encoded text
+
+scratch3.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
+Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
 ```
 
 # Cloud events
