@@ -95,13 +95,6 @@ It's now possible to send data to the Scratch project anytime without a priorly 
 client.send("message to send")
 ```
 
-**no_packet_loss mode:** (new in v1.1.9)
-
-Disabled by default. When enabled, the request handler will reconnect to the cloud websocket after every single request to make sure there is absolutely no packet loss. This however causes the request handler to respond slower. How to enable no_packet_loss:
-```py
-client.run(no_packet_loss=True)
-```
-
 **Get the request metadata:**
 
 In your requests, you can use these functions (since v2.0, they also work for requests running in threads):
@@ -111,42 +104,11 @@ client.get_timestamp() #Returns the timestamp of when the request was sent (in m
 client.get_exact_timestamp() #Returns the exact timestamp of when the request was sent (fetches it from the clouddata logs). New in v1.2.6
 ```
 
-**Run cloud requests in a thread:**
-
-By default, this is enabled.
-```py
-client.run(thread=True, daemon=False) #set daemon to True to run the request handler in a daemon thread
-```
-If enabled, you can put code below the client.run function, and you can use `client.stop()` to stop a running cloud requests instance. Use `client.hard_stop()` to stop
-
-**Change what "FROM_HOST_" cloud vars are used:**
-```py
-client = scratch3.CloudRequests(conn, used_cloud_vars=["1","2","3","4","5",...])
-```
-This allows you to set what "FROM_HOST_" cloud variables the Python script uses to send data back to your project. You can remove unused "FROM_HOST_" cloud variables from the Scratch project.
-
-**Ignore exceptions:**
-
-By default, the request handler will ignore exceptions occuring in your requests. You can also make it raise these exceptions instead:
-```py
-client = scratch3.CloudRequests(conn, ignore_exceptions=False)
-```
+-- This part of the docs is still WIP --
 
 **Send more than two arguments:**
 
 The seperator used to join the different arguments is "&". To send more than three arguments from Scratch, join them using "&".
-
-**Change packet length and clouddata log URL** (Warning: Only change this if you know what you are doing):
-
-```py
-client = scratch3.CloudRequests(conn, _log_url="https://clouddata.scratch.mit.edu/logs", _packet_length=220)
-```
-
-**Change data source** (not recommended)
-
-```py
-client.run(data_from_websocket=False) #to fetch data from the clouddata logs instead
-```
 
 # Advanced requests
 (new in v1.0.0)
