@@ -112,7 +112,7 @@ client = cloud.requests(used_cloud_vars=["1", "2", "3", "4", "5", "6", "7", "8",
 
 No packet loss will make cloud requests reconnect before every sent back request. This eliminates packet loss.
 ```py
-client = cloud.requests(no_packet_loss=False)
+client = cloud.requests(no_packet_loss=True)
 ```
 **Send more than two arguments:**
 
