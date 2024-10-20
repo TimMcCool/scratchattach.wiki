@@ -176,7 +176,9 @@ Encoding.replace_char("old_char", "new_char") #replaces a character in the above
 sets / creates / deletes a cloud var on the given project, an
 event will be called.*
 
-All classes inheriting from `sa.BaseCloud` have the `.events()` method that returns a `scratchattach.event_handlers.cloud_events.CloudEvents` (inherited from `sa.BaseCloudEvents`) object.
+All classes inheriting from `sa.BaseCloud` have the `.events()` method that returns a cloud event handler.
+
+The cloud event handler's class is `scratchattach.event_handlers.cloud_events.CloudEvents`. This class is inherited from `sa.BaseCloudEvents`.
 
 **How to use with Scratch's cloud (data from websocket):**
 
@@ -228,9 +230,10 @@ events = cloud.events()
 ...
 ```
 
-**Methods:**
+In scratchattach, all event handlers inheriting from `sa.BaseEventHandler` have these methods:
+
 ```py
-events.start(thread=True)
+events.start(thread=True, ignore_exceptions=True)
 events.pause()
 events.resume()
 events.stop()
