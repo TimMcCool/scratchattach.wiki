@@ -433,14 +433,20 @@ Scratchattach provides a filterbot framework that can be used to automatically d
 project = session.connect_project("project_id") # Returns a sa.Project object
 ```
 
-**Create a new project:** (warning: Never spam this method)
+**Create a new project:** (never spam this method)
 ```py
 project = session.create_project(title="title") # Returns a sa.Project object representing the created project. Optional keyword arguments: parent_id and project_json
 ```
 
 **Get a project without logging in:** (methods that require authentication, like project.love(), will not work on the returned object)
 
+```py
 project = sa.get_project("project_id") # Returns a sa.Project object. Warning: Any methods that require authentication will not work on the returned object
+```
+
+## sa.Project class
+
+Represents a Scratch project. Located in scratchattach.site.project. Inherited from the base class sa.BaseSiteComponent.
 
 **Attributes:**
 
