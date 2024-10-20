@@ -59,7 +59,7 @@ session = sa.login_by_session_string("session_string") #Returns a sa.Session obj
 
 ## sa.Session class
 
-Represents and stores a Scratch login / session. Located in `scratchattach.site.session`. Inherited from `sa.BaseSiteComponent`.
+Represents and stores a Scratch login / session. Located in `scratchattach.site.session`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```py
@@ -178,7 +178,7 @@ event will be called.*
 
 All classes inheriting from `sa.BaseCloud` have the `.events()` method that returns a cloud event handler.
 
-The cloud event handler's class is `scratchattach.event_handlers.cloud_events.CloudEvents`. This class is inherited from `sa.BaseCloudEvents`.
+The cloud event handler's class is `scratchattach.event_handlers.cloud_events.CloudEvents`. This class is inheriting from the base class `sa.BaseEventHandler`.
 
 **How to use with Scratch's cloud (data from websocket):**
 
