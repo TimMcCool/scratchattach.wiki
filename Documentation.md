@@ -98,7 +98,7 @@ cloud = sa.get_tw_cloud("project_id") #Returns a sa.TwCloud object
 
 ## sa.ScratchCloud, sa.TwCloud, sa.CustomCloud classes
 
-Represents a Scratch cloud, TurboWarp cloud or another cloud variable server. Inherited from `sa.BaseCloud` located in `scratchattach.cloud._base`.
+Represent a Scratch cloud, TurboWarp cloud or another cloud variable server. Inherited from `sa.BaseCloud` located in `scratchattach.cloud._base`.
 
 **Set one cloud variable:**
 ```py
