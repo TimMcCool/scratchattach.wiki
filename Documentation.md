@@ -895,7 +895,6 @@ post.get_topic() #Returns the topic the post is in as scratch3.ForumTopic object
 post.get_author() #Returns the post author as scratch3.User object
 
 post.edit(new_content) #Requires you to be the post author.
-
 post.ocular_reactions()
 ```
 
@@ -911,6 +910,15 @@ scratch3.get_health() #Returns Scratch's health data
 ```
 
 # Advanced
+
+## Proxies
+
+```py
+from scratchattach.utils.requests import Requests
+Requests.proxies = {} # set this to a dict that contains your proxies
+```
+
+Your proxies will be applies to all HTTP requests performed by scratchattach (except for websocket connects)
 
 ## Fully customized clouds
 
