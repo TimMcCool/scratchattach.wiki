@@ -38,7 +38,7 @@ Scratchattach also allows getting data without logging in, by using methods star
 **Logging in with username / password:**
 
 ```python
-session = sa.login("username", "password")
+session = sa.login("username", "password") #Returns a sa.Session object
 ```
 
 **Logging in with a session id:**
@@ -46,7 +46,7 @@ session = sa.login("username", "password")
 *You can get your session id from your browser's cookies. [More information](https://github.com/TimMcCool/scratchattach/wiki/Get-your-session-id)*
 
 ```python
-session = sa.login_by_id("session", username="username") #The username field is case sensitive and optional (you only need to set it when you're on replit)
+session = sa.login_by_id("session", username="username") #Returns a sa.Session object. The username field is case sensitive and optional (you only need to set it when you're on replit)
 ```
 
 **Logging in with a session string:**
@@ -54,7 +54,7 @@ session = sa.login_by_id("session", username="username") #The username field is 
 *This is a scratchattach-specific authentication method. After running `session = sa.login("username", "password")`, your session string is saved in the `session.session_string` attribute. This encrypted string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
 
 ```python
-session = sa.login_by_session_string("session_string")
+session = sa.login_by_session_string("session_string") #Returns a sa.Session object
 ```
 
 ## sa.Session class
@@ -77,7 +77,7 @@ session.banned #Returns True if the associated account is banned
 **Connect a cloud:**
 
 ```python
-cloud = session.connect_cloud("project_id") #connects any cloud (by default Scratch one's). Returns a sa.ScratchCloud object by default
+cloud = session.connect_cloud("project_id") # connects any cloud (by default Scratch one's). Returns a sa.ScratchCloud object by default
 cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud. Returns a sa.ScratchCloud object by default
 
 cloud = session.connect_tw_cloud("project_id", purpose="(optional) your use case", contact="(optional) your Scratch account or other contact info")
