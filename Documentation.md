@@ -691,7 +691,7 @@ class MyCloud(sa.BaseCloud):
         self.project_id = project_id
         self.cloud_host = cloud_host
 
-        # Check https://scratchattach.readthedocs.io/en/latest/scratchattach.html#scratchattach.cloud._base.BaseCloud to find out what other arguments can be set here
+        # Set other attributes, like self.allow_non_numeric or self.length_limit (click the link below for full list)
 
     def set_var(self, variable, value):
 
@@ -700,10 +700,10 @@ class MyCloud(sa.BaseCloud):
         super().set_var(variable, value)
 ```
 
+[Attributes you can set in the constructor of your class](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#scratchattach.cloud._base.BaseCloud)
+
 Initialize an object of the new class:
 
 ```py
 cloud = MyCloud(project_id="project_id", cloud_host="wss://...", ...)
 ```
-
-Looking at https://scratchattach.readthedocs.io/en/latest/scratchattach.html#scratchattach.cloud._base.BaseCloud may be helpful.
