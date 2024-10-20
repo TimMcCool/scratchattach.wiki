@@ -118,14 +118,11 @@ The seperator used to join the different arguments is "&". To send more than thr
 Above requests, you put the decorator `@client.request`.
 You can use this decorator to customize your requests!
 
-*Run request in thread*
-
-Put this decorator above a request to run it in a thread (makes it possible to run multiple request simultaneously):
-
-Warning: This feature is currently very unoptimized and will be improved soon.
+*Disable running request in thread*
+By default, requests are ran in threads in v2.0. However, you may want to disable this if your client is getting lots of requests that can be finished within less than 0.1 seconds.
 
 ```py
-@client.request(thread=True)
+@client.request(thread=False)
 ```
 
 *Disable request:*
