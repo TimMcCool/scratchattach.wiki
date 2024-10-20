@@ -156,7 +156,7 @@ cloud_activity.project() # Returns the project the activity was performed on as 
 
 # Encoding / Decoding
 
-Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach (click the link to download it): https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3
+Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach: [Click here to download](https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3)
 
 ```python
 from scratchattach import Encoding
@@ -164,7 +164,7 @@ from scratchattach import Encoding
 Encoding.encode("input") #will return the encoded text
 Encoding.decode("encoded") #will decode an encoded text
 
-scratch3.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
+sa.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
 Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
 ```
 
