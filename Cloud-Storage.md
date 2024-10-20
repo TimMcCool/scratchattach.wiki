@@ -13,6 +13,7 @@ Then, go to the Scratch website, create a new project and upload the project fil
 A database is a simple key-value storage. It automatically saves the data to a JSON file on your local device. If the specified JSON file does not exist, scratchattach will create an empty one for storing the data, else it will load the existing data from the JSON file.
 
 ```py
+import scratchattach as sa
 from scratchattach import Database
 
 db1 = Database("db_name", json_file_path="path/to/json_file.json", save_interval=10) # save_interval specifies the wait time between the automated saves to the JSON file
