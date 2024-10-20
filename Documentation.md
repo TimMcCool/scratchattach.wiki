@@ -841,7 +841,34 @@ combined.start()
 
 # Backpack
 
-**Get
+**Connect the assets in your backpack:**
+```py
+backpack = session.backpack(limit=20, offset=0) # Returns a list of sa.BackpackAsset objects
+```
+**Delete an asset from your backpack by id:**
+```py
+session.delete_from_backpack("backpack_asset_id")
+```
+
+## sa.BackpackAsset class
+
+Represents an asset from the backpack. Located in `scratchattach.site.backpack_asset`. Inherited from the base class `sa.BaseSiteComponent`.
+
+**Attributes:**
+```py
+bpasset.id # The asset id
+bpasset.type # The asset type (custome, script, etc.)
+bpasset.mime # The format in which the content of the backpack asset is saved
+bpasset.name # The name of the backpack asset
+bpasset.filename # Filename of the file containing the content of the backpack asset
+bpasset.thumbnail_url # Link that leads to the asset's thumbnail (the image shown in the backpack UI)
+bpasset.download_url # Link that leads to a file containg the content of the backpack asset
+```
+**Methods:**
+```py
+bpasset.download(dir="") # Downloads the asset content to the given directory
+bpasset.delete() # Deletes the asset from the backpack
+```
 
 # Forum
 
