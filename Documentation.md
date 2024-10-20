@@ -756,6 +756,14 @@ sa.search_studios(query="query", mode="trending", language="en", limit=40, offse
 
 ## Explore
 
+```py
+session.explore_projects(query="query", mode="trending", language="en", limit=40, offset=0)
+sa.explore_projects(query="query", mode="trending", language="en", limit=40, offset=0) # Search projects without logging in. Methods requiring authentication won't work on the returned objects
+
+session.explore_studios(query="query", mode="trending", language="en", limit=40, offset=0)
+sa.explore_studios(query="query", mode="trending", language="en", limit=40, offset=0) # Search studios without logging in. Methods requiring authentication won't work on the returned objects
+```
+
 ## Messages
 
 ```py
@@ -793,56 +801,14 @@ sa.monthly_active_users()
 sa.monthly_activity_trends()
 ```
 
----
+# Self-hosting a cloud websocket server
 
-**Search:**
-```python
-session.search_projects(query="query", mode="trending", language="en", limit=40, offset=0)
-scratch3.search_projects(query="query", mode="trending", language="en", limit=40, offset=0) #Doesn't require logging in
+# Project JSON editing
 
-scratch3.search_studios(query="query", mode="trending", language="en", limit=40, offset=0)
+# Backpack
 
-session.search_posts(query="query", order="newest", page=0) #Searches forum posts. Returns a list of scratch3.ForumPost objects
-scratch3.search_posts(query="query", order="newest", page=0) #Doesn't require logging in
-```
+# Forum
 
-**Get the explore page:**
-```python
-session.explore_projects(query="*", mode="trending", language="en", limit=40, offset=0)
-scratch3.explore_projects(query="*", mode="trending", language="en", limit=40, offset=0) #Doesn't require logging in
-
-scratch3.explore_studios(query="*", mode="trending", language="en", limit=40, offset=0)
-```
-
-# Messages / My stuff page
-
-```python
-session.mystuff_projects("all", page=1, sort_by="") #Returns the projects from your "My stuff" page as list
-
-session.messages(limit=40, offset=0) #Returns your messages as dict
-session.clear_messages() #Marks your messages as read
-session.get_message_count() #Returns your message count. Fetched from the API used by 3.0-style pages.
-```
-
-# Frontpage
-
-```python
-scratch3.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
-
-scratch3.featured_projects() #Returns the featured projects from the Scratch homepage as list
-scratch3.featured_studios()
-scratch3.top_loved()
-scratch3.top_remixed()
-scratch3.newest_projects() #Returns a list with the newest Scratch projects. This list is not present on the Scratch home page, but the API still provides it.
-scratch3.design_studio_projects()
-scratch3.curated_projects()
-
-session.get_feed(limit=20, offset=0) #Returns your "What's happening" section from the Scratch front page as list
-session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list
-```
-
-# Forum topics
-All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
 **Get a forum topic:**
 ```python
@@ -886,7 +852,6 @@ topic.activity() #Returns an activity / change log for the topic
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-# Forum posts
 All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
 
 **Get a forum post:**
@@ -934,7 +899,7 @@ post.edit(new_content) #Requires you to be the post author.
 post.ocular_reactions()
 ```
 
-# Site stats and health
+# Other APIs
 
 ```python
 scratch3.total_site_stats() #Returns the total project count, user count, comment count and other total counts
@@ -943,13 +908,6 @@ scratch3.country_counts() #Returns the amount of Scratch users in each country
 scratch3.age_distribution() #Returns how many Scratchers were 1,2,3,4,5,6,... years old when they created their account
 
 scratch3.get_health() #Returns Scratch's health data
-```
-
-# Backpack
-
-```python
-session.backpack(limit=20, offset=0) #Returns the contents of your backpack as dictionary
-session.delete_from_backpack("asset id") #Deletes an asset from your backpack
 ```
 
 # Advanced
