@@ -728,15 +728,17 @@ activity.target() # Returns the activity's target (depending on the activity, th
 ## Front page
 
 ```py
-scratch3.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
+sa.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
 
-scratch3.featured_projects() #Returns the featured projects from the Scratch homepage as list of sa.Project objects
-scratch3.featured_studios() #Returns the featured studios from the Scratch homepage as list of sa.Studio objects
-scratch3.top_loved()
-scratch3.top_remixed()
-scratch3.newest_projects() #Returns a list with the newest Scratch projects as list of sa.Project objects. This list is not present on the Scratch home page, but the API still provides it.
-scratch3.design_studio_projects()
-scratch3.curated_projects()
+sa.featured_data() #Returns all front page data as dict
+
+sa.featured_projects() #Returns the featured projects from the Scratch homepage as list of sa.Project objects
+sa.featured_studios() #Returns the featured studios from the Scratch homepage as list of sa.Studio objects
+sa.top_loved()
+sa.top_remixed()
+sa.newest_projects() #Returns a list with the newest Scratch projects as list of sa.Project objects. This list is not present on the Scratch home page, but the API still provides it.
+sa.design_studio_projects()
+sa.curated_projects()
 
 session.feed(limit=20, offset=0) #Returns your "What's happening" section from the Scratch front page as list of sa.Activity objects
 session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list of sa.Project objects
@@ -759,8 +761,20 @@ session.get_message_count() #Returns your message count. Fetched from the API us
 
 ## Statistics
 
+Methods for getting the data presented on scratch.mit.edu/statistics
 
-Doesn't require a session
+```py
+sa.total_site_stats()
+sa.monthly_site_traffic()
+sa.country_counts()
+sa.age_distribution()
+sa.monthly_comment_activity()
+sa.monthly_project_shares()
+sa.monthly_active_users()
+sa.monthly_activity_trends()
+```
+
+---
 
 **Search:**
 ```python
