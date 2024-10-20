@@ -843,24 +843,28 @@ combined.start()
 
 # Forum
 
+**Connect a forum topic:**
+```py
+topic = session.connect_topic("topic_id") # Returns a sa.ForumTopic object
+```
+**Get a forum topic without logging in:** (methods that require authentication will not work on the returned object)
+```py
+topic = sa.get_topic("topic_id") # Returns a sa.ForumTopic object
+```
+**Connect a list of the topics in a category:**
+```py
+topic_list = session.connect_topic_list(category_id, page=0) # Returns a list of sa.ForumTopic objects
+```
+**Get a list of the topics in a category without logging in:**
+```py
+topic_list = scratch3.get_topic_list(category_id, page=0) # Returns a list of sa.ForumTopic objects
+```
 
-**Get a forum topic:**
-```python
-topic = session.connect_topic("topic_id")
-```
-You can also get topics without logging in:
-```python
-topic = scratch3.get_topic("topic_id") # Warning: Any methods that require authentication will not work on the returned object
-```
+Getting a forum post by ID is no longer possible because ScratchDB is down indefinitely.
 
-**Get a list of the topics in a category:**
-```python
-topic_list = session.connect_topic_list("category_name", page=0)
-```
-You can also do this without logging in:
-```python
-topic_list = scratch3.get_topic_list("category_name", page=0) # Warning: Any methods that require authentication will not work on the returned objects
-```
+## sa.ForumTopic class
+
+Represents a Scratch studio. Located in scratchattach.site.studio. Inherited from the base class sa.BaseSiteComponent.
 
 **Attributes:**
 ```python
@@ -873,7 +877,7 @@ topic.post_count
 topic.update()  #Updates the above data
 ```
 
-**Functions:**
+**Methods:**
 ```python
 topic.posts(page=0, order="oldest") #Returns the topic posts as list of scratch3.ForumPost objects. Possible parameters for "order" are "oldest" and "newest"
 topic.first_post() #Returns the first topic post as scratch3.ForumPost object
