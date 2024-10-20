@@ -420,6 +420,15 @@ def on_message(message):
 events.start()
 ```
 
+In scratchattach, all event handlers inheriting from `sa.BaseEventHandler` have these methods:
+
+```py
+events.start(thread=True, ignore_exceptions=True)
+events.pause()
+events.resume()
+events.stop()
+```
+
 ## Filterbot
 
 Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like *f4f filter* or *advertising filter*) or set up your own, custom filter rules.
