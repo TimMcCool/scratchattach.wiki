@@ -264,14 +264,19 @@ If you need a simple key-value storage for storing highscores or user data, scra
 
 # Users
 
-**Get a user:**
+**Connect a user by their username:**
 ```python
-user = session.connect_user("username")
+user = session.connect_user("username") # Returns a sa.User object
 ```
 
-Get the user that you are logged in with:
+**Connect a user by their user id:** (new in v2.0)
 ```python
-session.get_linked_user()
+user = session.connect_user_by_id("user_id") # Returns a sa.User object. Avoid spamming this method, it posts a comment (deleted automatically) every time it is called (no rate limit is activated because the comment is deleted immediately, but still avoid spamming it)
+```
+
+**Connect the user you are logged in with:**
+```python
+user = session.connect_linked_user()
 ```
 
 You can also get users without logging in: (but then you can't use any methods that require a login, like user.follow(), user.post_comment(), ...)
