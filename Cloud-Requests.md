@@ -111,7 +111,7 @@ client.get_exact_timestamp() #Returns the exact timestamp of when the request wa
 The seperator used to join the different arguments is "&". To send more than three arguments from Scratch, join them using "&".
 
 # Advanced requests
-(new in v1.0.0)
+(new in v1.0.0, updated in v2.0.0)
 
 **Add arguments to the decorator:**
 
