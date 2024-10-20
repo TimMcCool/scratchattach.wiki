@@ -580,6 +580,8 @@ studio.project_count
 studio.update()  #Updates the above data
 ```
 
+Depending on how the object was created, some attributes may not exist or may be `None`. After running `project.update()`, all attributes are available.
+
 **Functions:**
 ```python
 studio.follow()
@@ -621,6 +623,47 @@ studio.managers(limit=24, offset=0) #Returns the managers as list of sa.User obj
 studio.host() #Returns the studio host as sa.User object
 
 studio.transfer_ownership("new_owner", password="password") #Irreversibly makes another Scratcher studio host. You need to specify your password to do this.
+```
+
+# Comments
+
+**Connect / get a comment:**
+
+```py
+comment = project.comment_by_id("comment_id") # Returns a sa.Comment object representing a project comment
+comment = user.comment_by_id("comment_id") # Returns a sa.Comment object representing a profile comment
+comment = studio.comment_by_id("comment_id") # Returns a sa.Comment object representing a studio comment
+```
+
+## sa.Comment class
+
+Represents a Scratch comment. Located in `scratchattach.site.comment`. Inherited from the base class `sa.BaseSiteComponent`.
+
+**Attributes:**
+```py
+comment.id # The comment id
+comment.parent_id # The id of the corresponding top level comment if this comment is a reply, else None
+comment.commentee_id # The id of the user that this comment mentions
+comment.content # The comment content
+comment.datetime_created
+comment.author_name # The username of the comment author
+comment.author_id # The user id of the comment author
+comment.written_by_scratchteam # Whether a Scratch team member posted this comment
+comment.reply_count
+comment.source # The type of place where this comment was posted (either "studio", "profile" or "project")
+comment.source_id # An ID identifying the place where this comment was posted (either a studio id, a username or a project id)
+```
+
+**Methods:**
+```py
+comment.author() # Returns the author of the comment as sa.User object
+comment.place() # Returns the place where the comment was posted as sa.Project, sa.User or sa.Studio project. If the place wasn't saved, this returns None.
+comment.parent_comment() # Returns the corresponding top-level comment as sa.Comment object if this comment is a reply, else None
+comment.replies() # Returns the replies to this comment as list of sa.Comment objects
+
+comment.reply("comment content") # Posts a reply to this comment and returns it as sa.Comment object. Automatically sets the parent_id and commentee_id fields correctly
+comment.delete() # Deletes the comment
+comment.report() # Reports the comment to the Scratch team
 ```
 
 # Search / Explore page
