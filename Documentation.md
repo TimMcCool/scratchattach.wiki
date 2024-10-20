@@ -337,7 +337,7 @@ user.comments(limit=20, page=1) #Returns the user's profile comments as list of 
 user.comment_by_id("comment_id") #Finds the comment and returns it as as sa.Comment object
 
 user.post_comment("comment content") #Posts a comment on the user's profile and returns it as sa.Comment object. Requires logging in.
-user.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Replies to a specified profile comment and returns the posted comment as sa.Comment object. Requires logging in.
+user.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Warning: Your comment will only be shown on Scratch if parent_id is the comment id of a top level comment
 user.delete_comment(comment_id="comment_id")
 user.report_comment(comment_id="comment_id")
 
@@ -498,7 +498,7 @@ project.comment_by_id("comment_id") #Finds the comment and returns it as as sa.C
 project.comment_replies(comment_id="comment_id", limit=40, offset=0) #Returns all replies to the specified comment as list of sa.Comment objects
 
 project.post_comment("comment content") #Returns the posted comment as sa.Comment object
-project.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Returns the posted comment as sa.Comment object
+project.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Warning: Your comment will only be shown on Scratch if parent_id is the comment id of a top level comment
 project.delete_comment(comment_id="comment_id")
 project.report_comment(comment_id="comment_id")
 
@@ -587,10 +587,12 @@ studio.unfollow()
 
 studio.comments(limit=40, offset=0)  #Returns the studio comments as list of sa.Comment objects
 studio.comment_by_id(comment_id="comment_id") #Finds the comment and returns it as as sa.Comment object
-studio.comment_replies(comment_id="comment_id", limit=40, offset=0)  #Fetches the replies to a specific comment
+studio.comment_replies(comment_id="comment_id", limit=40, offset=0) #Returns all replies to the specified comment as list of sa.Comment objects
 
-studio.post_comment(content="comment content")  #Returns the info of the posted commented.
-studio.reply_comment(content="comment content", parent_id="parent_id", commentee_id="")  #Returns the info of the posted commented.
+studio.post_comment("comment content") #Returns the posted comment as sa.Comment object
+studio.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Warning: Your comment will only be shown on Scratch if parent_id is the comment id of a top level comment
+studio.delete_comment(comment_id="comment_id")
+studio.report_comment(comment_id="comment_id")
 
 studio.add_project("project_id")
 studio.remove_project("project_id")
@@ -600,6 +602,7 @@ studio.set_title("new title")
 studio.set_thumbnail(file="filename.png") # New in v1.4.5. File must fit Scratch's thumbnail guidelines. Returns a link to the uploaded thumbnail.
 studio.open_projects() #Allows everyone to add projects
 studio.close_projects()
+studio.set_fields({ ... }) #Sets fields using the scratch.mit.edu/site-api PUT API
 
 studio.turn_off_commenting() # New in v1.0.1
 studio.turn_on_commenting()
@@ -615,6 +618,9 @@ studio.projects(limit=40, offset=0) #Returns the studio's projects as list of sa
 studio.activity(limit=24, offset=0) #Returns the studio's activity as list of sa.Activity objects
 studio.curators(limit=24, offset=0) #Returns the curators as list of sa.User objects
 studio.managers(limit=24, offset=0) #Returns the managers as list of sa.User objects
+studio.host() #Returns the studio host as sa.User object
+
+studio.transfer_ownership("new_owner", password="password") #Irreversibly makes another Scratcher studio host. You need to specify your password to do this.
 ```
 
 # Search / Explore page
