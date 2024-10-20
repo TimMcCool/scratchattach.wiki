@@ -22,4 +22,4 @@ The same applies to getting TurboWarp cloud variables.
 12. `CloudConnection` and `TwCloudConnection` don't exist anymore. Instead, there are now `Cloud` and `TwCloud` objects that not only handle setting cloud variables, but also have built in functions for getting variables very frequently without spamming the API (new CloudRecorder infrastracture).
 13. `TwCloudEvents` and `WsCloudEvents` were merged into `CloudEvents`. The formerly called `CloudEvents` are now `CloudLogEvents`
 14. `TwCloudRequests and `CloudRequests` were merged into `CloudRequests`
-15. All events are now always ran in threads by default
+15. All events are now always ran in threads by default. You can disable this using `@events.event(thread=False)`
