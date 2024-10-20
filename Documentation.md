@@ -118,11 +118,15 @@ cloud.get_var("variable") # returns the current value of the variable. the varia
 cloud.get_all_vars() # returns a dict with the current values of all cloud variables
 ```
 
-**Other methods:**
-
+**Disconnect / reconnect:**
 ```py
 cloud.reconnect()
 cloud.disconnect()
+```
+
+**Get the clouddata logs:** (only available when `cloud` represents Scratch's cloud)
+```py
+cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
 ```
 
 # Encoding / Decoding
