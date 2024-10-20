@@ -241,7 +241,7 @@ events.stop()
 
 ## Cloud Requests
 
-Scratchattach provides a Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits.
+Scratchattach provides a Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits. (Based on Cloud Events)
 
 *This makes it possible to access data like message counts, user stats and more from Scratch projects! Uses cloud variables to transmit data.*
 
@@ -254,7 +254,7 @@ If you want to access external information in Scratch projects or store data on 
 
 ## Cloud Storage
 
-Scratchattach also provides a Cloud Storage Framework that provides an easy way to store project data by sending it over cloud variables. The data is stored in JSON files saved on your computer and can be accessed and modified by the Scratch project.
+Scratchattach also provides a Cloud Storage Framework that provides an easy way to store project data by sending it over cloud variables. The data is stored in JSON files saved on your computer and can be accessed and modified by the Scratch project. (Based on Cloud Requests)
 
 *This makes it possible to connect a database to your Scratch project!*
 
