@@ -149,7 +149,7 @@ cloud_activity.cloud # The cloud this activity was performed on as sa.ScratchClo
 ```py
 cloud_activity.load_log_data() # Checks the clouddata logs to find the user who performed the activity. Also loads the exact timestamp
 cloud_activity.actor() # Returns the user who performed the activity as sa.User object
-cloud_activity.project() # Returns the project where the activity was performed as sa.Project object
+cloud_activity.project() # Returns the project the activity was performed on as sa.Project object
 ```
 
 # Encoding / Decoding
