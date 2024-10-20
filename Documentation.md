@@ -422,23 +422,28 @@ events.start()
 
 ## Filterbot
 
-Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like `*f4f filter* or *advertising filter*) or set up your own, custom filter rules.
+Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like *f4f filter* or *advertising filter*) or set up your own, custom filter rules.
 
 **[Click here to go to Filterbot documentation](https://github.com/TimMcCool/scratchattach/wiki/Filterbot)**
 
 # Projects
 
-**Get a project:**
-```python
-project = session.connect_project("project_id")
+**Connect a project:**
+```py
+project = session.connect_project("project_id") # Returns a sa.Project object
 ```
 
-You can also get projects without logging in: (but then you can't use any functions that require a login, and you can't get your unshared projects)
-```python
-project = scratch3.get_project("project_id") # Warning: Any methods that require authentication will not work on the returned object
+**Create a new project:** (warning: Never spam this method)
+```py
+project = session.create_project(title="title") # Returns a sa.Project object representing the created project. Optional keyword arguments: parent_id and project_json
 ```
+
+**Get a project without logging in:** (methods that require authentication, like project.love(), will not work on the returned object)
+
+project = sa.get_project("project_id") # Returns a sa.Project object. Warning: Any methods that require authentication will not work on the returned object
 
 **Attributes:**
+
 ```python
 project.id  #Returns the project id
 project.url  #Returns the project url
@@ -461,6 +466,8 @@ project.project_token
 # ----- ----- #
 project.update()  #Updates the above data
 ```
+
+Depending on how this object was created, some attributes may not exist or may be None. When running `project.update()`, all of the above attributes will be set.
 
 **Functions:**
 ```python
