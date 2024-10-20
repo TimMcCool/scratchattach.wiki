@@ -381,7 +381,7 @@ Tell your user to comment the code saved in the `verificator.code` attribute. To
 
 _Message events allow reacting to messages in real time. Every time a Scratch receives a message, an event will be called._
 
-The message event handler's class is scratchattach.event_handlers.message_events.MessageEvents. This class is inheriting from the base class sa.BaseEventHandler.
+The message event handler's class is `scratchattach.event_handlers.message_events.MessageEvents`. This class is inheriting from the base class `sa.BaseEventHandler`.
 
 **Observe message count changes on other users:**
 
@@ -432,7 +432,7 @@ events.stop()
 
 ## Filterbot
 
-Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like *f4f filter* or *advertising filter*) or set up your own, custom filter rules.
+Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like *f4f filter* or *advertising filter*) or set up your own, custom filter rules. (Based on Message Events)
 
 **[Click here to go to Filterbot documentation](https://github.com/TimMcCool/scratchattach/wiki/Filterbot)**
 
