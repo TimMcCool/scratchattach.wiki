@@ -28,7 +28,7 @@ In _commons.py_, there's also a generalized method for parsing a list with dicts
 A generalized base class for representing the cloud of any cloud variable server. ScratchCloud and TwCloud inherit from this class and are optimized for using Scratch / TurboWarp cloud variables. There's also CustomCloud (also inheriting from BaseCloud) which allows setting all attributes yourself in the constructor.
 If you need even more customizability (like defining your own set_var function etc) you can create your own class inheriting from BaseCloud (there's more info about this in the docstring of BaseCloud).
 
-## scratchattach.get_xyz and Session.connect_xyz
+# scratchattach.get_xyz and Session.connect_xyz
 
 In v2.0, "get_" always means that there's no Session connected to the returned object and that the returned object therefore can't be used for performing operations (like .love(), .follow()) that require authentication.
 "connect_" always means that the Session will be connected to the returned object / saved in the object's ._session attribute.
