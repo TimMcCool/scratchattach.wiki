@@ -374,8 +374,51 @@ verificator.project # The project where the user has to go to verify as sa.Proje
 verificator.code # The code the user has to comment on the project
 ```
 
-Tell your user to comment the code saved in `verificator.code`. To check if the user verified successfully, call the `verificator.check()` function. If the user commented the code, it will return `True`.
+Tell your user to comment the code saved in the `verificator.code` attribute. To check if the user verified successfully, call the `verificator.check()` function. If the user commented the code, it will return `True`.
 
+## Message Events
+
+Message events allow reacting to messages in real time. Every time a Scratch receives a message, an event will be called._
+
+The message event handler's class is scratchattach.event_handlers.message_events.MessageEvents. This class is inheriting from the base class sa.BaseEventHandler.
+
+**Observe message count changes on other users:**
+
+```py
+import scratchattach as sa
+
+user = sa.get_user("username") # Get the user you want to observe
+events = user.message_events()
+
+@events.event
+def on_count_change(old_count, new_count): #Called when the user's message count changes.
+    print("message count changed from", old_count, "to", new_count)
+
+@events.event #Called when the event listener is ready
+def on_ready():
+   print("Event listener ready!")
+
+events.start()
+```
+
+**Call events when you receive messages on your account:**
+
+```py
+import scratchattach as sa
+
+session = sa.login("username", "password")
+events = session.connect_message_events()
+
+@events.event
+def on_message(message):
+    # `message` is a sa.Activity object.
+    # All attributes and methods of `message` can be found in the documentation of the sa.Activity class.
+    print(message.actor_username, "performed action", self.type
+
+...
+
+events.start()
+```
 # Projects
 
 **Get a project:**
