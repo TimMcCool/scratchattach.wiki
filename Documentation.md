@@ -746,6 +746,14 @@ session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved 
 
 ## Search
 
+```py
+session.search_projects(query="query", mode="trending", language="en", limit=40, offset=0)
+sa.search_projects(query="query", mode="trending", language="en", limit=40, offset=0) # Search projects without logging in. Methods requiring authentication won't work on the returned objects
+
+session.search_studios(query="query", mode="trending", language="en", limit=40, offset=0)
+sa.search_studios(query="query", mode="trending", language="en", limit=40, offset=0) # Search studios without logging in. Methods requiring authentication won't work on the returned objects
+```
+
 ## Explore
 
 ## Messages
@@ -768,9 +776,9 @@ studios = session.mystuff_studios("all", page=1, sort_by="", descending=True) # 
 * filter_arg (str): Possible values for this parameter are "all", "shared", "unshared" and "trashed"
 
 **Keyword Arguments:**
-* page (int): The page of the "My Stuff" projects that should be returned
+* page (int): The page of the `My Stuff` projects or studios that should be returned
 * sort_by (str): The key the projects should be sorted based on. Possible values for this parameter are "" (then the projects are sorted based on last modified), "view_count", love_count", "remixers_count" (then the projects are sorted based on remix count) and "title" (then the projects are sorted based on title)
-* descending (boolean): Determines if the element with the highest key value (the key is specified in the sort_by argument) should be returned first. Defaults to True.
+* descending (boolean): Determines if the element with the highest key value (the key is specified in the `sort_by` argument) should be returned first. Defaults to `True`.
 
 ## Statistics
 
