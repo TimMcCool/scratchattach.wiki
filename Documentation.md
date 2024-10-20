@@ -156,8 +156,6 @@ cloud_activity.project() # Returns the project the activity was performed on as 
 
 **Option 1: sa.CustomCloud class**
 
-This class allows connecting to a cloud with fully customizable attributes:
-
 ```py
 cloud = sa.CustomCloud(
     project_id = "project_id", cloud_host = "wss://...", username = "username", length_limit = 10000, allow_non_numeric = False, _session = None, header = None, cookie = None, origin = None, print_connect_messages = False
@@ -168,7 +166,7 @@ All keyword arguments (kwargs) provided to the constructor will be set as attrib
 
 **Option 2: Create your own class inheriting from sa.BaseCloud**
 
-This not only allows you to define all attributes, but also makes it possible to override methods. For example, you can define your own .set_var method:
+This makes it possible to override methods. For example, you can define your own .set_var method:
 
 ```py
 class MyCloud(sa.BaseCloud):
