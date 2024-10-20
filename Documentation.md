@@ -126,7 +126,7 @@ cloud.reconnect()
 cloud.disconnect()
 ```
 
-**Get the clouddata logs:** (only available when `cloud` represents Scratch's cloud)
+**Get the clouddata logs:**
 ```py
 logs = cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
 ```
