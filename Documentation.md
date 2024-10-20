@@ -170,7 +170,7 @@ sa.encoder.letters #returns the list with letters used by the encoder. You can s
 Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
 ```
 
-## Cloud events
+## Cloud Events
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -241,7 +241,7 @@ events.stop()
 
 ## Cloud Requests
 
-Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits.
+Scratchattach provides a Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits.
 
 *This makes it possible to access data like message counts, user stats and more from Scratch projects! Uses cloud variables to transmit data.*
 
@@ -251,6 +251,16 @@ If you want to access external information in Scratch projects or store data on 
 - Similar to cloud events, but send back data to the project
 - Automatically encode / decode sent data
 - Tons of extra features
+
+## Cloud Storage
+
+Scratchattach also provides a Cloud Storage Framework that provides an easy way to store project data by sending it over cloud variables. The data is stored in JSON files saved on your computer and can be accessed and modified by the Scratch project.
+
+*This makes it possible to connect a database to your Scratch project!*
+
+**[Click here to go to Cloud Storage documentation](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Storage)**
+
+If you need a simple key-value storage for storing highscores or user data, scratchattach's Cloud Storages are ideal for your project.
 
 # Users
 
