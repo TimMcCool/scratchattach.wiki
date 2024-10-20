@@ -79,7 +79,11 @@ session.banned #Returns True if the associated account is banned
 ```python
 cloud = session.connect_cloud("project_id") #connects any cloud (by default Scratch one's). Returns a sa.ScratchCloud object by default
 cloud = session.connect_scratch_cloud("project_id") # connects Scratch's cloud. Returns a sa.ScratchCloud object by default
-cloud = session.connect_tw_cloud("project_id") # connects TurboWarp's cloud. Returns a sa.TwCloud object by default
+
+cloud = session.connect_tw_cloud("project_id", purpose="(optional) your use case", contact="(optional) your Scratch account or other contact info")
+# connects TurboWarp's cloud. Returns a sa.TwCloud object by default.
+# Optional arguments: purpose and contact. Providing these arguments allows TurboWarp to understand what you're using their cloud server for.
+# Optional argument: cloud_host (for connecting to custom websockets). To connect to forkphorus's cloud server, use cloud_host="wss://stratus.turbowarp.org"
 ```
 
 **Get a cloud without logging in:** (methods that require authentication will not work on the returned object)
@@ -89,6 +93,8 @@ cloud = sa.get_cloud("project_id")
 cloud = sa.get_scratch_cloud("project_id") 
 cloud = sa.get_tw_cloud("project_id")
 ```
+
+## sa.ScratchCloud, sa.TwCloud, sa.CustomCloud classes
 
 **Set a cloud var:**
 
