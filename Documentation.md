@@ -356,6 +356,26 @@ user.ranks() #Returns the user's ranks as dict. Fetched from ScratchDB
 user.followers_over_time(segment=1, range=30) #Fetched from ScratchDB
 ```
 
+## Verifying a user's identity
+
+In some applications, it may be necessary to verify a user's Scratch identity. This is usually done by telling the user to comment a code on a project, and then checking if the user actually commented the code.
+
+scratchattach makes it easy to develop this kind of system. **It provides a `user.verify_identity()` function that returns a `Verificator` object:**
+
+```py
+verificator = user.verify_identity() # The project id where the user has to comment can be specified as `verification_project_id` keyword argument 
+```
+
+**The `Verificator` object has these arguments:**
+
+```py
+verificator.projecturl # The link to the project where the user has to go to verify
+verificator.project # The project where the user has to go to verify as sa.Project object
+verificator.code # The code the user has to comment on the project
+```
+
+Tell your user to comment the code saved in `verificator.code`. To check if the user verified successfully, call the `verificator.check()` function. If the user commented the code, it will return `True`.
+
 # Projects
 
 **Get a project:**
