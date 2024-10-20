@@ -914,7 +914,7 @@ server.stop()
 
 # Project JSON editing
 
-The documentation for this is coming soon! Meanwhile, [this page](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities) might help you.
+The documentation for this is feature coming soon! Meanwhile, [this page](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities) might help you.
 
 # Backpack
 
