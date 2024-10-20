@@ -57,6 +57,8 @@ session = sa.login_by_id("session", username="username") #The username field is 
 session = sa.login_by_session_string("session_string")
 ```
 
+These methods return a `sa.Session` object saving the login / session.
+
 ## sa.Session class
 
 Represents and stores a Scratch login / session. Located in `scratchattach.site.session`
