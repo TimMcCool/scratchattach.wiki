@@ -901,12 +901,17 @@ post.ocular_reactions()
 # Other APIs
 
 ```python
-scratch3.total_site_stats() #Returns the total project count, user count, comment count and other total counts
-scratch3.monthly_site_traffic() #Returns last month's site traffic
-scratch3.country_counts() #Returns the amount of Scratch users in each country
-scratch3.age_distribution() #Returns how many Scratchers were 1,2,3,4,5,6,... years old when they created their account
+sa.get_csrf_token() #Returns a scratchcsrftoken which is fetched from Scratch's API
 
-scratch3.get_health() #Returns Scratch's health data
+sa.get_health() #Returns Scratch's health data
+sa.get_total_project_count() #May not work sometimes (timeout error)
+sa.check_username("username") #Checks if the username is available and allowed for a new account
+sa.check_password("password") #Checks if the password is eligible for being set as Scratch account password
+
+sa.become_scratcher_invite() #If you are a new Scratcher and have been invited for becoming a Scratcher, this method will return more info on the invite
+
+sa.aprilfools_get_counter() #See: https://en.scratch-wiki.info/wiki/April_Fools%27_Day#Recurring_Pranks
+sa.aprilfools_increment_counter()
 ```
 
 # Advanced
