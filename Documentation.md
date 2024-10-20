@@ -239,6 +239,8 @@ events.resume()
 events.stop()
 ```
 
+**Note:** In scratchattach v2.0, all events are ran in threads by default. You can disable this using `@events.event(thread=False)`.
+
 ## Cloud Requests
 
 Scratchattach provides a Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits. (Based on Cloud Events)
