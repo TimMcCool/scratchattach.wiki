@@ -727,6 +727,8 @@ activity.target() # Returns the activity's target (depending on the activity, th
 
 ## Front page
 
+**Methods for getting the data presented on scratch.mit.edu/:**
+
 ```py
 sa.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
 
@@ -746,9 +748,15 @@ session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved 
 
 ## Search
 
+**Methods for getting the data presented on scratch.mit.edu/search:**
+
 ## Explore
 
+**Methods for getting the data presented on scratch.mit.edu/explore:**
+
 ## Messages
+
+**Methods for getting the data presented on scratch.mit.edu/messages:**
 
 ```py
 session.messages() #Returns your messages as list of sa.Activity objects
@@ -759,9 +767,11 @@ session.get_message_count() #Returns your message count. Fetched from the API us
 
 ## My stuff
 
+**Methods for getting the data presented on scratch.mit.edu/mystuff:**
+
 ## Statistics
 
-Methods for getting the data presented on scratch.mit.edu/statistics
+**Methods for getting the data presented on scratch.mit.edu/statistics:**
 
 ```py
 sa.total_site_stats()
