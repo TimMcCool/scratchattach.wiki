@@ -118,6 +118,31 @@ The seperator used to join the different arguments is "&". To send more than thr
 Above requests, you put the decorator `@client.request`.
 You can use this decorator to customize your requests!
 
+*Modify the response priority*
+It is possible to change the way sending back request responses is being prioritised. There are three options to choose from:
+
+1. _Respond in receive order (default):_ Requests received first will be sent back to the Scratch project first
+
+```py
+client = cloud.requests(respond_order="receive")
+```
+
+2. _Respond in finish order:_ Requests that finished first will be sent back to the Scratch project first
+
+```py
+client = cloud.requests(respond_order="finish")
+```
+
+3. _Respond based on individual priority scores:_ The lower the request's priorit score, the sooner it will be sent back to the Scratch project
+
+```py
+client = cloud.requests(respond_order="priority")
+```
+Use this code to assign priorities to the individual requests:
+```py
+@client.request(response_priority=1)
+```
+
 *Disable running request in thread*
 By default, requests are ran in threads in v2.0. However, you may want to disable this if your client is getting lots of requests that can be finished within less than 0.1 seconds.
 
