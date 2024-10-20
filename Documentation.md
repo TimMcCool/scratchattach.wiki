@@ -131,6 +131,8 @@ cloud.disconnect()
 logs = cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
 ```
 
+[**Fully customized clouds (advanced)**](https://github.com/TimMcCool/scratchattach/wiki/Documentation#fully-customized-clouds)
+
 ## sa.CloudActivity class
 
 Represents a cloud activity (a cloud variable set / creation / deletion). Located in `scratchattach.site.cloud_activity`. Inherited from `sa.BaseSiteComponent`.
