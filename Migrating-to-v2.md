@@ -12,6 +12,7 @@ cloud = sa.get_cloud("project_id")
 value = cloud.get_var("project_id")
 ```
 The same applies to getting TurboWarp cloud variables.
+
 6. All comments are now represented by `sa.Comment` objects
 7. All activites and messages are now represented by `sa.Activity` objects
 8. Projects and studios are now always represented by `sa.Project` and `sa.Studio` objects, never as dicts
