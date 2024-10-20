@@ -110,6 +110,7 @@ cloud.set_var("variable", "value") # the variable name is specified without the 
 ```
 
 **Set multiple cloud variables simultaneously:** (new in v2.0)
+```py
 cloud.set_vars({
     "var1_name" : "var1_value",
     "var2_name : "var2_value",
