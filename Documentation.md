@@ -55,7 +55,7 @@ session = sa.login_by_session_string("session_string")
 
 ## sa.Session class
 
-Represents a Scratch log in / session. Stores authentication data (session id and xtoken). Located in `scratchattach.site.session`
+Represents and stores a Scratch login / session. Located in `scratchattach.site.session`
 
 **Attributes:**
 ```py
