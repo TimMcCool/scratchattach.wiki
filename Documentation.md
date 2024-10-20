@@ -70,6 +70,8 @@ session.email #Returns the email address associated with the logged in account
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
+# ----- ----- #
+user.update() #Updates the above data
 ```
 
 # Cloud variables
@@ -141,6 +143,13 @@ cloud_activity.type # The activity type ("set", "create" or "delete")
 cloud_activity.var # The name of the cloud variable that was updated (specified without the cloud emoji)
 cloud_activity.value # If the variable was set, this attribute provides the value it was set to
 cloud_activity.cloud # The cloud this activity was performed on as sa.ScratchCloud, sa.TwCloud or sa.CustomCloud object
+```
+
+**Methods:**
+```py
+cloud_activity.load_log_data() # Checks the clouddata logs to find the user who performed the activity. Also loads the exact timestamp
+cloud_activity.actor() # Returns the user who performed the activity as sa.User object
+cloud_activity.project() # Returns the project where the activity was performed as sa.Project object
 ```
 
 # Encoding / Decoding
