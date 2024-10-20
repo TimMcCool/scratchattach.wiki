@@ -276,13 +276,17 @@ user = session.connect_user_by_id("user_id") # Returns a sa.User object. Avoid s
 
 **Connect the user you are logged in with:**
 ```python
-user = session.connect_linked_user()
+user = session.connect_linked_user() # Returns a sa.User object
 ```
 
-You can also get users without logging in: (but then you can't use any methods that require a login, like user.follow(), user.post_comment(), ...)
+**Get a user without logging in:** (methods that require authentication, like user.follow() or user.post_comment(), will not work on the returned object)
 ```python
-user = scratch3.get_user("username") # Warning: Any methods that require authentication will not work on the returned object
+user = sa.get_user("username") # Returns a sa.User object. Warning: Any methods that require authentication will not work on the returned object
 ```
+
+## sa.User class
+
+Represents a Scratch user. Located in `scratchattach.site.user`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```python
@@ -297,7 +301,7 @@ user.scratchteam #Retuns True if the user is in the Scratch team
 user.update() #Updates the above data
 ```
 
-**Functions:**
+**Methods:**
 ```python
 user.message_count()
 user.featured_data() #Returns info on the user's featured project as dict
@@ -313,25 +317,26 @@ user.studio_following_count()
 
 user.follower_names(limit=40, offset=0) #Returns the followers as list of usernames (strings). New in v1.1.5
 user.following_names(limit=40, offset=0) #Returns the people the user is following as a list of usernames (strings). New in v1.1.5
+user.followers(limit=40, offset=0) #Returns the followers as list of sa.User objects
+user.following(limit=40, offset=0) #Returns the people the user is following as list of sa.User objects
 
-user.followers(limit=40, offset=0) #Returns the followers as list of scratch3.User objects
-user.following(limit=40, offset=0) #Returns the people the user is following as list of scratch3.User objects
-user.projects(limit=None, offset=0) #Returns the projects the user has shared as list of scratch3.Project objects
-user.favorites(limit=None, offset=0) #Returns the projects the user has favorited as list of scratch3.Project objects
-user.studios(limit=None, offset=0) #Returns the studios the user is curating as list of dicts
-
-user.viewed_projects(limit=24, offset=0) #To use this you need to be logged in as the user. Returns the projects the user has recently viewed as list of scratch3.Project objects
-user.activity(limit=1000) # Returns the user's activity as parsed list of dicts
-user.activity_html(limit=1000) #Returns the user's activity as raw HTML document
+user.projects(limit=40, offset=0) #Returns the projects the user has shared as list of sa.Project objects
+user.favorites(limit=40, offset=0) #Returns the projects the user has favorited as list of sa.Project objects
+user.studios(limit=40, offset=0) #Returns the studios the user is curating as list of sa.Studio objects
+user.viewed_projects(limit=24, offset=0) #Returns the projects the user has recently viewed as list of sa.Project objects. To use this, you need to be logged in as the user.
 
 user.follow()
 user.unfollow()
 user.is_following("scratcher") #Returns True if user is following the specified Scratcher
 user.is_followed_by("scratcher") #Returns True if user is followed by the specified Scratcher
 
-user.comments(limit=20, page=1) #Returns the user's profile comments
-user.post_comment("comment content") #Posts a comment on the user's profile. Requires logging in. Returns the info of the posted commented.
-user.reply_comment("comment content", parent_id="parent_id", commentee_id="commentee_id") #Replies to a specified profile comment. Requires logging in. Returns the info of the posted commented.
+user.activity(limit=1000) # Returns the user's activity as list of sa.Activity objects
+user.activity_html(limit=1000) # Returns the user's activity as raw HTML document
+
+user.comments(limit=20, page=1) #Returns the user's profile comments as list of sa.Comment objects
+user.comment_by_id("comment_id") #Finds the comment and returns it as as sa.Comment object
+user.post_comment("comment content") #Posts a comment on the user's profile and returns it as sa.Comment object. Requires logging in.
+user.reply_comment("comment content", parent_id="parent_id", commentee_id="commentee_id") #Replies to a specified profile comment and returns the posted comment as sa.Comment object. Requires logging in.
 user.delete_comment(comment_id="comment_id")
 user.report_comment(comment_id="comment_id")
 
@@ -339,11 +344,7 @@ user.toggle_commenting()
 user.set_bio(text) #Changes the 'About me' of the user
 user.set_wiwo(text)
 user.set_featured("project_id", label="") #Changes the featured project
-user.set_forum_signature(text) # Changes the discuess forum signature of the user. New in v1.7.3
-
-user.stats() #Returns the user's statistics as dict. Fetched from ScratchDB
-user.ranks() #Returns the user's ranks as dict. Fetched from ScratchDB
-user.followers_over_time(segment=1, range=30) #Fetched from ScratchDB
+user.set_forum_signature(text) # Changes the discuss forum signature of the user. New in v1.7.3
 
 user.forum_posts(page=0, order="newest") #Returns a list of scratch3.ForumPost objects. New in v0.5.5. Fetched from ScratchDB
 user.forum_counts() #Returns the amount of posts a user has written different forums as dict. Fetched from ScratchDB
@@ -352,6 +353,13 @@ user.forum_signature() #Fetched from ScratchDB
 user.forum_signature_history() #A change log for the user's forum history. Fetched from ScratchDB
 
 user.ocular_status() #Returns information about the user's ocular status, like the status text, the color, and the time of the last update.
+```
+
+**Deprecated methods**: (may not work)
+```py
+user.stats() #Returns the user's statistics as dict. Fetched from ScratchDB
+user.ranks() #Returns the user's ranks as dict. Fetched from ScratchDB
+user.followers_over_time(segment=1, range=30) #Fetched from ScratchDB
 ```
 
 # Projects
