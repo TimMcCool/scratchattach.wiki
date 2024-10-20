@@ -862,7 +862,9 @@ topic_list = session.connect_topic_list(category_id, page=0) # Returns a list of
 topic_list = sa.get_topic_list(category_id, page=0) # Returns a list of sa.ForumTopic objects
 ```
 **Change your forum signature:**
+```py
 session.connect_linked_user().set_forum_signature("new signature text")
+```
 
 Getting a forum post by ID is no longer possible because ScratchDB is down indefinitely.
 
