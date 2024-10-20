@@ -1,5 +1,7 @@
 Cloud Requests Framework (inspired by di*****.py) that allows Scratch projects and Python to interact
 
+New in v2.0: Cloud Requests now use threading.Event which massively lowers CPU usage.
+
 # Basic usage
 
 **Add Cloud Requests to your Scratch project:**
