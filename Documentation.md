@@ -59,7 +59,7 @@ session = sa.login_by_session_string("session_string") #Returns a sa.Session obj
 
 ## sa.Session class
 
-Represents and stores a Scratch login / session. Located in `scratchattach.site.session`
+Represents and stores a Scratch login / session. Located in `scratchattach.site.session`. Inherited from `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```py
@@ -96,13 +96,7 @@ cloud = sa.get_tw_cloud("project_id")
 
 ## sa.ScratchCloud, sa.TwCloud, sa.CustomCloud classes
 
-Represents a Scratch cloud, TurboWarp cloud or another cloud variable server. Inherited from `sa.BaseCloud` located in `scratchattach.cloud._base`
-
-**Get cloud variables:** (new in v2.0)
-```python
-cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji
-cloud.get_all_vars() # returns a dict with the current values of all cloud variables
-```
+Represents a Scratch cloud, TurboWarp cloud or another cloud variable server. Inherited from `sa.BaseCloud` located in `scratchattach.cloud._base`.
 
 **Set one cloud variable:**
 ```py
@@ -118,27 +112,17 @@ cloud.set_vars({
 }) # optional argument: intelligent_waits=True. When setting it to False, you can set cloud variables much faster, but you will get rate limited by Scratch.
 ```
 
-**Get a cloud var:**
-
-Get Scratch cloud variables: 
+**Get cloud variables:** (new in v2.0)
 ```python
-value = scratch3.get_var("project_id", "variable")
-variables = scratch3.get_cloud("project_id") #Returns a dict with all cloud var values
-logs = scratch3.get_cloud_logs("project_id") #Returns the cloud logs as list
+cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji
+cloud.get_all_vars() # returns a dict with the current values of all cloud variables
 ```
 
-Get TurboWarp cloud variables:
-*Do not spam these methods, they create a new cloud connection everytime they are called*
+**Other methods:**
 
-```python
-value = scratch3.get_tw_var("project_id", "variable", purpose="your use case (optional)", contact="your Scratch account or other contact info (optional)")
-variables = scratch3.get_tw_cloud("project_id", purpose="your use case (optional)", contact="your Scratch account or other contact info (optional)")
-```
-
-**Close the cloud connection:**
-
-```python
-conn.disconnect()
+```py
+cloud.reconnect()
+cloud.disconnect()
 ```
 
 # Encoding / Decoding
