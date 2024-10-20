@@ -156,7 +156,7 @@ cloud_activity.project() # Returns the project the activity was performed on as 
 
 **Option 1: sa.CustomCloud class**
 
-This class allows getting a cloud with fully customizable attributes:
+This class allows connecting to a cloud with fully customizable attributes:
 
 ```py
 cloud = sa.CustomCloud(
