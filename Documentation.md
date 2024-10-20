@@ -89,9 +89,9 @@ cloud = session.connect_tw_cloud("project_id", purpose="(optional) your use case
 **Get a cloud without logging in:** (methods that require authentication will not work on the returned object)
  
 ```python
-cloud = sa.get_cloud("project_id") 
-cloud = sa.get_scratch_cloud("project_id") 
-cloud = sa.get_tw_cloud("project_id")
+cloud = sa.get_cloud("project_id") #Returns a sa.ScratchCloud object by default
+cloud = sa.get_scratch_cloud("project_id") #Returns a sa.ScratchCloud object
+cloud = sa.get_tw_cloud("project_id") #Returns a sa.TwCloud object
 ```
 
 ## sa.ScratchCloud, sa.TwCloud, sa.CustomCloud classes
@@ -107,15 +107,15 @@ cloud.set_var("variable", "value") # the variable name is specified without the 
 ```py
 cloud.set_vars({
     "var1_name" : "var1_value",
-    "var2_name : "var2_value",
+    "var2_name" : "var2_value",
     ...
 }) # optional argument: intelligent_waits=True. When setting it to False, you can set cloud variables much faster, but you will get rate limited by Scratch.
 ```
 
 **Get cloud variables:** (new in v2.0)
 ```python
-cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji
-cloud.get_all_vars() # returns a dict with the current values of all cloud variables
+value = cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji
+variables = cloud.get_all_vars() # returns a dict with the current values of all cloud variables
 ```
 
 **Disconnect / reconnect:**
@@ -126,7 +126,7 @@ cloud.disconnect()
 
 **Get the clouddata logs:** (only available when `cloud` represents Scratch's cloud)
 ```py
-cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
+logs = cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
 ```
 
 # Encoding / Decoding
