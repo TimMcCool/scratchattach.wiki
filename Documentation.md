@@ -839,7 +839,7 @@ combined.start()
 
 TurboWarp allows you to use a custom cloud variable websocket server by setting the `?cloud_host=` URL parameter to its address.
 
-**Example: **If you're hosting a websocket server on `127.0.0.1:8080`, you can open `turbowarp.org/702543294?cloud_host=127.0.0.1:8080` in your browser to play griffpatch's slither.io remake while using your locally hosted server as cloud server (instead of TurboWarp's cloud server which is used by default).
+**Example:** When hosting a websocket server on `127.0.0.1:8080`, you can open `turbowarp.org/702543294?cloud_host=ws://127.0.0.1:8080` in your browser to play griffpatch's slither.io remake while using your locally hosted server as cloud server (instead of TurboWarp's cloud server which is used by default).
 
 Scratchattach makes it easy to set up a cloud websocket server which works with TurboWarp's cloud and gives you lots of customization.
 
@@ -853,7 +853,64 @@ Scratchattach makes it easy to set up a cloud websocket server which works with 
 
 ## Getting started
 
+To host a cloud server locally, simply run:
+
+```py
+server = sa.init_cloud_server()
+server.start()
+```
+
+By default, your server will be running on `127.0.0.1:8080`. To use it on TurboWarp, add the `?cloud_host=ws://127.0.0.1:8080` parameter to the URL.
+
+**Warning:** The server is only available locally on your computer. To make it possible for others to join it, you need to host it somewhere. More info on how to do this is coming soon.
+
 ## Features
+
+**Customize your server:**
+
+```py
+server = sa.init_cloud_server(
+    '127.0.0.1', 8080, # set IP address and port
+    thread=True, # if set to True, the server will run in a thread
+    length_limit=None, allow_non_numeric=True, # customize what cloud values are allowed
+    whitelisted_projects=None, allow_nonscratch_names=True, blocked_ips=[],
+    sync_players=True, # when set to False, other players will no longer be notified about cloud updates (only the server will see and parse them)
+    log_var_sets=True # when set to True, all var sets will be printed to the console (can be spammy)
+)
+```
+**Get the cloud variable data from the currently active projects:**
+```py
+data = server.active_projects()
+```
+**Get the users that are currently connected:**
+```py
+usernames = server.active_user_names(project_id) # gets users currently active on the specified project
+user_ips = server.active_user_ips(project_id)
+```
+**Get cloud variables from your server:**
+```py
+variables = server.get_global_vars()
+variables = server.get_project_vars(project_id)
+value = server.get_var(project_id, var_name)
+```
+**Set cloud variables:** (all connected users will autom. receive the cloud variable update)
+```py
+server.set_global_vars({
+    "project_id1":{"var1":"value1", "var2":"value", ... },
+    ... 
+})
+
+server.set_project_vars("project_id", {"var1":"value1", "var2":"value", ... })
+server.set_var("project_id", "variable_name", "value")
+```
+
+Also available:
+
+```py
+server.pause()
+server.resume()
+server.stop()
+```
 
 # Project JSON editing
 
