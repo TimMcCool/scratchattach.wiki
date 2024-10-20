@@ -727,8 +727,6 @@ activity.target() # Returns the activity's target (depending on the activity, th
 
 ## Front page
 
-**Methods for getting the data presented on scratch.mit.edu/:**
-
 ```py
 sa.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
 
@@ -748,15 +746,9 @@ session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved 
 
 ## Search
 
-**Methods for getting the data presented on scratch.mit.edu/search:**
-
 ## Explore
 
-**Methods for getting the data presented on scratch.mit.edu/explore:**
-
 ## Messages
-
-**Methods for getting the data presented on scratch.mit.edu/messages:**
 
 ```py
 session.messages() #Returns your messages as list of sa.Activity objects
@@ -767,11 +759,20 @@ session.get_message_count() #Returns your message count. Fetched from the API us
 
 ## My stuff
 
-**Methods for getting the data presented on scratch.mit.edu/mystuff:**
+```py
+projects = session.mystuff_projects("all", page=1, sort_by="", descending=True) # Returns a list of sa.Project objects
+studios = session.mystuff_projects("all", page=1, sort_by="", descending=True) # Returns a list of sa.Studio objects
+```
+
+**Arguments:**
+* filter_arg (str): Possible values for this parameter are "all", "shared", "unshared" and "trashed"
+
+**Keyword Arguments:**
+* page (int): The page of the "My Stuff" projects that should be returned
+* sort_by (str): The key the projects should be sorted based on. Possible values for this parameter are "" (then the projects are sorted based on last modified), "view_count", love_count", "remixers_count" (then the projects are sorted based on remix count) and "title" (then the projects are sorted based on title)
+* descending (boolean): Determines if the element with the highest key value (the key is specified in the sort_by argument) should be returned first. Defaults to True.
 
 ## Statistics
-
-**Methods for getting the data presented on scratch.mit.edu/statistics:**
 
 ```py
 sa.total_site_stats()
