@@ -378,7 +378,7 @@ Tell your user to comment the code saved in the `verificator.code` attribute. To
 
 ## Message Events
 
-Message events allow reacting to messages in real time. Every time a Scratch receives a message, an event will be called._
+_Message events allow reacting to messages in real time. Every time a Scratch receives a message, an event will be called._
 
 The message event handler's class is scratchattach.event_handlers.message_events.MessageEvents. This class is inheriting from the base class sa.BaseEventHandler.
 
