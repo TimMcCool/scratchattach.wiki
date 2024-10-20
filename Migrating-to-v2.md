@@ -5,7 +5,7 @@ This page lists the main non-backwards-compatible changes to make it easier for 
 1. Generally, `scratchattach` is now imported as / referenced as `sa` (no longer as `scratch3`) in the docs.
 2. `session = scratch3.Session("session_id")` was changed to `session = sa.login_by_id("session_id")`
 3. `events = scratch3.CloudEvents("project_id")` was changed to `events = sa.get_cloud("project_id").events()`
-4. `client = scratch3.CloudRequests(conn) was changed to `client = session.connect_cloud("project_id").requests()`
+4. `client = scratch3.CloudRequests(conn)` was changed to `client = session.connect_cloud("project_id").requests()`
 5. `value = scratch3.get_var("project_id", "variable")` was changed to
 ```py
 cloud = sa.get_cloud("project_id")
