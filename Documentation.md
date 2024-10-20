@@ -691,7 +691,7 @@ class MyCloud(sa.BaseCloud):
         self.project_id = project_id
         self.cloud_host = cloud_host
 
-        # Check ... to find out what other arguments can be set here
+        # Check https://scratchattach.readthedocs.io/en/latest/scratchattach.html#scratchattach.cloud._base.BaseCloud to find out what other arguments can be set here
 
     def set_var(self, variable, value):
 
@@ -705,3 +705,5 @@ Initialize an object of the new class:
 ```py
 cloud = MyCloud(project_id="project_id", cloud_host="wss://...", ...)
 ```
+
+Looking at https://scratchattach.readthedocs.io/en/latest/scratchattach.html#scratchattach.cloud._base.BaseCloud may be helpful.
