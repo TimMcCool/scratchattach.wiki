@@ -335,8 +335,9 @@ user.activity_html(limit=1000) # Returns the user's activity as raw HTML documen
 
 user.comments(limit=20, page=1) #Returns the user's profile comments as list of sa.Comment objects
 user.comment_by_id("comment_id") #Finds the comment and returns it as as sa.Comment object
+
 user.post_comment("comment content") #Posts a comment on the user's profile and returns it as sa.Comment object. Requires logging in.
-user.reply_comment("comment content", parent_id="parent_id", commentee_id="commentee_id") #Replies to a specified profile comment and returns the posted comment as sa.Comment object. Requires logging in.
+user.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Replies to a specified profile comment and returns the posted comment as sa.Comment object. Requires logging in.
 user.delete_comment(comment_id="comment_id")
 user.report_comment(comment_id="comment_id")
 
@@ -484,17 +485,20 @@ project.update()  #Updates the above data
 
 Depending on how the object was created, some attributes may not exist or may be None. After running `project.update()`, all attributes are available.
 
-**Functions:**
+**Methods:**
 ```python
-project.get_author()  #Returns the author as scratch3.User object
-project.ranks()  #Returns the project's ranks. Fetched from ScratchDB
-project.moderation_status() #Returns the project's moderation status (either "safe" or "notsafe" (nfe)). New in v0.5.4. Fetched from jeffalo.net
+project.author() #Returns the author as sa.User object
+project.create_remix() #Creates a remix of the project. Never spam this method.
+project.moderation_status() #Returns the project's moderation status (either "safe" or "notsafe" (nfe)). Fetched from jeffalo.net
+project.visibility() #Returns info on the project's visibility. You have to be the project owner to use this.
+project.is_shared() #Returns True if the project is currently shared
 
-project.comments(limit=40, offset=0)  #Fetches all project comments except for comment replies
-project.get_comment(comment_id="comment_id") #Gets a specific comment by its ID and returns it as a dict
-project.get_comment_replies(comment_id="comment_id", limit=40, offset=0)  #Fetches the replies to a specific comment
-project.post_comment(content="comment content")  #Returns the info of the posted commented.
-project.reply_comment(content="comment content", parent_id="parent_id", commentee_id="commentee_id")  #Returns the info of the posted commented.
+project.comments(limit=40, offset=0) #Returns all project comments as list of sa.Comment objects
+project.comment_by_id("comment_id") #Finds the comment and returns it as as sa.Comment object
+project.comment_replies(comment_id="comment_id", limit=40, offset=0) #Returns all replies to the specified comment as list of sa.Comment objects
+
+project.post_comment("comment content") #Returns the posted comment as sa.Comment object
+project.reply_comment("comment content", parent_id="parent_id", commentee_id="") #Returns the posted comment as sa.Comment object
 project.delete_comment(comment_id="comment_id")
 project.report_comment(comment_id="comment_id")
 
@@ -502,50 +506,61 @@ project.love()
 project.unlove()
 project.favorite()
 project.unfavorite()
-project.post_view()
+project.post_view() #Does not require authentication
 
 project.set_title("new title")
 project.set_instructions("new instructions")
 project.set_notes("new notes and credits")  #Sets the notes and credits section of the project
 project.set_thumbnail(file="filename.png") #File must be .png and fit Scratch's thumbnail guidelines
-project.set_json(json_data) #Sets the project JSON. Can be used to upload projects. json_data must be a dict or an encoded JSON object with the project JSON.
 project.share()
 project.unshare()
-project.is_shared() #Returns True if the project is currently shared
+project.set_fields({ ... }, use_site_api=False) #Allows setting multiple fileds (like "title", "instructions" etc.) simultaneously through scratch's API. When setting use_site_api to True, the deprecated site api will be used (allows setting more fields, but may not work anymore).
+
+project.body() #Downloads and parses the content of the project and returns it as sa.ProjectBody object (new in v2.0)
+project.download(filename="project_name.sb3", dir="") #Downloads the project to your computer. The downloaded file will only work in the online editor
+project.raw_json() #Returns the JSON of the project content as dict
+project.creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
+
+project.set_body(project_body) #Sets the project JSON to a sa.ProjectBody object (which is representing the content of a project)
+project.set_json(json_data) #Sets the project JSON. Can be used to upload projects. json_data must be a dict or an encoded JSON object with the project JSON.
+project.upload_from_json(project_id)
 
 project.turn_off_commenting()
 project.turn_on_commenting()
 project.toggle_commenting()
 
-project.remixes(limit=None, offset=0) #Returns the remixes as list of scratch3.Project
-project.studios(limit=None, offset=0) #Returns the studios the project is in as list of dicts
-
-project.download(filename="project_name.sb3", dir="") #Downloads the project to your computer. The downloaded file will only work in the online editor
-project.get_raw_json() #Returns the JSON of the project content as dict
-project.get_creator_agent() #Returns the user-agent of the user who created the project (with information about their browser and OS)
-project.upload_json_from("project_id") #Uploads the project json from the project with the given to the project represented by this Project object. New in v1.6.2
+project.remixes(limit=None, offset=0) #Returns the remixes as list of sa.Project objects
+project.studios(limit=None, offset=0) #Returns the studios sa list of sa.Studio objects
 ```
 
-# Unshared projects
+## sa.PartialProject class
 
-When connecting / getting a project that you can't access, a `PartialProject` object is returned instead.
+When connecting / getting a project that you can't access, a `sa.PartialProject` object is returned. Located in `scratchattach.site.project`. Inherited from the base class `sa.BaseSiteComponent`.
 
-**Most attributes and most functions don't work for such projects. However, these still work:**
+**Methods:**
 ```python
-project.remixes(limit=None, offset=0)
+project.create_remix() #Creates a remix of the unshared project. Never spam this method.
+project.load_description() #Gets the title and the instructions of the unshared project and saves them to the project.title and project.instructions attributes. It is unclear if the Scratch team allows using this method because it uses an API glitch. Requires authentication.
+
+project.remixes(limit=None, offset=0) #Returns the unshared project's remixes as list of sa.Project objects
 project.is_shared() # Will always return False for PartialProject objects
 ```
 
 # Studios
 
-**Get a studio:**
-```python
-studio = session.connect_studio("studio_id")
+**Connect a studio:**
+```py
+studio = session.connect_studio("studio_id") # Returns a sa.Studio object
 ```
-You can also get studios without logging in: (But then you can't use any functions that require a login, like studio.follow(), studio.add_project(), ...)
-```python
-studio = scratch3.get_studio("studio_id") # Warning: Any methods that require authentication will not work on the returned object
+
+**Get a studio without logging in:** (methods that require authentication, like studio.post_comment, will not work on the returned object)
+```py
+studio = sa.get_studio("studio_id") # Returns a sa.Project object. Warning: Any methods that require authentication will not work on the returned object
 ```
+
+## sa.Studio class
+
+Represents a Scratch studio. Located in `scratchattach.site.studio`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```python
@@ -570,11 +585,12 @@ studio.update()  #Updates the above data
 studio.follow()
 studio.unfollow()
 
-studio.comments(limit=40, offset=0)  #Fetches all project comments except for comment replies
-studio.get_comment(comment_id="comment_id") #Gets a specific comment by its ID and returns it as a dict
-studio.get_comment_replies(comment_id="comment_id", limit=40, offset=0)  #Fetches the replies to a specific comment
+studio.comments(limit=40, offset=0)  #Returns the studio comments as list of sa.Comment objects
+studio.comment_by_id(comment_id="comment_id") #Finds the comment and returns it as as sa.Comment object
+studio.comment_replies(comment_id="comment_id", limit=40, offset=0)  #Fetches the replies to a specific comment
+
 studio.post_comment(content="comment content")  #Returns the info of the posted commented.
-studio.reply_comment(content="comment content", parent_id="parent_id", commentee_id="commentee_id")  #Returns the info of the posted commented.
+studio.reply_comment(content="comment content", parent_id="parent_id", commentee_id="")  #Returns the info of the posted commented.
 
 studio.add_project("project_id")
 studio.remove_project("project_id")
@@ -595,10 +611,10 @@ studio.remove_curator("username")
 studio.accept_invite() #If there is a pending invite for you, this function will accept it
 studio.leave() #Removes yourself from the studio
 
-studio.projects(limit=40, offset=0)
-studio.curators(limit=24, offset=0) #Returns the curators as list of users (scratch3.User)
-studio.managers(limit=24, offset=0)
-studio.activity(limit=24, offset=0) #New in v1.0.1
+studio.projects(limit=40, offset=0) #Returns the studio's projects as list of sa.Project objects
+studio.activity(limit=24, offset=0) #Returns the studio's activity as list of sa.Activity objects
+studio.curators(limit=24, offset=0) #Returns the curators as list of sa.User objects
+studio.managers(limit=24, offset=0) #Returns the managers as list of sa.User objects
 ```
 
 # Search / Explore page
