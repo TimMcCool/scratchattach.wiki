@@ -660,6 +660,8 @@ cloud = sa.CustomCloud(
 )
 ```
 
+Then, you can call methods like `cloud.set_var`, `cloud.get_var` etc.
+
 All keyword arguments (kwargs) provided to the constructor will be set as attributes of the CustomCloud object
 
 **Option 2: Create your own class inheriting from sa.BaseCloud**
@@ -690,3 +692,5 @@ Initialize an object of the new class:
 ```py
 cloud = MyCloud(project_id="project_id", cloud_host="wss://...", ...)
 ```
+
+Then, you can call methods like `cloud.set_var`, `cloud.get_var` etc.
