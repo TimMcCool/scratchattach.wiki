@@ -98,7 +98,9 @@ cloud = sa.get_tw_cloud("project_id") #Returns a sa.TwCloud object
 
 ## sa.ScratchCloud, sa.TwCloud, sa.CustomCloud classes
 
-Represent a Scratch cloud, TurboWarp cloud or another cloud variable server. Located in `scratchattach.cloud.cloud`. Inherited from `sa.BaseCloud`.
+Represent a Scratch cloud, TurboWarp cloud or another cloud variable server. Located in `scratchattach.cloud.cloud`.
+
+`sa.ScratchCloud`, `sa.TwCloud` and `sa.CustomCloud` all inherit from `sa.BaseCloud`. All classes inheriting from `sa.BaseCloud` have the following methods:
 
 **Set one cloud variable:**
 ```py
@@ -141,7 +143,7 @@ Represents a cloud activity (a cloud variable set / creation / deletion). Locate
 ```py
 cloud_activity.timestamp # The timestamp of when the activity was performed
 cloud_activity.username # The username of the user who added / set / deleted the cloud variable
-cloud_activity.type # The activity type ("set", "create" or "delete")
+cloud_activity.type # The activity type ("set", "create" or "del")
 cloud_activity.var # The name of the cloud variable that was updated (specified without the cloud emoji)
 cloud_activity.value # If the activity is a variable set, this attribute provides the value it was set to
 cloud_activity.cloud # The cloud this activity was performed on as sa.ScratchCloud, sa.TwCloud or sa.CustomCloud object
@@ -174,26 +176,30 @@ Encoding.replace_char("old_char", "new_char") #replaces a character in the above
 sets / creates / deletes a cloud var on the given project, an
 event will be called.*
 
-They do not require a session because they use the clouddata logs to receive cloud updates.
+All classes inheriting from `sa.BaseCloud` have the `.events()` method that returns a `scratchattach.event_handlers.cloud_events.CloudEvents` (inherited from `sa.BaseCloudEvents`) object.
 
-**How to use with Scratch:**
+**How to use with Scratch's cloud (data from websocket):**
 
 ```python
-import scratchattach as scratch3
+import scratchattach as sa
 
-events = scratch3.CloudEvents("project_id")
-
-@events.event
-def on_set(event): #Called when a cloud var is set
-    print(f"{event.user} set the variable {event.var} to the value {event.value} at {event.timestamp}")
+session = sa.login("username", "password") # Log in to Scratch
+cloud = session.connect_scratch_cloud("project_id") # Connect Scratch's cloud
+events = cloud.events()
 
 @events.event
-def on_del(event):
-    print(f"{event.user} deleted variable {event.var}")
+def on_set(activity): #Called when a cloud var is set
+    print(f"Variable {activity.var} was set to the value {activity.value} at {activity.timestamp}")
+    # `activity` is a sa.CloudActivity object
+    # To get the user who set the variable, call activity.load_log_data() which saves the username to the activity.username attribute
 
 @events.event
-def on_create(event):
-    print(f"{event.user} created variable {event.var}")
+def on_del(activity):
+    print(f"{activity.user} deleted variable {activity.var}")
+
+@events.event
+def on_create(activity):
+    print(f"{activity.user} created variable {activity.var}")
 
 @events.event #Called when the event listener is ready
 def on_ready():
@@ -202,29 +208,27 @@ def on_ready():
 events.start()
 ```
 
-**How to use with TurboWarp:**
+**How to use with Scratch's cloud (data from cloud logs):**
 
 ```python
-import scratchattach as scratch3
+import scratchattach as sa
 
-events = scratch3.TwCloudEvents("project_id", purpose="your use case (optional)", contact="your Scratch account or other contact info (optional)")
-
+cloud = session.get_scratch_cloud("project_id")
+events = cloud.events()
 ...
 ```
 
-**Cloud events that use a `scratch3.CloudConnection` object to receive cloud updates:**
+**How to use with TurboWarp's cloud:**
 
 ```python
-import scratchattach as scratch3
+import scratchattach as sa
 
-session = scratch3.Session("session_id", username="username") #Replace with your data
-conn = session.connect_cloud("project_id")
-events = scratch3.WsCloudEvents("project_id", conn)
-
+cloud = session.get_tw_cloud("project_id")
+events = cloud.events()
 ...
 ```
 
-**Functions:**
+**Methods:**
 ```py
 events.start(thread=True)
 events.pause()
