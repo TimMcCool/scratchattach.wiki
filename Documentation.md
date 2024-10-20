@@ -21,7 +21,7 @@ import scratchattach as sa
 
 Methods starting with `session.connect_` (like `session.connect_user("username")` will return an object that is connected to the session and allows performing actions that require a login (like `user.follow()`).
 
-The session used to connect this object will also be connected to objects emerging from this object (like the `sa.Project` objects returned by `user.projects()`, which hence also allow calling methods that requiring authentication. This makes it possible to run code like this without having to worry about staying authenticated:
+The session used to connect the object will also be connected to objects emerging from it (like the `sa.Project` objects returned by `user.projects()`, which hence also can be used to perform actions that requiring authentication. This makes it possible to run code like this without having to worry about staying authenticated:
 
 ```py
 sa.login("user", "password").connect_user("user2").projects()[0].comment_by_id("id").reply("content")
