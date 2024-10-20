@@ -254,7 +254,7 @@ If you want to access external information in Scratch projects or store data on 
 
 ## Cloud Storage
 
-Scratchattach also provides a Cloud Storage Framework that provides an easy way to store project data by sending it over cloud variables. The data is stored in JSON files saved on your computer and can be accessed and modified by the Scratch project. (Based on Cloud Requests)
+Scratchattach also provides a Cloud Storage Framework that makes it easy to store project data by sending it over cloud variables. The data is stored in JSON files saved on your computer and can be accessed and modified by the Scratch project. (Based on Cloud Requests)
 
 *This makes it possible to connect a database to your Scratch project!*
 
