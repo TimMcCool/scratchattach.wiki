@@ -346,16 +346,10 @@ user.set_wiwo(text)
 user.set_featured("project_id", label="") #Changes the featured project
 user.set_forum_signature(text) # Changes the discuss forum signature of the user. New in v1.7.3
 
-user.forum_posts(page=0, order="newest") #Returns a list of scratch3.ForumPost objects. New in v0.5.5. Fetched from ScratchDB
-user.forum_counts() #Returns the amount of posts a user has written different forums as dict. Fetched from ScratchDB
-user.forum_counts_over_time() #Fetched from ScratchDB
-user.forum_signature() #Fetched from ScratchDB
-user.forum_signature_history() #A change log for the user's forum history. Fetched from ScratchDB
-
 user.ocular_status() #Returns information about the user's ocular status, like the status text, the color, and the time of the last update.
 ```
 
-**Deprecated methods**: (may not work)
+**Deprecated methods**: (may not work anymore)
 ```py
 user.stats() #Returns the user's statistics as dict. Fetched from ScratchDB
 user.ranks() #Returns the user's ranks as dict. Fetched from ScratchDB
