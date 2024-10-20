@@ -671,10 +671,6 @@ comment.report() # Reports the comment to the Scratch team
 **Connect your messages:**
 ```py
 activites = session.messages(limit=40, offset=0, date_limit=None) # Returns your Scratch messages as list of sa.Activity objects. You can use date_limit to only include activities from after a specific date.
-
-session.admin_messages() #Returns your unread admin notifications / alerts from the Scratch team
-session.clear_messages() #Marks your messages as read
-session.get_message_count() #Returns your message count. Fetched from the API used by 2.0-style pages.
 ```
 
 **Connect your front page "Waht's happening" feed:**
@@ -719,7 +715,7 @@ activity.title # The studio title
 ```
 Depending on how the object was created, there may be more attributes than listed above, or some attributes may not exist.
 
-Tip: Use `activity.__dict__` to convert the object to a `dict`. You can use `print(activity.__dict__)` to see the object's attributes and values.
+Tip: Use `activity.__dict__` to convert an `sa.Activity` to a `dict`. You can use `print(activity.__dict__)` to see the object's attributes and values.
 
 **Methods:**
 ```
@@ -727,7 +723,42 @@ activity.actor() # Returns the user who performed the activity as sa.User object
 activity.target() # Returns the activity's target (depending on the activity, this is either a sa.User, sa.Project, sa.Studio or sa.Comment object). May also return None if the activity type is unknown
 ```
 
-# Search / Explore page
+# Data from Scratch's main pages
+
+## Front page
+
+```py
+scratch3.get_news(limit=10, offset=0) #Returns the news from the Scratch front page as list
+
+scratch3.featured_projects() #Returns the featured projects from the Scratch homepage as list of sa.Project objects
+scratch3.featured_studios() #Returns the featured studios from the Scratch homepage as list of sa.Studio objects
+scratch3.top_loved()
+scratch3.top_remixed()
+scratch3.newest_projects() #Returns a list with the newest Scratch projects as list of sa.Project objects. This list is not present on the Scratch home page, but the API still provides it.
+scratch3.design_studio_projects()
+scratch3.curated_projects()
+
+session.feed(limit=20, offset=0) #Returns your "What's happening" section from the Scratch front page as list of sa.Activity objects
+session.loved_by_followed_users(limit=40, offset=0) #Returns the projects loved by users you are following as list of sa.Project objects
+```
+
+## Search
+
+## Explore
+
+## Messages
+
+```py
+session.messages() #Returns your messages as list of sa.Activity objects
+session.admin_messages() #Returns your unread admin notifications / alerts from the Scratch team
+session.clear_messages() #Marks your messages as read
+session.get_message_count() #Returns your message count. Fetched from the API used by 2.0-style pages.
+```
+
+## My stuff
+
+## Statistics
+
 
 Doesn't require a session
 
