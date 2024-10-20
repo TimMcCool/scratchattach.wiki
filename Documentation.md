@@ -129,6 +129,20 @@ cloud.disconnect()
 logs = cloud.logs() # returns the clouddata logs as list of sa.CloudActivity objects
 ```
 
+## sa.CloudActivity class
+
+Represents a cloud activity (a cloud variable set / creation / deletion). Located in `scratchattach.site.cloud_activity`. Inherited from `sa.BaseSiteComponent`.
+
+**Attributes:**
+```py
+cloud_activity.timestamp # The timestamp of when the activity was performed
+cloud_activity.username # The user who added / set / deleted the cloud variable
+cloud_activity.type # The activity type ("set", "create" or "delete")
+cloud_activity.var # The name of the cloud variable that was updated (specified without the cloud emoji)
+cloud_activity.value # If the variable was set, this attribute provides the value it was set to
+cloud_activity.cloud # The cloud this activity was performed on as sa.ScratchCloud, sa.TwCloud or sa.CustomCloud object
+```
+
 # Encoding / Decoding
 
 Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach (click the link to download it): https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3
