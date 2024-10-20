@@ -138,10 +138,10 @@ Represents a cloud activity (a cloud variable set / creation / deletion). Locate
 **Attributes:**
 ```py
 cloud_activity.timestamp # The timestamp of when the activity was performed
-cloud_activity.username # The user who added / set / deleted the cloud variable
+cloud_activity.username # The username of the user who added / set / deleted the cloud variable
 cloud_activity.type # The activity type ("set", "create" or "delete")
 cloud_activity.var # The name of the cloud variable that was updated (specified without the cloud emoji)
-cloud_activity.value # If the variable was set, this attribute provides the value it was set to
+cloud_activity.value # If the activity is a variable set, this attribute provides the value it was set to
 cloud_activity.cloud # The cloud this activity was performed on as sa.ScratchCloud, sa.TwCloud or sa.CustomCloud object
 ```
 
@@ -165,6 +165,44 @@ Encoding.decode("encoded") #will decode an encoded text
 scratch3.encoder.letters #returns the list with letters used by the encoder. You can set indices of this list to add / remove letters. The indices of the letters in this list correspond to the indices of costumes in the Scratch sprite
 Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
 ```
+
+## Fully customized clouds (advanced)
+
+**Option 1: sa.CustomCloud class**
+
+Get a cloud that allows customizing all attributes:
+
+```py
+cloud = sa.CustomCloud(
+    project_id = "project_id", cloud_host = "wss://...", username = "username", length_limit = 10000, allow_non_numeric = False, _session = None, header = None, cookie = None, origin = None, print_connect_messages = False
+)
+```
+
+All keyword arguments (kwargs) provided to the constructor will be set as attributes of the CustomCloud object
+
+**Option 2: Create your own class inheriting from sa.BaseCloud**
+
+This not only allows you to define all attributes, but also makes it possible to override methods. For example, you can define your own .set_var method:
+
+```py
+class MyCloud(sa.BaseCloud):
+
+    def __init__(self, *, project_id, cloud_host, ... ): # you can add more arguments
+        super().__init__()
+        
+        # Attributes that must be set in every class inheriting from sa.BaseCloud:
+        self.project_id = project_id
+        self.cloud_host = cloud_host
+
+        # Check ... to find out what other arguments can be set here
+
+    def set_var(self, variable, value):
+
+        # Insert your custom code for the set_var function here
+
+        super().set_var(variable, value)
+```
+
 # Cloud events
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
