@@ -104,8 +104,16 @@ client.get_timestamp() #Returns the timestamp of when the request was sent (in m
 client.get_exact_timestamp() #Returns the exact timestamp of when the request was sent (fetches it from the clouddata logs). New in v1.2.6
 ```
 
--- This part of the docs is still WIP --
+**Change the used cloud variables:**
+```py
+client = cloud.requests(used_cloud_vars=["1", "2", "3", "4", "5", "6", "7", "8", "9"])
+```
+**Enable no-packet-loss:**
 
+No packet loss will make cloud requests reconnect before every sent back request. This eliminates packet loss.
+```py
+client = cloud.requests(no_packet_loss=False)
+```
 **Send more than two arguments:**
 
 The seperator used to join the different arguments is "&". To send more than three arguments from Scratch, join them using "&".
