@@ -17,7 +17,7 @@ import scratchattach as sa
 
 # Usage with and without a login
 
-**Entrypoint with a login:** scratchattach allows logging in through different ways. The login methods all return a `sa.Session` object saving the login. This object can be used to connect users, projects, clouds and lots of other stuff.
+**Entrypoint with a login:** scratchattach allows logging in through different ways (see below). The login methods all return a `sa.Session` object saving the login. This object can be used to connect users, projects, clouds and lots of other stuff.
 
 Methods starting with `session.connect_` (like `session.connect_user("username")` will return an object that is connected to the session and allows performing actions that require a login (like `user.follow()`).
 
