@@ -837,6 +837,24 @@ combined.start()
 
 # Hosting a cloud server
 
+TurboWarp allows you to use a custom cloud variable websocket server by setting the `?cloud_host=` URL parameter to its address.
+
+**Example: **If you're hosting a websocket server on `127.0.0.1:8080`, you can open `turbowarp.org/702543294?cloud_host=127.0.0.1:8080` in your browser to play griffpatch's slither.io remake while using your locally hosted server as cloud server (instead of TurboWarp's cloud server which is used by default).
+
+Scratchattach makes it easy to set up a cloud websocket server which works with TurboWarp's cloud and gives you lots of customization.
+
+## Why host your own cloud variable server?
+
+- You have full control over who is playing your cloud project: You can see all players (with their IP addresses), disconnect players, ban IP addresses anytime etc.
+- You have full control over what cloud values can be set: For example, you can allow non-numeric cloud values (values containing letters) and set a custom length limit for cloud values
+- You can freely manipulate the behavior of the cloud server
+- You can set and get cloud variables server-side any time
+- You have full control over when your cloud server is running
+
+## Getting started
+
+## Features
+
 # Project JSON editing
 
 # Backpack
