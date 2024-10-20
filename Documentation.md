@@ -446,7 +446,7 @@ project = sa.get_project("project_id") # Returns a sa.Project object. Warning: A
 
 ## sa.Project class
 
-Represents a Scratch project. Located in scratchattach.site.project. Inherited from the base class sa.BaseSiteComponent.
+Represents a Scratch project. Located in `scratchattach.site.project`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 
@@ -473,7 +473,7 @@ project.project_token
 project.update()  #Updates the above data
 ```
 
-Depending on how this object was created, some attributes may not exist or may be None. When running `project.update()`, all of the above attributes will be set.
+Depending on how the object was created, some attributes may not exist or may be None. After running `project.update()`, all attributes are available.
 
 **Functions:**
 ```python
