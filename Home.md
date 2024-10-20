@@ -19,8 +19,6 @@ This library can set cloud variables, follow Scratchers, post comments and do so
 - [Cloud Requests](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)
 - [Cloud Storage](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Storage)
 - [Filterbot](https://github.com/TimMcCool/scratchattach/wiki/Filterbot)
-- [Project JSON editing capabilities](https://github.com/TimMcCool/scratchattach/wiki/Project-JSON-editing-capabilities)
-- [Self-hosting a TW cloud websocket](https://github.com/TimMcCool/scratchattach/wiki/Project-JSON-editing-capabilities)
 
 # Helpful resources
 
