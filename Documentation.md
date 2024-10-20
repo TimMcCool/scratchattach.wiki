@@ -801,7 +801,41 @@ sa.monthly_active_users()
 sa.monthly_activity_trends()
 ```
 
-# Self-hosting a cloud websocket server
+# Multi-event handler
+
+If you want to run cloud events, cloud requests or message events on multiple projects / users simultaneously without having to define everything multiple times, use scratchattach's `sa.MultiEventHandler` class:
+
+```py
+from scratchattach import MultiEventHandler
+
+# Initialize your cloud events / cloud requests / message events instances:
+# (In this example, cloud requests are used, but the same can be done with any scratchattach event handler)
+
+session = sa.login("username", "password")
+client1 = session.connect_cloud("project_id_1").requests()
+client2 = session.connect_cloud("project_id_2").requests()
+client3 = session.connect_cloud("project_id_3").requests()
+client4 = session.connect_cloud("project_id_4").requests()
+
+# Combine the cloud requests using MultiEventHandler:
+
+combined = MultiEventHandler(client1, client2, client3, client4)
+
+# Define your events and requests:
+
+@combined.event # defines the event for all eventhandlers that were combined
+def on_ready():
+    print("Cloud requests are ready")
+
+@combined.request # defines the request for all request handlers that were combined
+def your_request():
+    ...
+
+# Start all event / request handlers:
+combined.start()
+```
+
+# Hosting a cloud server
 
 # Project JSON editing
 
