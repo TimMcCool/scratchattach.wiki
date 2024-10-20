@@ -98,10 +98,23 @@ cloud = sa.get_tw_cloud("project_id")
 
 Represents a Scratch cloud, TurboWarp cloud or another cloud variable server. Inherited from `sa.BaseCloud` located in `scratchattach.cloud._base`
 
-**Set a cloud var:**
-
+**Get cloud variables:** (new in v2.0)
 ```python
-cloud.set_var("variable", "value") #the variable name is specified without the cloud emoji
+cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji
+cloud.get_all_vars() # returns a dict with the current values of all cloud variables
+```
+
+**Set one cloud variable:**
+```py
+cloud.set_var("variable", "value") # the variable name is specified without the cloud emoji
+```
+
+**Set multiple cloud variables simultaneously:** (new in v2.0)
+cloud.set_vars({
+    "var1_name" : "var1_value",
+    "var2_name : "var2_value",
+    ...
+}) # optional argument: intelligent_waits=True. When setting it to False, you can set cloud variables much faster, but you will get rate limited by Scratch.
 ```
 
 **Get a cloud var:**
