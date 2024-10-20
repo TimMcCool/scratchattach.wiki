@@ -419,6 +419,13 @@ def on_message(message):
 
 events.start()
 ```
+
+## Filterbot
+
+Scratchattach provides a filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like `*f4f filter* or *advertising filter*) or set up your own, custom filter rules.
+
+**[Click here to go to Filterbot documentation](https://github.com/TimMcCool/scratchattach/wiki/Filterbot)**
+
 # Projects
 
 **Get a project:**
