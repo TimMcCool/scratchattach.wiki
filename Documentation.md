@@ -666,6 +666,67 @@ comment.delete() # Deletes the comment
 comment.report() # Reports the comment to the Scratch team
 ```
 
+# Activites / Messages
+
+**Connect your messages:**
+```py
+activites = session.messages(limit=40, offset=0, date_limit=None) # Returns your Scratch messages as list of sa.Activity objects. You can use date_limit to only include activities from after a specific date.
+
+session.admin_messages() #Returns your unread admin notifications / alerts from the Scratch team
+session.clear_messages() #Marks your messages as read
+session.get_message_count() #Returns your message count. Fetched from the API used by 2.0-style pages.
+```
+
+**Connect your front page "Waht's happening" feed:**
+```py
+activities = session.feed(limit=20, offset=0, date_limit=None) # Returns your feed as list of sa.Activity objects. You can use date_limit to only include activities from after a specific date.
+```
+
+**Connect / get user or studio activities:**
+```py
+activites = user.activity() # Returns the user's activities as list of sa.Activity objects
+activites = studio.activity() # Returns the studio's activities as list of sa.Activity objects
+```
+
+## sa.Activity class
+
+Represents a message, a "What's happening"-activity, a user profile activity or a studio activity. Scratch uses the same class for representing these kind of objects, therefore scratchattach does too.
+
+Located in `scratchattach.site.activity`. Inherited from the base class `sa.BaseSiteComponent`.
+
+**Attributes:**
+```py
+activity.id # The ID of the activity
+activity.type # Specificies the activity type ("loveproject", "becomecurator", "followuser", "addcomment", and many others)
+activity.actor_username # The name of the user who performed the activity
+activity.actor_id # The id of the user who performed the activity
+activity.datetime_created # When the activity was performed
+
+# If the activity type is addcomment:
+activity.comment_fragment # The comment content
+activity.comment_obj_title # The id of the place where the comment was posted
+activity.comment_obj_id # The comment id
+...
+
+# If the activity type is loveproject:
+activity.project_id # The loved project
+activity.project_title
+
+# If the activity type is followstudio:
+activity.gallery_id # The studio id
+activity.title # The studio title
+...
+```
+Depending on how the object was created, there may be more attributes than listed above, or some attributes may not exist.
+
+Tip: Use `activity.__dict__` to convert the object to a `dict`. You can use `print(activity.__dict__)` to see the object's attributes and values.
+
+**Methods:**
+```
+activity.actor() # Returns the user who performed the activity as sa.User object
+activity.target() # Returns the activity's target (depending on the activity, this is either a sa.User, sa.Project, sa.Studio or sa.Comment object). May also return None if the activity type is unknown
+```
+
 # Search / Explore page
 
 Doesn't require a session
@@ -696,7 +757,7 @@ session.mystuff_projects("all", page=1, sort_by="") #Returns the projects from y
 
 session.messages(limit=40, offset=0) #Returns your messages as dict
 session.clear_messages() #Marks your messages as read
-session.get_message_count() #Returns your message count
+session.get_message_count() #Returns your message count. Fetched from the API used by 3.0-style pages.
 ```
 
 # Frontpage
