@@ -761,7 +761,7 @@ session.get_message_count() #Returns your message count. Fetched from the API us
 
 ```py
 projects = session.mystuff_projects("all", page=1, sort_by="", descending=True) # Returns a list of sa.Project objects
-studios = session.mystuff_projects("all", page=1, sort_by="", descending=True) # Returns a list of sa.Studio objects
+studios = session.mystuff_studios("all", page=1, sort_by="", descending=True) # Returns a list of sa.Studio objects
 ```
 
 **Arguments:**
