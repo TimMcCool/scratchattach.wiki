@@ -215,7 +215,7 @@ events.start()
 ```python
 import scratchattach as sa
 
-cloud = session.get_scratch_cloud("project_id")
+cloud = sa.get_scratch_cloud("project_id")
 events = cloud.events()
 ...
 ```
@@ -225,7 +225,7 @@ events = cloud.events()
 ```python
 import scratchattach as sa
 
-cloud = session.get_tw_cloud("project_id")
+cloud = sa.get_tw_cloud("project_id")
 events = cloud.events()
 ...
 ```
