@@ -29,6 +29,8 @@ This library can set cloud variables, follow Scratchers, post comments and do so
 - [Examples](https://github.com/TimMcCool/scratchattach/wiki/Examples)
 - [Hosting](https://github.com/TimMcCool/scratchattach/wiki/Hosting)
 
+- [Migrating to v2](https://github.com/TimMcCool/scratchattach/wiki/Migrating-to-v2)
+
 Report bugs by opening an issue on this repository. If you need help or guideance, leave a comment in the [official forum topic](https://scratch.mit.edu/discuss/topic/603418/
 ). Projects made using scratchattach can be added to [this Scratch studio](https://scratch.mit.edu/studios/31478892/).
 
