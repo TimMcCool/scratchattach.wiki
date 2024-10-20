@@ -152,40 +152,6 @@ cloud_activity.actor() # Returns the user who performed the activity as sa.User 
 cloud_activity.project() # Returns the project the activity was performed on as sa.Project object
 ```
 
-## Fully customized clouds (advanced)
-
-**Option 1: sa.CustomCloud class**
-
-```py
-cloud = sa.CustomCloud(
-    project_id = "project_id", cloud_host = "wss://...", username = "username", length_limit = 10000, allow_non_numeric = False, _session = None, header = None, cookie = None, origin = None, print_connect_messages = False
-)
-```
-
-All keyword arguments (kwargs) provided to the constructor will be set as attributes of the CustomCloud object
-
-**Option 2: Create your own class inheriting from sa.BaseCloud**
-
-This makes it possible to override methods. For example, you can define your own .set_var method:
-
-```py
-class MyCloud(sa.BaseCloud):
-
-    def __init__(self, *, project_id, cloud_host, ... ): # you can add more arguments
-        super().__init__()
-        
-        # Attributes that must be set in every class inheriting from sa.BaseCloud:
-        self.project_id = project_id
-        self.cloud_host = cloud_host
-
-        # Check ... to find out what other arguments can be set here
-
-    def set_var(self, variable, value):
-
-        # Insert your custom code for the set_var function here
-
-        super().set_var(variable, value)
-```
 # Encoding / Decoding
 
 Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach (click the link to download it): https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3
@@ -679,5 +645,40 @@ scratch3.get_health() #Returns Scratch's health data
 session.backpack(limit=20, offset=0) #Returns the contents of your backpack as dictionary
 session.delete_from_backpack("asset id") #Deletes an asset from your backpack
 ```
-message.txt
-26 KB
+
+# Advanced
+
+## Fully customized clouds
+
+**Option 1: sa.CustomCloud class**
+
+```py
+cloud = sa.CustomCloud(
+    project_id = "project_id", cloud_host = "wss://...", username = "username", length_limit = 10000, allow_non_numeric = False, _session = None, header = None, cookie = None, origin = None, print_connect_messages = False
+)
+```
+
+All keyword arguments (kwargs) provided to the constructor will be set as attributes of the CustomCloud object
+
+**Option 2: Create your own class inheriting from sa.BaseCloud**
+
+This makes it possible to override methods. For example, you can define your own .set_var method:
+
+```py
+class MyCloud(sa.BaseCloud):
+
+    def __init__(self, *, project_id, cloud_host, ... ): # you can add more arguments
+        super().__init__()
+        
+        # Attributes that must be set in every class inheriting from sa.BaseCloud:
+        self.project_id = project_id
+        self.cloud_host = cloud_host
+
+        # Check ... to find out what other arguments can be set here
+
+    def set_var(self, variable, value):
+
+        # Insert your custom code for the set_var function here
+
+        super().set_var(variable, value)
+```
