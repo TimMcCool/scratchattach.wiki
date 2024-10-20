@@ -15,7 +15,7 @@ A database is a simple key-value storage. It automatically saves the data to a J
 ```py
 from scratchattach import Database
 
-db = Database("db_name", json_file_path="path/to/json_file.json", save_interval=10) # save_interval specifies the wait time between the automated saves to the JSON file
+db1 = Database("db_name", json_file_path="path/to/json_file.json", save_interval=10) # save_interval specifies the wait time between the automated saves to the JSON file
 
 ...
 ```
