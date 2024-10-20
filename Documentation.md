@@ -841,6 +841,8 @@ combined.start()
 
 # Backpack
 
+**Get
+
 # Forum
 
 **Connect a forum topic:**
@@ -857,82 +859,66 @@ topic_list = session.connect_topic_list(category_id, page=0) # Returns a list of
 ```
 **Get a list of the topics in a category without logging in:**
 ```py
-topic_list = scratch3.get_topic_list(category_id, page=0) # Returns a list of sa.ForumTopic objects
+topic_list = sa.get_topic_list(category_id, page=0) # Returns a list of sa.ForumTopic objects
 ```
+**Change your forum signature:**
+session.connect_linked_user().set_forum_signature("new signature text")
 
 Getting a forum post by ID is no longer possible because ScratchDB is down indefinitely.
 
 ## sa.ForumTopic class
 
-Represents a Scratch studio. Located in scratchattach.site.studio. Inherited from the base class sa.BaseSiteComponent.
+Represents a Scratch forum topic. Located in `scratchattach.site.forum`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```python
+topic.id
 topic.title
-topic.category
-topic.closed
-topic.deleted
-topic.post_count
+topic.category_name
+topic.last_updated
+# Attributes only available if the object was created using sa.get_topic_list or session.connect_topic_list:
+topic.reply_count
+topic.view_count
 # ----- ----- #
-topic.update()  #Updates the above data
+topic.update()  #Updates the above data (except for topic.reply_count and topic.view_count)
 ```
 
 **Methods:**
 ```python
-topic.posts(page=0, order="oldest") #Returns the topic posts as list of scratch3.ForumPost objects. Possible parameters for "order" are "oldest" and "newest"
-topic.first_post() #Returns the first topic post as scratch3.ForumPost object
-topic.follow()
-topic.unfollow()
-
-topic.post_count_by_user("username")
-topic.activity() #Returns an activity / change log for the topic
+topic.posts(page=1) #Returns the topic posts as list of sa.ForumPost objects (oldest post first). First page is at index 1.
+topic.first_post() #Returns the first topic post as sa.ForumPost object
 ```
 
 To prevent spam, adding posts to topics is not a scratchattach feature and never will be.
 
-All of this data is fetched from ScratchDB v3, therefore it may be slighty off.
+## sa.ForumPost class
 
-**Get a forum post:**
-```python
-post = session.connect_post("post_id")
-```
-You can also get posts without logging in:
-```python
-post = scratch3.get_post("post_id")  # Warning: Any methods that require authentication will not work on the returned object
-```
-
-**Search for forum posts:**
-```python
-post_list = session.search_posts(query="query", order="newest", page=0) #Returns a list of scratch3.ForumPost objects
-```
-You can also get posts without logging in:
-```python
-post_list = scratch3.search_posts(query="query", order="newest", page=0) #Returns a list of scratch3.ForumPost objects
-```
+Represents a Scratch forum post. Located in `scratchattach.site.forum`. Inherited from the base class `sa.BaseSiteComponent`.
 
 **Attributes:**
 ```python
 post.id
-post.author
+post.author_name
+post.author_avatar_url
 post.posted #The date the post was made
-post.edited #The date of the most recent post edit. If the post wasn't edited this is None
-post.edited_by #The user who made the most recent edit. If the post wasn't edited this is None
-post.deleted #Whether the post was deleted
+post.topic_id # The id of the topic this post is in
+post.topic_name # The name of the topic the post is in
+post.topic_category # The name of the category the post topic is in
+post.topic_num_pages # The number of pages the post topic has
+post.deleted # Whether the post was deleted (always False because deleted posts can't be retrieved anymore)
 post.html_content #Returns the content as HTML
-post.bb_content #Returns the content as BBCode
-post.topic_id #The id of the topic the post is in
-post.topic_name #The name of the topic the post is in
-post.topic_category #The name of the category the post topic is in
+post.content #Returns the content as text
+post.post_index # The index that the post has in the topic
 # ----- ----- #
 post.update()  #Updates the above data
 ```
 
-**Functions:**
+**Methods:**
 ```python
-post.get_topic() #Returns the topic the post is in as scratch3.ForumTopic object
-post.get_author() #Returns the post author as scratch3.User object
+post.topic() #Returns the topic the post is in as sa.ForumTopic object
+post.author() #Returns the post author as sa.User object
 
-post.edit(new_content) #Requires you to be the post author.
+post.edit("new content") #Requires you to be the post author.
 post.ocular_reactions()
 ```
 
