@@ -156,7 +156,7 @@ cloud_activity.actor() # Returns the user who performed the activity as sa.User 
 cloud_activity.project() # Returns the project the activity was performed on as sa.Project object
 ```
 
-# Encoding / Decoding
+## Encoding / Decoding
 
 Scratchattach has a built in encoder. Scratch sprite to decode texts encoded with scratchattach: [Click here to download](https://github.com/TimMcCool/scratchattach/raw/main/assets/Encoder.sprite3)
 
@@ -170,7 +170,7 @@ sa.encoder.letters #returns the list with letters used by the encoder. You can s
 Encoding.replace_char("old_char", "new_char") #replaces a character in the above list. Don't forget to replace the character in the customes of the Scratch sprite too.
 ```
 
-# Cloud events
+## Cloud events
 
 *Cloud events allow reacting to cloud events in real time. If a Scratcher
 sets / creates / deletes a cloud var on the given project, an
@@ -239,15 +239,13 @@ events.resume()
 events.stop()
 ```
 
-# Cloud Requests
+## Cloud Requests
 
-Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact
+Cloud Requests Framework (inspired by discord.py) that allows Scratch projects and Python to interact freely and exchange any kind of data, without having to worry about encoding / decoding or exceeding cloud variable length limits.
 
 *This makes it possible to access data like message counts, user stats and more from Scratch projects! Uses cloud variables to transmit data.*
 
-**[Cloud Requests are documented on this page:](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
-
-[https://github.com/TimMcCool/scratchattach/blob/main/CLOUD_REQUESTS.md](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)
+**[Click here to go to Cloud Requests documentation](https://github.com/TimMcCool/scratchattach/wiki/Cloud-Requests)**
 
 If you want to access external information in Scratch projects or store data on an external database, scratchattach's Cloud Requests are ideal for your project:
 - Similar to cloud events, but send back data to the project
