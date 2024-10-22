@@ -725,50 +725,6 @@ activity.actor() # Returns the user who performed the activity as sa.User object
 activity.target() # Returns the activity's target (depending on the activity, this is either a sa.User, sa.Project, sa.Studio or sa.Comment object). May also return None if the activity type is unknown
 ```
 
-# Classrooms
-
-**Connect a classroom by its id:**
-```py
-classroom = session.connect_classroom("classroom_id") # Returns a sa.Classroom object
-```
-
-**Connect a classroom by its token:**
-```py
-classroom = session.connect_classroom_from_token("classroom_token") # Returns a sa.Classroom object
-```
-
-**Get a classroom without logging in:**
-```py
-classroom = sa.get_classroom("classroom_id") # Returns a sa.Classroom object
-classroom = sa.get_classroom_from_token("classroom_token") # Returns a sa.Classroom object
-```
-
-Only classrooms that have not been ended can be fetched.
-
-## sa.Classroom class
-
-Represents a Scratch classroom. Located in `scratchattach.site.classroom`. Inherited from the base class `sa.BaseSiteComponent`.
-
-**Attributes:**
-```python
-classroom.id
-classroom.title
-classroom.about_class # classroom description "about" section
-classroom.working_on # classroom description "working on" section
-classroom.datetime # when the classroom was created. datetime.datetime object
-classroom.author # the user who created the classroom as sa.User object. Some attributes of this object are not available immediately - to load them, use classroom.author.update()
-# ----- ----- #
-classroom.update()  #Updates the above data
-```
-
-**Methods:**
-```python
-classroom.student_count()
-classroom.student_names() # Returns a list with the usernames of the students
-classroom.class_studio_count()
-classroom.class_studio_ids() # Returns a list with the ids of the studios
-```
-
 # Data from Scratch's main pages
 
 ## Front page
@@ -1072,6 +1028,50 @@ post.author() #Returns the post author as sa.User object
 
 post.edit("new content") #Requires you to be the post author.
 post.ocular_reactions()
+```
+
+# Classrooms
+
+**Connect a classroom by its id:**
+```py
+classroom = session.connect_classroom("classroom_id") # Returns a sa.Classroom object
+```
+
+**Connect a classroom by its token:**
+```py
+classroom = session.connect_classroom_from_token("classroom_token") # Returns a sa.Classroom object
+```
+
+**Get a classroom without logging in:**
+```py
+classroom = sa.get_classroom("classroom_id") # Returns a sa.Classroom object
+classroom = sa.get_classroom_from_token("classroom_token") # Returns a sa.Classroom object
+```
+
+Only classrooms that have not been ended can be fetched.
+
+## sa.Classroom class
+
+Represents a Scratch classroom. Located in `scratchattach.site.classroom`. Inherited from the base class `sa.BaseSiteComponent`.
+
+**Attributes:**
+```python
+classroom.id
+classroom.title
+classroom.about_class # classroom description "about" section
+classroom.working_on # classroom description "working on" section
+classroom.datetime # when the classroom was created. datetime.datetime object
+classroom.author # the user who created the classroom as sa.User object. Some attributes of this object are not available immediately - to load them, use classroom.author.update()
+# ----- ----- #
+classroom.update()  #Updates the above data
+```
+
+**Methods:**
+```python
+classroom.student_count()
+classroom.student_names() # Returns a list with the usernames of the students
+classroom.class_studio_count()
+classroom.class_studio_ids() # Returns a list with the ids of the studios
 ```
 
 # Other APIs
