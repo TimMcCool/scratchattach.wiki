@@ -30,7 +30,7 @@ def ping(): #called when client receives request
 def on_ready():
     print("Request handler is running")
 
-client.start() #make sure this is ALWAYS at the bottom of your Python file
+client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 ```
 
 Replace "session_id" and "username" with your data and "project_id" with the id of the project you created on Scratch.
@@ -63,8 +63,6 @@ client = cloud.requests()
 Scratch code:
 
 ![image](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cr_tut_example1.png)
-
-Python code (add this to the code from above, but make sure `client.run()` stays at the bottom of the file):
 
 ```python
 @client.request
