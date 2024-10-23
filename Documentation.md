@@ -51,7 +51,7 @@ session = sa.login_by_id("session", username="username") #Returns a sa.Session o
 
 **Logging in with a session string:**
 
-*This is a scratchattach-specific authentication method. After running `session = sa.login("username", "password")`, your session string is saved in the `session.session_string` attribute. This encrypted string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
+*This is a scratchattach-specific authentication method. After running `session = sa.login("username", "password")`, your session string is saved in the `session.session_string` attribute. This encoded string contains both your username / password and session. When using it to log in, scratchattach will first try authenticating using the session id, then attempt logging in by username / password.*
 
 ```python
 session = sa.login_by_session_string("session_string") #Returns a sa.Session object
