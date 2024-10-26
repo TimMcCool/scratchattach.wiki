@@ -9,7 +9,7 @@ This page lists the main non-backwards-compatible changes to make it easier for 
 5. `value = scratch3.get_var("project_id", "variable")` was changed to
 ```py
 cloud = sa.get_cloud("project_id") # This function is ran once
-value = cloud.get_var("project_id") # This function can safely be called in a loop without spamming an API
+value = cloud.get_var("variable") # This function can safely be called in a loop without spamming an API
 ```
 The same applies to getting TurboWarp cloud variables.
 
