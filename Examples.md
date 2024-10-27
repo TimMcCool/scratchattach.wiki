@@ -32,7 +32,7 @@ import scratchattach as sa # Import the scratchattach module
 session = sa.login("username", "password") # Log in with Scratch login information (replace with your username and password)
 project = session.connect_project("project_id") # Replace project_id with your project id
 
-project.post_comment("Hi guys!") # Post a comment on the project.
+comment = project.post_comment("Hi guys!") # Post a comment on the project and save the posted comment in a variable
 ```
 
 **Automatically update your profile with your follower count:**
