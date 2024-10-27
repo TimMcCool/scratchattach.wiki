@@ -1176,3 +1176,7 @@ cloud = MyCloud(project_id="project_id", cloud_host="wss://...", ...)
 ```
 
 **Note:** The methods that can be used on `sa.ScratchCloud` and `sa.TwCloud` objects (like `.set_var` or `.get_var`) can also be used on `sa.CustomCloud` objects and all other objects that inherit from the `sa.BaseCloud` class.
+
+## Note regarding iterative APIs (like `method(limit=40, offset=0)`)
+
+In v2.0, you can set the `limit` argument to any value. scratchattach will automatically do the API queries required for getting the requested amount of objects. For big `limit` parameter values (>400), this will take some time tho.
