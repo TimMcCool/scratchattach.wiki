@@ -945,7 +945,7 @@ pb.extensions # A list saving the names of the project's extensions ("pen" etc.)
 pb.meta # Metadata of the project
 ```
 
-**[Methods of sa.ProjectBody](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities)**
+**[Methods and sub-classes of sa.ProjectBody](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities)**
 
 This section will be expanded soon
 
