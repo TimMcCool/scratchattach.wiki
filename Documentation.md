@@ -916,6 +916,23 @@ server.stop()
 
 # Project JSON editing
 
+**Load the project JSON of a project from the website:**
+```py
+pb = sa.get_project("project_id").project_body() # Returns a sa.ProjectBody object
+```
+**Load the project JSON from a sb3 file:**
+```py
+pb = sa.read_sb3_file("path_to_file") # Returns a sa.ProjectBody object
+```
+**Load an empty project JSON:**
+```py
+pb = sa.get_empty_project_pb() # Returns a sa.ProjectBody object
+```
+To print the attributes of `pb`, use:
+```py
+print(pb.__dict__)
+```
+
 The documentation for this is feature coming soon! Meanwhile, [this page](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities) might help you.
 
 # Backpack
