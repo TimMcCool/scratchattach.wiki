@@ -35,6 +35,6 @@ In v2.0, "get_" always means that there's no Session connected to the returned o
 
 This is used consistently throughout the whole library: scratchattach.get_cloud vs. Session.connect_cloud, scratchattach.get_user vs. Session.connect_user, scratchattach.get_project vs. Session.connect_project
 
-# Iterative APIs method(limit=40, offset=0)
+# Iterative APIs: method(limit=40, offset=0)
 
 In v2.0, you can set the `limit` argument to any value. scratchattach will automatically do the API queries required for getting the requested amount of objects. For big `limit` parameter values (>400), this will take some time tho
