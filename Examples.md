@@ -12,6 +12,14 @@ cloud = session.connect_cloud("project_id") # Replace project_id with your proje
 cloud.set_var("variable", value) # Set a cloud variable to a certain value (int, float or string consisting of numbers). The variable name is specified without the cloud emoji
 ```
 
+**Love a Scratch project:**
+```py
+import scratchattach as sa
+session = sa.login("username", "password") # Login with Scratch login information (replace with your username and password)
+project = session.connect_project("project_id") # Replace project_id with your project ID
+project.love()
+```
+
 **Cloud event handler:**
 ```py
 import scratchattach as sa # Import the scratchattach module
