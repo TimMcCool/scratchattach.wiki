@@ -935,7 +935,7 @@ When using `session.connect_` methods for fetching the `sa.ProjectBody` object, 
 
 ## sa.ProjectBody class
 
-Represents and saves a parsed project JSON. The components of the project are loaded into `sa.ProjectBody.Block`, `sa.ProjectBody.Sprite`, `sa.ProjectBody.Variable` etc. classes.
+Represents and saves a parsed project JSON. The components of the project are loaded into `sa.ProjectBody.Block`, `sa.ProjectBody.Sprite`, `sa.ProjectBody.Variable` etc. objects.
 
 **Attributes:**
 ```py
