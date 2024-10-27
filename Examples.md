@@ -47,7 +47,7 @@ comment = project.post_comment("Hi guys!") # Post a comment on the project and s
 ```py
 import scratchattach as sa
 session = sa.login("username", "password") # Login with Scratch login information (replace with your username and password)
-user = session.connect_user("user_to_follow") # Replace project_id with your project ID
+user = session.connect_user("user_to_follow")
 user.follow()
 ```
 
