@@ -1174,3 +1174,5 @@ Initialize an object of the new class:
 ```py
 cloud = MyCloud(project_id="project_id", cloud_host="wss://...", ...)
 ```
+
+**Note:** The methods that can be used on `sa.ScratchCloud` and `sa.TwCloud` objects (like `.set_var` or `.get_var) can also be used on `sa.CustomCloud` objects and all other objects that inherit from the `sa.BaseCloud` class.
