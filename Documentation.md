@@ -928,12 +928,22 @@ pb = sa.read_sb3_file("path_to_file") # Returns a sa.ProjectBody object
 ```py
 pb = sa.get_empty_project_pb() # Returns a sa.ProjectBody object
 ```
-To print the attributes of `pb`, use:
+
+## sa.ProjectBody class
+
+Represents and saves a parsed project JSON. The components of the project are loaded into `sa.ProjectBody.Block`, `sa.ProjectBody.Sprite`, `sa.ProjectBody.Variable` etc. classes.
+
+**Attributes:**
 ```py
-print(pb.__dict__)
+pb.sprites # A list of the project sprites represented by sa.ProjectBody.Sprite objects
+pb.monitors # A list of the project's variable and list monitors represented by sa.ProjectBody.Monitor objects
+pb.extensions # A list saving the names of the project's extensions ("pen" etc.)
+pb.meta # Metadata of the project
 ```
 
-The documentation for this is feature coming soon! Meanwhile, [this page](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities) might help you.
+**[Methods of sa.ProjectBody](https://scratchattach.readthedocs.io/en/latest/scratchattach.html#module-scratchattach.other.project_json_capabilities)**
+
+This section will be expanded soon
 
 # Backpack
 
