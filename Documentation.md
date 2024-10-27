@@ -918,7 +918,8 @@ server.stop()
 
 **Load the project JSON of a project from the website:**
 ```py
-pb = sa.get_project("project_id").project_body() # Returns a sa.ProjectBody object
+pb = session.connect_project("project_id").project_body() # Returns a sa.ProjectBody object
+pb = sa.get_project("project_id").project_body() # Returns a sa.ProjectBody object. Doesn't require a login / session
 ```
 **Load the project JSON from a sb3 file:**
 ```py
@@ -926,8 +927,11 @@ pb = sa.read_sb3_file("path_to_file") # Returns a sa.ProjectBody object
 ```
 **Load an empty project JSON:**
 ```py
-pb = sa.get_empty_project_pb() # Returns a sa.ProjectBody object
+pb = session.connect_empty_project_pb() # Returns a sa.ProjectBody object
+pb = sa.get_empty_project_pb() # Returns a sa.ProjectBody object. Doesn't require a login / session
 ```
+
+When using `session.connect_` methods for fetching the `sa.ProjectBody` object, assets you add using the `sa.ProjectBody.Sprite.add_asset` method will automatically be uploaded to the Scratch website.
 
 ## sa.ProjectBody class
 
