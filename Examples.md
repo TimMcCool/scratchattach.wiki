@@ -43,6 +43,14 @@ project = session.connect_project("project_id") # Replace project_id with your p
 comment = project.post_comment("Hi guys!") # Post a comment on the project and save the posted comment in a variable
 ```
 
+**Follow a user:**
+```py
+import scratchattach as sa
+session = sa.login("username", "password") # Login with Scratch login information (replace with your username and password)
+user = session.connect_user("user_to_follow") # Replace project_id with your project ID
+user.follow()
+```
+
 **Automatically update your profile with your follower count:**
 ```py
 import scratchattach as sa # Import the scratchattach module
