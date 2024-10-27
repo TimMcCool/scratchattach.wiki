@@ -118,8 +118,8 @@ cloud.set_vars({
 
 **Get cloud variables:** (new in v2.0)
 ```python
-value = cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji. you can safely use this method in a loop without spamming the API
-variables = cloud.get_all_vars() # returns a dict with the current values of all cloud variables. you can safely use this method in a loop without spamming the API
+value = cloud.get_var("variable") # returns the current value of the variable. the variable name is specified without the cloud emoji. In v2.0, you can safely use this method in a loop without spamming the API
+variables = cloud.get_all_vars() # returns a dict with the current values of all cloud variables. In v2.0, you can safely use this method in a loop without spamming the API
 ```
 
 **Disconnect / reconnect:**
