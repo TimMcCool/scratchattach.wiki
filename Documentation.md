@@ -769,7 +769,7 @@ sa.explore_studios(query="query", mode="trending", language="en", limit=40, offs
 ## Messages
 
 ```py
-session.messages() #Returns your messages as list of sa.Activity objects
+session.messages(limit=40, offset=0, date_limit=None, filter_by=None) #Returns your messages as list of sa.Activity objects
 session.admin_messages() #Returns your unread admin notifications / alerts from the Scratch team
 session.clear_messages() #Marks your messages as read
 session.get_message_count() #Returns your message count. Fetched from the API used by 2.0-style pages.
