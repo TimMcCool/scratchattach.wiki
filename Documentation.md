@@ -672,7 +672,7 @@ comment.report() # Reports the comment to the Scratch team
 
 **Connect your messages:**
 ```py
-activites = session.messages(limit=40, offset=0, date_limit=None) # Returns your Scratch messages as list of sa.Activity objects. You can use date_limit to only include activities from after a specific date.
+activites = session.messages(limit=40, offset=0, date_limit=None, filter_by=None) # Returns your Scratch messages as list of sa.Activity objects. You can use date_limit to only include activities from after a specific date. Options for filter_by are None (no filter), “comments”, “projects”, “studios” or “forums”
 ```
 
 **Connect your front page "Waht's happening" feed:**
