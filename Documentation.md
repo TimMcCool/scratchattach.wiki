@@ -326,6 +326,7 @@ user.projects(limit=40, offset=0) #Returns the projects the user has shared as l
 user.favorites(limit=40, offset=0) #Returns the projects the user has favorited as list of sa.Project objects
 user.studios(limit=40, offset=0) #Returns the studios the user is curating as list of sa.Studio objects
 user.viewed_projects(limit=24, offset=0) #Returns the projects the user has recently viewed as list of sa.Project objects. To use this, you need to be logged in as the user.
+user.loves(limit=40, offset=0, get_full_project=False)
 
 user.follow()
 user.unfollow()
