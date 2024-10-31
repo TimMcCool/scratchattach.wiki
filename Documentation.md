@@ -313,7 +313,7 @@ user.is_new_scratcher() #Returns whether the user is a new Scratcher. New in v1.
 user.follower_count()
 user.following_count()
 user.project_count()
-user.loves_count() # Returns the amount of projects the user has loved
+user.loves_count() # Returns the amount of projects the user has loved. New in v2.1.1
 user.favorites_count() #Returns the amount of projects the user has favorited
 user.studio_count() #Returns the amount of studios the user is curating
 user.studio_following_count()
