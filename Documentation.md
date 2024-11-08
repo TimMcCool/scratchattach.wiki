@@ -468,7 +468,7 @@ Represents a Scratch project. Located in `scratchattach.site.project`. Inherited
 project.id  #Returns the project id
 project.url  #Returns the project url
 project.title #Returns the project title
-project.author  #Returns the username of the author
+project.author_name  #Returns the username of the author
 project.comments_allowed  #Returns True if comments are enabled
 project.instructions
 project.notes  #Returns the 'Notes and Credits' section
