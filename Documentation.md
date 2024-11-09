@@ -1110,7 +1110,7 @@ classroom.class_studio_ids() # Returns a list with the ids of the studios
 ```
 
 # Account Management
-```
+```py
 session.become_scratcher_invite() #If you are a new Scratcher and have been invited for becoming a Scratcher, this method will return more info on the invite
 session.set_country("Antarctica") #Changes the account's country
 session.resend_email("password") #Resends the verification email. Requires providing your password.
