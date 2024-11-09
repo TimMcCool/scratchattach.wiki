@@ -65,11 +65,12 @@ Represents and stores a Scratch login / session. Located in `scratchattach.site.
 ```py
 session.id #The session id associated with the login
 session.username #The username associated with the login
-session.xtoken
-session.email #Returns the email address associated with the logged in account
+session.xtoke
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
+session.email #Returns the email address associated with the logged in account
+session.new_email_address #If an email change was requested, this returns the new (not verified yet) email. New in 2.1.6
 session.has_outstanding_email_confirmation #Returns whether the associated account verified their email. New in v2.1.6
 # ----- ----- #
 user.update() #Updates the above data
