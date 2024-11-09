@@ -70,6 +70,7 @@ session.email #Returns the email address associated with the logged in account
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
+session.has_outstanding_email_confirmation #Returns whether the associated account verified their email. New in v2.1.6
 # ----- ----- #
 user.update() #Updates the above data
 ```
@@ -483,6 +484,7 @@ project.favorites #Returns the project's favorite count
 project.remix_count  #Returns the number of remixes
 project.views  #Returns the view count
 project.project_token
+project.embed_url #New in v2.1.6
 # ----- ----- #
 project.update()  #Updates the above data
 ```
@@ -1107,17 +1109,29 @@ classroom.class_studio_count()
 classroom.class_studio_ids() # Returns a list with the ids of the studios
 ```
 
+# Account Management
+```
+session.become_scratcher_invite() #If you are a new Scratcher and have been invited for becoming a Scratcher, this method will return more info on the invite
+session.set_country("Antarctica") #Changes the account's country
+session.resend_email("password") #Resends the verification email. Requires providing your password.
+session.logout() #Destroys the session saved by this Session object. Warning: The session is not entirely gone and can still be used to do some things, like setting cloud variables.
+```
+
+To prevent account stealing, changing password / email is not a scratchattach feature and never will be.
+
 # Other APIs
 
 ```python
-sa.get_csrf_token() #Returns a scratchcsrftoken which is fetched from Scratch's API
-
 sa.get_health() #Returns Scratch's health data
 sa.get_total_project_count() #May not work sometimes (timeout error)
 sa.check_username("username") #Checks if the username is available and allowed for a new account
 sa.check_password("password") #Checks if the password is eligible for being set as Scratch account password
 
-sa.become_scratcher_invite() #If you are a new Scratcher and have been invited for becoming a Scratcher, this method will return more info on the invite
+sa.get_csrf_token() #Returns a scratchcsrftoken which is fetched from Scratch's API
+sa.get_resource_urls() #New in v2.1.6
+sa.scratch_team_members() #New in v2.1.6
+
+sa.youtube_link_to_scratch("youtube_url") #Converts a YouTube url (in multiple formats) to a link like https://scratch.mit.edu/discuss/youtube/1JTgg4WVAX8
 
 sa.aprilfools_get_counter() #See: https://en.scratch-wiki.info/wiki/April_Fools%27_Day#Recurring_Pranks
 sa.aprilfools_increment_counter()
