@@ -1109,19 +1109,14 @@ classroom.class_studio_count()
 classroom.class_studio_ids() # Returns a list with the ids of the studios
 ```
 
-# Account Management
-```py
+# Other APIs
+
+```python
 session.become_scratcher_invite() #If you are a new Scratcher and have been invited for becoming a Scratcher, this method will return more info on the invite
 session.set_country("Antarctica") #Changes the account's country
 session.resend_email("password") #Resends the verification email. Requires providing your password.
 session.logout() #Destroys the session saved by this Session object. Warning: The session is not entirely gone and can still be used to do some things, like setting cloud variables.
-```
 
-To prevent account stealing, changing password / email is not a scratchattach feature and never will be.
-
-# Other APIs
-
-```python
 sa.get_health() #Returns Scratch's health data
 sa.get_total_project_count() #May not work sometimes (timeout error)
 sa.check_username("username") #Checks if the username is available and allowed for a new account
@@ -1136,6 +1131,8 @@ sa.youtube_link_to_scratch("youtube_url") #Converts a YouTube url (in multiple f
 sa.aprilfools_get_counter() #See: https://en.scratch-wiki.info/wiki/April_Fools%27_Day#Recurring_Pranks
 sa.aprilfools_increment_counter()
 ```
+
+To prevent account stealing, changing password / email is not a scratchattach feature and never will be.
 
 # Advanced
 
