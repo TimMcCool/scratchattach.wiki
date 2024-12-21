@@ -66,7 +66,11 @@ Offers cheap VPS (Virtual private servers) for hosting any kind of code. The low
 # More
 
 https://botcore.org/
+
 https://www.pella.app/
+
 https://www.hidencloud.com/
+
 https://bot-hosting.net/
+
 https://skycastle.us/
