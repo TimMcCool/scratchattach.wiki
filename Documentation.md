@@ -1131,6 +1131,9 @@ sa.youtube_link_to_scratch("youtube_url") #Converts a YouTube url (in multiple f
 
 sa.aprilfools_get_counter() #See: https://en.scratch-wiki.info/wiki/April_Fools%27_Day#Recurring_Pranks
 sa.aprilfools_increment_counter()
+
+sa.translate(sa.Languages.Hungarian, "hello world") #Translates the 2nd argument to the language provided in the 1st argument, using the API of Scratch's translate blocks
+sa.text2speech("text", "female", "en-US") #Returns an audio file in which the given text is spoken. The 2nd argument provides the speaker's voice type, the 3rd argument provides the language. Uses the API of Scratch's TTS blocks.
 ```
 
 To prevent account stealing, changing password / email is not a scratchattach feature and never will be.
