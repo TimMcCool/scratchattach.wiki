@@ -1,10 +1,12 @@
+**Warning: DO NOT share your session id, as it can allow hackers to login to your account without your password!**
+
 **For Safari users: See below**
-### For Chrome, Firefox, Edge, etc.
+
+### For Chrome, Firefox, Edge, and most browsers
 1. Open scratch.mit.edu in your browser and login to your scratch account
-2. Login to your scratch account
-3. Open the developer tools by pressing fn+F12 or F12.
-4. Go to the "Application" tab (in Firefox & DuckDuckGo the "Storage" tab), then go to "Cookies" > "https://scratch.mit.edu"
-5. Then find a cookie named  `scratchsessionsid`. The value of this cookie is your Scratch session id 
+2. Open the developer tools by pressing fn+F12 or F12.
+3. Go to the "Application" tab (in Firefox & DuckDuckGo the "Storage" tab), then go to "Cookies" > "https://scratch.mit.edu"
+4. Then find a cookie named  `scratchsessionsid`. The value of this cookie is your Scratch session id 
 
 ![](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cookies_tut_1.png) 
    
@@ -13,8 +15,10 @@ For Firefox/DuckDuckGo:
 
 ### For Safari:
 1. [Enable developer features](https://developer.apple.com/documentation/safari-developer-tools/enabling-developer-features)
-2. Open the Developer tools window using `⌘ + ⌥ + I.`
-3. You can find your session ID in the 'storage' tab as shown below:
+2. Open scratch.mit.edu in your browser and login to your scratch account
+3. Open the developer tools using `⌘ + ⌥ + I.`
+4. Go to the "Storage" tab, then go to "Cookies" > "https://scratch.mit.edu"
+5. Then find a cookie named  `scratchsessionsid`. The value of this cookie is your Scratch session id 
 
 ![image](https://github.com/user-attachments/assets/9c452fc2-55da-4f01-ae50-5dd076bd1f7b)
 
