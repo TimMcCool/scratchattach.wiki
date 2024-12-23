@@ -1,5 +1,3 @@
-__*If you use Safari, you will not be able to find your session id using cookies. Download another browser, such as [Google Chrome](https://www.google.com/chrome/), to be able to view your session id.*__
-
 1. Open scratch.mit.edu in your browser and login to your scratch account
 2. Login to your scratch account
 3. Open the developer tools by pressing fn+F12 or F12.
@@ -10,6 +8,10 @@ __*If you use Safari, you will not be able to find your session id using cookies
    
 For Firefox/DuckDuckGo:  
 ![](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cookies_tut_3.png)  
+
+For Safari:
+![image](https://github.com/user-attachments/assets/9c452fc2-55da-4f01-ae50-5dd076bd1f7b)
+
 
 **There's an alternative way to do it:**
 
