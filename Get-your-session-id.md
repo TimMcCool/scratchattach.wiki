@@ -1,3 +1,4 @@
+**Safari users: See below**
 1. Open scratch.mit.edu in your browser and login to your scratch account
 2. Login to your scratch account
 3. Open the developer tools by pressing fn+F12 or F12.
@@ -9,7 +10,11 @@
 For Firefox/DuckDuckGo:  
 ![](https://github.com/TimMcCool/scratchattach/blob/main/wiki/images/cookies_tut_3.png)  
 
-For Safari:
+### For Safari:
+1. [Enable developer features](https://developer.apple.com/documentation/safari-developer-tools/enabling-developer-features)
+2. Open the Developer tools window using `⌘ + ⌥ + I.`
+3. You can find your session ID in the 'storage' tab as shown below:
+
 ![image](https://github.com/user-attachments/assets/9c452fc2-55da-4f01-ae50-5dd076bd1f7b)
 
 
