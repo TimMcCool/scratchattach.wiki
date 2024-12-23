@@ -1,4 +1,5 @@
-**Safari users: See below**
+**For Safari users: See below**
+### For Chrome, Firefox, Edge, etc.
 1. Open scratch.mit.edu in your browser and login to your scratch account
 2. Login to your scratch account
 3. Open the developer tools by pressing fn+F12 or F12.
