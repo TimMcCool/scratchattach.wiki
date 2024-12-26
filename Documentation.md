@@ -65,7 +65,7 @@ Represents and stores a Scratch login / session. Located in `scratchattach.site.
 ```py
 session.id #The session id associated with the login
 session.username #The username associated with the login
-session.xtoke
+session.xtoken
 session.new_scratcher #Returns True if the associated account is a New Scratcher
 session.mute_status #Information about commenting restrictions of the associated account
 session.banned #Returns True if the associated account is banned
