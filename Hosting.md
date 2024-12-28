@@ -74,3 +74,7 @@ https://www.hidencloud.com/
 https://bot-hosting.net/
 
 https://skycastle.us/
+
+https://dash.huguitisnodes.host/register
+
+https://sillydev.co.uk/
