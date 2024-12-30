@@ -78,3 +78,5 @@ https://skycastle.us/
 https://dash.huguitisnodes.host/register
 
 https://sillydev.co.uk/
+
+https://panel.chilldev.xyz/
