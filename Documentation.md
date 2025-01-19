@@ -1,6 +1,8 @@
 **You need to have the coding language Python installed on your device.**
 *Download Python here if you don't have it: https://www.python.org/downloads/*
 
+## It is *strongly* advised to learn Python before using scratchattach.
+
 # Installation
 
 Run the following command in your command prompt / shell:
