@@ -1,5 +1,7 @@
 If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting services. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
 
+We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also walks through how to use some of these services.
+
 # Free services
 
 ## 1. Back4app
@@ -66,13 +68,23 @@ Offers cheap VPS (Virtual private servers) for hosting any kind of code. The low
 # More
 
 https://botcore.org/
+Video timestamp: [14:29](https://youtu.be/lPYJu3crgGg?t=869)
+> Similar to sillydev
 
 https://www.hidencloud.com/
+Video timestamp: [9:37](https://youtu.be/lPYJu3crgGg?t=577)
+> Lets you run one script and requires renewal once a week.
 
 https://bot-hosting.net/
+Video timestamp: [3:47](https://youtu.be/lPYJu3crgGg?t=227)
+> Second best for running one or two scripts for a long time - requires you to earn credits. You can earn enough credits in one day to run your server for a week.
 
 https://skycastle.us/
 
 https://dash.huguitisnodes.host/register
+Video timestamp: [0:04](https://youtu.be/lPYJu3crgGg?t=4)
+> best for running 1-2 scripts, no renewal required!
 
 https://panel.sillydev.co.uk/
+Video timestamp: [7:06](https://youtu.be/lPYJu3crgGg?t=426)
+> Best if you need lots of scripts running 24/7
