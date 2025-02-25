@@ -1,11 +1,11 @@
 # Base classes
 
-Scratchattach consists out of three base classes: `BaseCloudEvent`, `BaseSiteComponent` and `BaseCloud`. All classes are grouped in folders based on which base class they are built upon.
+Scratchattach consists out of three base classes: `BaseEventHandler`, `BaseSiteComponent` and `BaseCloud`. All classes are grouped in folders based on which base class they are built upon.
 
-## BaseCloudEvent:
+## BaseEventHandler:
 
 `CloudEvents` is built upon / inheriting from `BaseEventHandler`, `CloudRequests` is built upon `CloudEvents`, and `CloudStorage` is built upon `CloudRequests`.
-Also `MessageEvents` is built upon `BaseCloudEvents`, and `Filterbot` is build upon `MessageEvents`.
+Also `MessageEvents` is built upon `BaseEventHandler`, and `Filterbot` is build upon `MessageEvents`.
 This reduces boilerplate code a lot compared to v1.
 
 ## BaseSiteComponent:
