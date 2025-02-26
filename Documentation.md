@@ -298,6 +298,7 @@ Represents a Scratch user. Located in `scratchattach.site.user`. Inherited from 
 ```python
 user.join_date
 user.about_me
+user.username
 user.wiwo #Returns the user's 'What I'm working on' section
 user.country #Returns the country from the user profile
 user.icon_url #Returns the link to the user's pfp (90x90)
