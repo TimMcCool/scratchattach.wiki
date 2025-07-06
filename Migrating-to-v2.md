@@ -23,3 +23,4 @@ The same applies to getting TurboWarp cloud variables.
 13. `TwCloudEvents` and `WsCloudEvents` were merged into `CloudEvents`. The formerly called `CloudEvents` are now `CloudLogEvents`
 14. `TwCloudRequests and `CloudRequests` were merged into `CloudRequests`
 15. All events are now always ran in threads by default. You can disable this using `@events.event(thread=False)`
+16. Cloud Request Events don't use the `id` attribute anymore. Instead, they use the `request_id` attribute.
