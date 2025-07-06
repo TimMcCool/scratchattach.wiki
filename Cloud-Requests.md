@@ -199,21 +199,21 @@ def on_ready():
 ```py
 @client.event
 def on_request(request):
-    print("Received request", request.name, request.requester, request.arguments, request.timestamp, request.id)
+    print("Received request", request.name, request.requester, request.arguments, request.timestamp, request.request_id)
 ```
 
 *Called when the client receives an unknown / undefined request:*
 ```py
 @client.event
 def on_unknown_request(request):
-    print("Received unknown request", request.name, request.requester, request.arguments, request.timestamp, request.id)
+    print("Received unknown request", request.name, request.requester, request.arguments, request.timestamp, request.request_id)
 ```
 
 *Called when an error occurs in a request:*
 ```py
 @client.event
 def on_error(request, e):
-    print("Request: ", request.name, request.requester, request.arguments, request.timestamp, request.id)
+    print("Request: ", request.name, request.requester, request.arguments, request.timestamp, request.request_id)
     print("Error that occured: ", e)
 ```
 
@@ -221,5 +221,5 @@ def on_error(request, e):
 ```py
 @client.event
 def on_disabled_request(request):
-    print("Received disabled request", request.name, request.requester, request.arguments, request.timestamp, request.id)
+    print("Received disabled request", request.name, request.requester, request.arguments, request.timestamp, request.request_id)
 ```
