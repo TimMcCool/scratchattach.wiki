@@ -47,7 +47,7 @@ Through the `case_sensitive` argument, you can specify whether checking the `equ
 
 ## SoftFilter
 
-If a comment violates a spam filter, the score value of the spam filter will be added to the comment's total violation score (initially 0.0). If this total score is at least 1.0 after all filters were applies, the comment will be deleted.
+If a comment violates a spam filter, the score value of the soft filter will be added to the comment's total violation score (initially 0.0). If this total score is at least 1.0 after all filters were applies, the comment will be deleted.
 
 **How to create and add a soft filter:**
 
