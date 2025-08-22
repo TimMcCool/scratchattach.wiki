@@ -6,9 +6,11 @@ We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also
 
 ## 1. sillydev
 
-https://panel.sillydev.co.uk/
-Video timestamp: [7:06](https://youtu.be/lPYJu3crgGg?t=426)
-Best if you need lots of scripts running 24/7
+**[Link: panel.sillydev.co.uk](https://panel.sillydev.co.uk/)**
+
+Tutorial: [Video tutorial](https://youtu.be/lPYJu3crgGg?t=426)
+
+Best if you need lots of scripts running 24/7.
 
 ## 2. Back4app
 
