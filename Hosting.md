@@ -33,22 +33,6 @@ If everything was done correctly, your code should be executed as soon as the co
 
 Your app will only stay awake if you ping it using a pinger like uptimerobot.com.
 
-## 2. glitch
-
-**[Link: glitch.com](https://glitch.com)**
-
-A platform primarily for hosting JavaScript code that also allows hosting Python 3 code.
-- 100% free
-- Ease of setup: 4/10
-
-**How to use:**
-
-Remix this glitch template: [https://glitch.com/edit/#!/remix/python3web](https://glitch.com/edit/#!/remix/python3web)
-
-**Warning:**
-
-Your app will only stay awake if you ping it. Unfortunately, popular options like uptimerobot.com are blocked and don't work.
-
 # Paid services
 
 ## 1. Replit
