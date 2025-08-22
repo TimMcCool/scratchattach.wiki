@@ -590,7 +590,7 @@ studio.project_count
 studio.update()  #Updates the above data
 ```
 
-Depending on how the object was created, some attributes may not exist or may be `None`. After running `project.update()`, all attributes are available.
+Depending on how the object was created, some attributes may not exist or may be `None`. After running `studio.update()`, all attributes are available.
 
 **Methods:**
 ```python
