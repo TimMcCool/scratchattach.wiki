@@ -8,7 +8,7 @@ We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also
 
 **[Link: panel.sillydev.co.uk](https://panel.sillydev.co.uk/)**
 
-Tutorial: [Video tutorial](https://youtu.be/lPYJu3crgGg?t=426)
+**How to use:** [Video tutorial](https://youtu.be/lPYJu3crgGg?t=426)
 
 Best if you need lots of scripts running 24/7.
 
