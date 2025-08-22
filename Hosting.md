@@ -4,7 +4,13 @@ We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also
 
 # Free services
 
-## 1. Back4app
+## 1. sillydev
+
+https://panel.sillydev.co.uk/
+Video timestamp: [7:06](https://youtu.be/lPYJu3crgGg?t=426)
+> Best if you need lots of scripts running 24/7
+
+## 2. Back4app
 
 **[Link: back4app.com](https://back4app.com)**
 
