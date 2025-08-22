@@ -423,7 +423,7 @@ events = session.connect_message_events()
 def on_message(message):
     # `message` is a sa.Activity object.
     # All attributes and methods of `message` can be found in the documentation of the sa.Activity class.
-    print(message.actor_username, "performed action", self.type
+    print(message.actor_username, "performed action", self.type)
 
 ...
 
