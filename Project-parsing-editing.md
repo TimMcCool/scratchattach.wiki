@@ -56,4 +56,10 @@ print(proj.monitors)
 # prints in format {semver} : {vm} : {agent} : {Optional[Platform metadata (used by turbowarp)]}
 print(proj.meta)  # Meta<3.0.0 : 0.1.0 : scratchattach.editor by https://scratch.mit.edu/users/timmccool/: PlatformMeta(name='TurboWarp', url='https://turbowarp.org/')>
 
+# view extensions that are used by the project (this may not work with old scratch projects)
+print(proj.extensions)  # [Extension(code='pen', name='Pen Extension')]
 ```
+
+> [!WARNING]
+> Loading scripts from the backpack requires a special function: editor.load_script_from_backpack, because the backpack uses a 
+> slightly different block syntax 
