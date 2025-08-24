@@ -58,6 +58,14 @@ print(proj.meta)  # Meta<3.0.0 : 0.1.0 : scratchattach.editor by https://scratch
 
 # view extensions that are used by the project (this may not work with old scratch projects)
 print(proj.extensions)  # [Extension(code='pen', name='Pen Extension')]
+
+# SUBJECT TO CHANGE: Add a monitor to the project
+vlb = proj.find_vlb('var')
+m = editor.Monitor(vlb, visible=True, params={
+    "VARIABLE": vlb.name
+})
+
+proj.add_monitor(m)
 ```
 
 > [!WARNING]
