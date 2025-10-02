@@ -1,5 +1,7 @@
 Filterbot framework that can be used to automatically delete spam comments. You can either use pre-made filter profiles (like _f4f filter_ or _advertising filter_) or set up your own, custom filter rules. 
 
+**Note:** Since you don't get messages for your own comments, commenty posted by you are not deleted by the filterbot.
+
 # Basic usage
 
 ```py
