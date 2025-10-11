@@ -117,7 +117,7 @@ events.start()
 
 **Follow users, love their projects and comment:**
 
-```python
+```py
 user = session.connect_user('username')
 user.follow()
 
