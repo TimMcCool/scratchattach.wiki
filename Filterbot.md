@@ -11,6 +11,10 @@ from scratchattach import HardFilter, SoftFilter, SpamFilter
 session = sa.login("username", "password")
 filterbot = session.connect_filterbot(log_deletions=True)
 
+@filterbot.event
+def on_ready():
+    print("Filterbot ready")
+
 filterbot.add_f4f_filter() # Adds pre-made f4f filter profile
 filterbot.add_ads_filter() # Adds pre-made advertising filter profile
 filterbot.add_spam_filter() # Adds pre-made spam filter profile
