@@ -6,6 +6,8 @@ We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also
 
 ## 1. sillydev
 
+### Silly Development has ceased all operations!!
+
 **[Link: panel.sillydev.co.uk](https://panel.sillydev.co.uk/)**
 
 **How to use:** [Video tutorial](https://youtu.be/lPYJu3crgGg?t=426)
