@@ -1,23 +1,14 @@
-If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists different hosting services. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
-
-We have [a YouTube video](https://www.youtube.com/watch?v=lPYJu3crgGg) that also walks through how to use some of these services.
-
-> [!WARNING]
-> Most of these are outdated. See [this page](https://github.com/TimMcCool/scratchattach/issues/575) for info.
+If you want your Python code to run 24/7, you'll either need to use a hosting service or host locally. This page lists some different hosting services. If you know a hosting option that isn't listed here, open an issue to ask for it to be added.
 
 # Free services
 
-## 1. sillydev
+## Wispbyte
 
-### Silly Development has ceased all operations!!
+**[Link: wispbyte.com](https://wispbyte.com)**
 
-**[Link: panel.sillydev.co.uk](https://panel.sillydev.co.uk/)**
+We have [a video](https://youtu.be/HxuJuS9BthQ) which covers how to host a scratchattach script on wispbyte.
 
-**How to use:** [Video tutorial](https://youtu.be/lPYJu3crgGg?t=426)
-
-Best if you need lots of scripts running 24/7.
-
-## 2. Back4app
+## Back4app
 
 **[Link: back4app.com](https://back4app.com)**
 
@@ -48,13 +39,13 @@ Your app will only stay awake if you ping it using a pinger like uptimerobot.com
 
 # Paid services
 
-## 1. Replit
+## Replit
 
 **[Link: replit.com](https://replit.com)**
 
-Offers different tiers for hosting Python code. Very easy to set up. However, replit's pricing has skyrocketed over the last two years and is now pretty expensive. 
+Offers different tiers for hosting Python code. Very easy to set up. However, replit's pricing has skyrocketed over the last few years and is now pretty expensive. 
 
-## 2. IONOS VPS
+## IONOS VPS
 
 **[Link: ionos.com/servers/vps](https://www.ionos.com/servers/vps)**
 
@@ -64,25 +55,11 @@ Offers cheap VPS (Virtual private servers) for hosting any kind of code. The low
 
 # More
 
-https://dash.huguitisnodes.host/register
-Video timestamp: [0:04](https://youtu.be/lPYJu3crgGg?t=4)
-> best for running 1-2 scripts, no renewal required!
+###### These services might be able to be used to host scratchattach but are currently not documented:
 
+<https://skycastle.us/>
+<https://railway.com/>
+<https://fly.io/>
 
-https://bot-hosting.net/
-Video timestamp: [3:47](https://youtu.be/lPYJu3crgGg?t=227)
-> Second best for running one or two scripts for a long time - requires you to earn credits. You can earn enough credits in one day to run your server for a week.
+###### Or you could self-host - this could involve resusing an <u>old</u> phone, for example - one app which is very useful for this is [Termux](https://github.com/termux/termux-app/), though this requires some configuration. If you know how to use linux, Termux will be familiar to you. You could also try installing an operating system like [PostMarketOS](https://postmarketos.org/), but be careful because this could cause to you bricking your phone.
 
-https://panel.sillydev.co.uk/
-Video timestamp: [7:06](https://youtu.be/lPYJu3crgGg?t=426)
-> Best if you need lots of scripts running 24/7
-
-https://www.hidencloud.com/
-Video timestamp: [9:37](https://youtu.be/lPYJu3crgGg?t=577)
-> Lets you run one script and requires renewal once a week.
-
-https://botcore.org/
-Video timestamp: [14:29](https://youtu.be/lPYJu3crgGg?t=869)
-> Similar to sillydev, but required frequent renewals and server resources are expensive
-
-https://skycastle.us/
