@@ -33,9 +33,8 @@ Thread(target=backend_code.run).start()
 After you did that, go to back4app, create a new app and select "Container". Back4app will ask you to log in with GitHub. Select the repository fork you created before.
 If everything was done correctly, your code should be executed as soon as the container has started.
 
-**Warning:**
-
-Your app will only stay awake if you ping it using a pinger like uptimerobot.com.
+> [!WARNING]
+> Your app will only stay awake if you ping it using a pinger like uptimerobot.com.
 
 # Paid services
 
