@@ -60,5 +60,5 @@ Offers cheap VPS (Virtual private servers) for hosting any kind of code. The low
 <https://railway.com/>
 <https://fly.io/>
 
-###### Or you could self-host - this could involve resusing an <u>old</u> phone, for example - one app which is very useful for this is [Termux](https://github.com/termux/termux-app/), though this requires some configuration. If you know how to use linux, Termux will be familiar to you. You could also try installing an operating system like [PostMarketOS](https://postmarketos.org/), but be careful because this could cause to you bricking your phone.
+###### Or you could self-host - this could involve resusing an <u>old</u> phone, for example - one app which is very useful for this is [Termux](https://github.com/termux/termux-app/), though this requires some configuration. If you know how to use linux, Termux will be familiar to you. You could also try installing an operating system like [PostMarketOS](https://postmarketos.org/), but be careful because this could lead to you bricking your phone.
 
