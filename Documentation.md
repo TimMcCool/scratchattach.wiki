@@ -872,6 +872,8 @@ server.start()
 
 By default, your server will be running on `127.0.0.1:8080`. To use it on TurboWarp, add the `?cloud_host=ws://127.0.0.1:8080` parameter to the URL.
 
+You can choose to not run the server in a thread like so: `server.start(thread=False) `
+
 **Warning:** The server is only available locally on your computer. To make it possible for others to join it, you need to host it somewhere. More info on how to do this is coming soon.
 
 ## Features
@@ -881,7 +883,6 @@ By default, your server will be running on `127.0.0.1:8080`. To use it on TurboW
 ```py
 server = sa.init_cloud_server(
     '127.0.0.1', 8080, # set IP address and port
-    thread=True, # if set to True, the server will run in a thread
     length_limit=None, allow_non_numeric=True, # customize what cloud values are allowed
     whitelisted_projects=None, allow_nonscratch_names=True, blocked_ips=[],
     sync_players=True, # when set to False, other players will no longer be notified about cloud updates (only the server will see and parse them)
