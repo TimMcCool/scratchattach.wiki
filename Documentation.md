@@ -870,7 +870,7 @@ server = sa.init_cloud_server()
 server.start()
 ```
 
-By default, your server will be running on `127.0.0.1:8080`. To use it on TurboWarp, add the `?cloud_host=ws://127.0.0.1:8080` parameter to the URL.
+By default, your server will be running on `127.0.0.1:8080`. To use it on TurboWarp, add the `?cloud_host=ws://127.0.0.1:8080` parameter to the URL. If you want to enable/disable running the server in a separate thread, you can use `server.start(thread=True)` or `server.start(thread=False)`.
 
 You can choose to not run the server in a thread like so: `server.start(thread=False) `
 
