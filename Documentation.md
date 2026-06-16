@@ -849,7 +849,7 @@ combined.start()
 
 TurboWarp allows you to use a custom cloud variable websocket server by setting the `?cloud_host=` URL parameter to its address.
 
-**Example:** When hosting a websocket server on `127.0.0.1:8080`, you can open `turbowarp.org/702543294?cloud_host=ws://127.0.0.1:8080` in your browser to play griffpatch's slither.io remake while using your locally hosted server as cloud server (instead of TurboWarp's cloud server which is used by default).
+**Example:** When hosting a websocket server on `127.0.0.1:8080`, you can open `turbowarp.org/702543294?cloud_host=ws://127.0.0.1:8080` in your browser to play griffpatch's slither.io remake while using your locally hosted server as cloud server (instead of TurboWarp's cloud server which is used by default). The server ip you set in your python code determines which devices can connect to your cloud host. If you want any machine to be able to access your server, you will need to set this ip to `0.0.0.0`. The ip you provide to turbowarp is the local ip if the server is in the same network and otherwise it is an external ip of the server. Note that you may need to forward the port you are hosting the server on and then use the ip and port that the forwarding service provides.
 
 Scratchattach makes it easy to set up a cloud websocket server which works with TurboWarp's cloud and gives you lots of customization.
 
